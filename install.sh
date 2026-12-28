@@ -184,6 +184,14 @@ esac
 
 # --- 4. smoke test -------------------------------------------------------------
 step "Smoke test"
+# A stale BLOOD_BROWSER_BIN in the inherited environment must not poison the
+# doctor check: point it at the binary we just verified/installed, or unset it
+# so the CLI falls back to PATH.
+if [ -f "$BIN_DIR/blood-browser" ]; then
+  export BLOOD_BROWSER_BIN="$BIN_DIR/blood-browser"
+else
+  unset BLOOD_BROWSER_BIN
+fi
 if "$BIN_DIR/blood-pdf" doctor; then
   step "Selesai"
   cat <<EOF
