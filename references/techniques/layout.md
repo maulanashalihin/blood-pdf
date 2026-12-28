@@ -30,7 +30,7 @@ All snippets assume the shared tokens:
 ```
 - Use literal colours inside `@bottom-*` (not `var()`).
 - Put two-part footers with `@bottom-left` (title, italic serif) and
-  `@bottom-right` (`counter(page)`), as in `buku`; suppress on the cover
+  `@bottom-right` (`counter(page)`), as in `book`; suppress on the cover
   with `@page :first { @bottom-left { content: none } @bottom-right { content: none } }`.
 - Template paper hint: `<!-- blood-pdf:paper 297mm 210mm -->`; full-bleed
   documents set `@page { size: 297mm 210mm; margin: 0; }`.
@@ -143,7 +143,7 @@ ul.jb li::before { content: "—"; position: absolute; left: 0; top: 0;
 - The fixed-height `.stag` keeps both signature rules on the same baseline
   even when one label wraps onto two lines.
 - Classic letters use a serif sign-off with a 62mm rule and a 20mm gap for
-  the wet signature (`surat`).
+  the wet signature (`letter`).
 
 ## 7. Dotted-leader rows (menus, price lists)
 

@@ -53,11 +53,11 @@ Rules:
 
 ```bash
 bash scripts/sync-skill.sh                 # sync SKILL.md/references/gallery/examples index into plugin copy
-for t in laporan report proposal invoice quotation surat resume slides buku certificate menu newsletter poster; do
+for t in financial-report report proposal invoice quotation letter resume slides book certificate menu newsletter poster; do
   ./blood-pdf render "$t" --data "examples/$t.json" -o "examples/$t.pdf"
 done
 python3 scripts/build_gallery.py           # rebuild gallery/ previews + overview.png (needs PyMuPDF + Pillow)
-scripts/preview.sh examples/laporan.pdf /tmp/preview 110          # rasterise any PDF for QA
+scripts/preview.sh examples/financial-report.pdf /tmp/preview 110          # rasterise any PDF for QA
 blood test                                 # Blood unit tests (template engine, src/main_tests.blood)
 blood build --release -o blood-pdf         # build the CLI binary at repo root (gitignored)
 ./blood-pdf doctor                         # engine presence + smoke render

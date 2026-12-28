@@ -13,16 +13,16 @@
     chart, comparison table, full-bleed quote, closing priorities.
   - `certificate` letterpress composition with guilloche rosette + monogram
     seal; `resume` monochrome editorial CV; `menu` bistro typographic menu
-    (no dotted leaders/red prices); `surat` ink-only classic letterhead.
+    (no dotted leaders/red prices); `letter` ink-only classic letterhead.
   - `invoice` and `quotation` quiet accountancy stationery (ruled totals,
     plain status — no PAID stamp/payment contradiction, no banner/panel);
-    `report` editorial management memo; `laporan` pine-green editorial
+    `report` editorial management memo; `financial-report` pine-green editorial
     annual report; `proposal` consulting proposal with navy hero panel;
     `newsletter` journal with cover story + real page-2 dispatches.
 - **Book interior skill** (from `464f960`): `references/book-interior.md`
   playbook + `references/interiors/01-novel-front.html` /
   `01-novel-body.html` (front matter, flowing prose, quiet chapter openers,
-  running heads/folios, TOC two-pass); `buku` interior rebuilt as book
+  running heads/folios, TOC two-pass); `book` interior rebuilt as book
   prose (no slide-card chapters).
 - **Skill guidance rewritten against template/AI slop:** `references/craft.md`
   (art directions, anti-slop blocking rules, updated tables/charts/genre
@@ -48,8 +48,8 @@
   `text`), a 16-photo free Pexels shelf with variants, other free stock
   sources, illustration sources (open-license libraries and public-domain
   archives), image-generation prompts, and art rules (2:3, 300 dpi note).
-- **`buku` template cover rebuilt** as the image-led Title Zone layout
-  with a bundled illustration (`templates/assets/buku-cover.webp`), and
+- **`book` template cover rebuilt** as the image-led Title Zone layout
+  with a bundled illustration (`templates/assets/book-cover.webp`), and
   full-bleed in one render (3 mm bottom strip keeps page numbers).
 - **Full-bleed cover workflow documented** in `references/engine-limits.md`
   (separate cover render with `@page { margin: 0 }` + `pdfunite` merge;
@@ -175,7 +175,7 @@
 - **Complete installation:** release tarball and installer now ship
   `examples/`, `gallery/`, `references/`, and `SKILL.md` into
   `~/.local/share/blood-pdf/`; examples are usable straight after install.
-- **Letter QA fixed:** `laporan` uses a single-line hero title so the
+- **Letter QA fixed:** `financial-report` uses a single-line hero title so the
   example fits both A4 and Letter in 3 pages (callout no longer spills).
 - **7 new templates (13 total):** `report` (general business report),
   `proposal` (3-page project proposal with Gantt timeline and ink glance
@@ -195,7 +195,7 @@
   `blood-pdf-skill-<version>.zip` release asset; `gallery/overview.png`
   contact sheet embedded in README.
 - **Tests:** all 13 templates rendered with page-count + MediaBox checks,
-  Letter paper check for `laporan`/`invoice`/`surat`, repository
+  Letter paper check for `financial-report`/`invoice`/`letter`, repository
   consistency tests (examples/gallery/index/skill sync/version), installer
   smoke checks for shipped examples/gallery/references.
 
@@ -205,11 +205,11 @@
   ink-and-blood system: warm-black ink and hairline rules carry the pages,
   blood red is reserved as accent, and each document class follows its own
   genre conventions — annual-report tables with ink-dark grand-total rows
-  (laporan), a fintech-style invoice with circular status stamp and dark
-  total panel, law-firm letter typography with signature line (surat),
+  (financial-report), a fintech-style invoice with circular status stamp and dark
+  total panel, law-firm letter typography with signature line (letter),
   keynote slides with one hero statistic per slide and a gradient title
   slide with arc cover art, a framed book cover with centered pull-quotes
-  (buku), and a Swiss-style A3 poster with ruled info rows and an outline
+  (book), and a Swiss-style A3 poster with ruled info rows and an outline
   watermark (poster)
 - Slides: decorative progress rings removed (they duplicated the hero
   stat); example data cleaned accordingly (`ring_dash`/`ring_value` dropped)
@@ -219,8 +219,8 @@
 
 ## 0.4.0 — 2026-12-28
 
-- Visual component vocabulary across templates: KPI sparklines (laporan),
-  SVG progress ring + cover art (slides), drop caps and pull-quotes (buku),
+- Visual component vocabulary across templates: KPI sparklines (financial-report),
+  SVG progress ring + cover art (slides), drop caps and pull-quotes (book),
   status stamp (invoice), background art (poster), book ornament asset
 - Template assets resolve relative to the template file (rendered HTML is
   now written beside the template during rendering)
@@ -237,13 +237,13 @@
 ## 0.2.0 — 2026-12-28
 
 - New templates for every paper class in the AGENTS.md standard:
-  `slides` (16:9 presentation deck), `buku` (A5 book with binding margins),
+  `slides` (16:9 presentation deck), `book` (A5 book with binding margins),
   and `poster` (A3 event poster), each with example data in `examples/`
 - Template engine: nested `{{#each}}` loops (slides → bullets,
   chapters → paragraphs) and per-template paper hints
   (`<!-- blood-pdf:paper … -->`, overridden by `--paper`)
 - Document templates no longer lock `@page size`, so `--paper Letter`
-  (and other sizes) actually take effect on `laporan`/`invoice`/`surat`
+  (and other sizes) actually take effect on `financial-report`/`invoice`/`letter`
 - `blood-pdf templates` lists a one-line description per built-in template
 - Tests: nested-loop and paper-hint units, real-engine MediaBox assertions
   for all six templates
@@ -258,7 +258,7 @@ promoted from the `exp/html-blood-browser` research branch
   `templates`, `version` commands
 - Built-in template engine: HTML-escaped `{{dotted.path}}` substitution,
   `{{#each}}` loops with `{{@index}}`, aggregated missing-key errors
-- `laporan`, `invoice`, and `surat` templates + example data in `examples/`
+- `financial-report`, `invoice`, and `letter` templates + example data in `examples/`
 - Installer: one command installs a checksum-verified release tarball
   (from a checkout or standalone), ensures the `blood-browser` 0.1.1 engine,
   handles PATH, supports `--uninstall`, and smoke-tests via `doctor`;

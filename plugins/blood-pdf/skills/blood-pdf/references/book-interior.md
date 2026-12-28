@@ -16,7 +16,7 @@ deliverable: see [`book-cover.md`](book-cover.md).
 
 ### 1. Read the brief
 
-- **Trim:** A5 148×210 mm by default (the `buku` interior), same as the
+- **Trim:** A5 148×210 mm by default (the `book` interior), same as the
   cover.
 - **Kind:** novel / novella / short stories / narrative non-fiction /
   memoir. One layout covers all of them; the differences are the front

@@ -20,7 +20,7 @@ user's image, a generated image, or a free stock photo from
 
 Default when in doubt: **01 Title Zone** (needs art with a calm, light
 upper area) or **02 Scrim** / **03 Ink Band** when the art is dark or
-busy at the top. The built-in `buku` cover is layout 01.
+busy at the top. The built-in `book` cover is layout 01.
 
 ## How to use a reference
 

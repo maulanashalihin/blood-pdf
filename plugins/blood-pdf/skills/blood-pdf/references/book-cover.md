@@ -21,7 +21,7 @@ Settle in one pass — do not interrogate the user:
   only. Never invent a tagline, quote, award, or "bestseller" badge.
 - **Genre and mood in three words** (e.g. "calm, literary, timeless";
   "bold, business, nocturnal").
-- **Trim:** A5 148×210 mm by default (the `buku` interior); another trim
+- **Trim:** A5 148×210 mm by default (the `book` interior); another trim
   scales the layout.
 
 ### 2. Pick ONE layout
@@ -92,11 +92,11 @@ Render the cover as its own one-page HTML (`@page { size: A5; margin: 0 }`,
 
 ```bash
 blood-pdf render cover.html --data data.json -o cover.pdf
-blood-pdf render buku-body.html --data data.json -o body.pdf
+blood-pdf render book-body.html --data data.json -o body.pdf
 pdfunite cover.pdf body.pdf final.pdf
 ```
 
-Details and the single-render fallback (the built-in `buku` template)
+Details and the single-render fallback (the built-in `book` template)
 are in `engine-limits.md`, "Full-bleed cover pages". A cover PDF with the
 wrong trim, white margins, or an extra blank page is blocking.
 

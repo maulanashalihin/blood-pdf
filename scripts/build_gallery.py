@@ -18,18 +18,18 @@ EXAMPLES = ROOT / "examples"
 GALLERY = ROOT / "gallery"
 
 ORDER = [
-    ("laporan", "A4 · 3 pages"),
+    ("financial-report", "A4 · 3 pages"),
     ("report", "A4 · 2 pages"),
     ("proposal", "A4 · 3 pages"),
     ("invoice", "A4 · 1 page"),
     ("quotation", "A4 · 1 page"),
-    ("surat", "A4 · 1 page"),
+    ("letter", "A4 · 1 page"),
     ("resume", "A4 · 1 page"),
     ("newsletter", "A4 · 2 pages"),
     ("menu", "A4 · 1 page"),
     ("certificate", "A4 landscape"),
     ("slides", "16:9 · 6 slides"),
-    ("buku", "A5 · 4 pages"),
+    ("book", "A5 · 4 pages"),
     ("poster", "A3 · 1 page"),
 ]
 

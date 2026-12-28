@@ -819,8 +819,13 @@ fn template_dirs() -> Vec<str> needs { std.sys.Env } {
 }
 
 fn resolve_template(name: str) -> str needs { std.sys.Env, std.sys.Fs } fails { CliFail, std.sys.IoError } {
-    if path_exists(name.clone()) {
-        return name.clone()
+    // Explicit file paths (.html or containing a separator) resolve from cwd;
+    // bare names always resolve in the template directories so a local folder
+    // such as financial-report/ can never shadow a template name.
+    if name.ends_with(".html") || name.contains("/") || name.contains("\\") {
+        if path_exists(name.clone()) {
+            return name.clone()
+        }
     }
     let fname = if name.ends_with(".html") { name.clone() } else { "${name}.html" }
     let dirs = template_dirs()
@@ -839,11 +844,11 @@ fn resolve_template(name: str) -> str needs { std.sys.Env, std.sys.Fs } fails { 
 
 fn template_description(name: str) -> str {
     match name {
-        "laporan" => "annual/periodic financial report (KPIs, income statement, balance sheet, cash flow) [A4]",
+        "financial-report" => "annual/periodic financial report (KPIs, income statement, balance sheet, cash flow) [A4]",
         "invoice" => "invoice with line items and totals [A4]",
-        "surat" => "formal letter with letterhead and signature [A4]",
+        "letter" => "formal letter with letterhead and signature [A4]",
         "slides" => "presentation deck, 16:9 landscape [338.7x190.5mm]",
-        "buku" => "book chapter layout with binding margins [A5]",
+        "book" => "book chapter layout with binding margins [A5]",
         "poster" => "event poster, large format [A3]",
         _ => "",
     }

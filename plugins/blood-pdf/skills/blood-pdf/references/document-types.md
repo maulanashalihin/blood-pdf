@@ -8,15 +8,15 @@ and copy the matching `examples/<name>.json` (installed at
 
 | Template | Paper | Example pages | Use for | Art direction / key anchors |
 |---|---|---|---|---|
-| `laporan` | A4 / Letter | 3 | Financial reports: KPIs, income statement, segments, balance sheet, ratios, cash flow | Pine-green editorial annual report: Georgia title/figures, KPI ledger with micro sparklines, ruled quarterly chart, hairline financial tables (no tinted/filled rows except grand rules) |
+| `financial-report` | A4 / Letter | 3 | Financial reports: KPIs, income statement, segments, balance sheet, ratios, cash flow | Pine-green editorial annual report: Georgia title/figures, KPI ledger with micro sparklines, ruled quarterly chart, hairline financial tables (no tinted/filled rows except grand rules) |
 | `report` | A4 | 2 | General business / project / activity reports (non-financial) | Editorial management memo: serif title + standfirst, 4-metric ledger, numbered findings with hairlines, thin ink progress rules (risk in oxblood), quiet table |
 | `proposal` | A4 | 3 | Project or business proposals with scope, timeline, investment, sign-off | Consulting proposal: flat navy hero panel, Georgia title, objectives list, Gantt bars in navy tints, ruled total, signature lines |
 | `invoice` | A4 / Letter | 1 | Payment demands with line items | Quiet accountancy stationery: large light "Invoice", metadata strip, line-item table, typographic total on an ink rule, plain status text, payment block (no stamp/box) |
 | `quotation` | A4 | 1 | Price quotations / offers before an order | Matching stationery family: scope table, ruled estimated total, numbered terms, signature lines |
-| `surat` | A4 / Letter | 1 | Formal correspondence (letters) | Classic ink letterhead: serif body, reference + date, recipient block, bold "Re:" subject, signature block, attachment line; no decorative colour |
+| `letter` | A4 / Letter | 1 | Formal correspondence (letters) | Classic ink letterhead: serif body, reference + date, recipient block, bold "Re:" subject, signature block, attachment line; no decorative colour |
 | `resume` | A4 | 1 | CV / résumé (one page) | Monochrome editorial CV: 34pt Georgia name + italic headline, contact row, profile + experience in main column, hairline-divided education/skills/languages sidebar |
 | `slides` | 16:9 (338.7×190.5mm) | 6 | Narrative business decks (no Pitch style) | Six different layouts per deck: dark cover, serif statement + metric ledger, horizontal bar chart, comparison table, full-bleed pull quote, dark closing priorities |
-| `buku` | A5 (148×210mm) | 4 | Books / booklets with chapters | Title Zone art cover (`references/book-cover.md`); quiet book interior — calm chapter opener, epigraph, raised ink initial, indented justified prose (`references/book-interior.md`); full books use `references/interiors/01-novel-front.html` + `01-novel-body.html` |
+| `book` | A5 (148×210mm) | 4 | Books / booklets with chapters | Title Zone art cover (`references/book-cover.md`); quiet book interior — calm chapter opener, epigraph, raised ink initial, indented justified prose (`references/book-interior.md`); full books use `references/interiors/01-novel-front.html` + `01-novel-body.html` |
 | `certificate` | A4 landscape (297×210mm) | 1 | Certificates of completion / achievement | Letterpress editorial: left-aligned Georgia composition, guilloche rosette line art, brick-red monogram seal, signature stacks; no frame/double border |
 | `menu` | A4 | 1 | Restaurant / café menu | Bistro editorial: left-aligned serif masthead, section labels in brick accent with hairlines, dish + italic description, prices in ink (no dotted leaders) |
 | `newsletter` | A4 | 2 | Editorial newsletter / magazine brief | Independent journal: newspaper masthead, cover story with drop cap + quiet contents/quote rail; page 2 "Dispatches" with real briefs, read times, closing note |
@@ -24,15 +24,15 @@ and copy the matching `examples/<name>.json` (installed at
 
 ## Choosing the right template
 
-- **Financial statements** → `laporan`. **Any other report** → `report`. Do
-  not force a marketing or project report into `laporan`'s accounting
+- **Financial statements** → `financial-report`. **Any other report** → `report`. Do
+  not force a marketing or project report into `financial-report`'s accounting
   schema.
 - **Payment request** → `invoice`. **Pre-purchase offer** → `quotation`.
   A quote becomes an invoice only after acceptance; never reuse invoice
   text for a quote. Make status and payment copy agree (an unpaid invoice
   is "Due"; a paid one says so and drops transfer instructions).
-- **Letter** → `surat` (formal, serif, one page). For a memo or internal
-  notice, adapt `surat` (shorter letterhead, "MEMORANDUM") or `report`.
+- **Letter** → `letter` (formal, serif, one page). For a memo or internal
+  notice, adapt `letter` (shorter letterhead, "MEMORANDUM") or `report`.
 - **One-page personal profile** → `resume`. Academic CVs with publications
   can extend `resume` or be written as freeform HTML.
 - **Landscape slides** → `slides`; never stretch an A4 template to 16:9.
@@ -40,7 +40,7 @@ and copy the matching `examples/<name>.json` (installed at
   quote, close); do not turn every slide into a headline + bullets card.
 - **Printed handout poster** → `poster`; for a simple A4 flyer, adapt the
   poster hierarchy rather than shrinking the A3 artwork.
-- **Reading material** → `buku` for A5 chapters; a full book (cover +
+- **Reading material** → `book` for A5 chapters; a full book (cover +
   half-title, title page, imprint, epigraph, contents + flowing chapters)
   uses the `references/interiors/01-novel-*.html` layouts and the merge
   recipe in `references/interiors/INDEX.md`; `newsletter` for 2-page
@@ -54,12 +54,12 @@ and copy the matching `examples/<name>.json` (installed at
 
 - Template paper hints are declared as `<!-- blood-pdf:paper ... -->`;
   `blood-pdf render` uses them when `--paper` is not passed.
-- A4/Letter templates (`laporan`, `invoice`, `surat` plus A4 `report`,
+- A4/Letter templates (`financial-report`, `invoice`, `letter` plus A4 `report`,
   `proposal`, `resume`, `quotation`, `menu`, `newsletter`) are designed for
-  portrait A4; `--paper Letter` works on `laporan`, `invoice`, `surat`
+  portrait A4; `--paper Letter` works on `financial-report`, `invoice`, `letter`
   (QA-rendered both sizes). If you pass Letter to other A4 templates,
   re-check page breaks — Letter is 18mm shorter.
-- Landscape/other classes: `slides` 16:9, `buku` A5, `certificate` A4
+- Landscape/other classes: `slides` 16:9, `book` A5, `certificate` A4
   landscape, `poster` A3. Do not force these into A4 without re-designing
   the layout for the new canvas.
 

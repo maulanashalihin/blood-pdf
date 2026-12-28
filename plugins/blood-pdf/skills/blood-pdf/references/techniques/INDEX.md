@@ -15,14 +15,14 @@ options, not defaults.
 
 | Document | Signature | Supporting |
 |---|---|---|
-| laporan | Georgia annual-report title + pine KPI ledger | Ruled quarterly chart, hairline tables, ledger grand rules |
+| financial-report | Georgia annual-report title + pine KPI ledger | Ruled quarterly chart, hairline tables, ledger grand rules |
 | report | Serif title + editorial standfirst | Metric ledger, numbered findings, thin ink progress rules |
 | proposal | Flat navy hero panel | Objectives list, navy Gantt, ruled total, signatures |
 | invoice / quotation | Typographic "Invoice"/"Quotation" + ruled total | Metadata strip, line-item table, payment/terms blocks |
-| surat | Classic ink letterhead | Reference/date row, serif body, signature block |
+| letter | Classic ink letterhead | Reference/date row, serif body, signature block |
 | resume | 34pt Georgia name + italic headline | Two-column hairline layout, hanging bullets |
 | slides | Six narrative layouts (cover, statement, chart, compare, quote, close) | Serif display + Helvetica data, flat ink/oxblood/paper |
-| buku | Title Zone art cover + quiet prose interior | Epigraph, raised initial, indented justified prose, running heads |
+| book | Title Zone art cover + quiet prose interior | Epigraph, raised initial, indented justified prose, running heads |
 | certificate | Left-aligned letterpress + guilloche + monogram seal | Hairline rules, signature stacks |
 | menu | Bistro serif masthead + hairline section rules | Italic descriptions, ink prices, quiet footer |
 | newsletter | Newspaper masthead + cover story + quiet rail | Drop cap, page-2 dispatches, read-time metadata |

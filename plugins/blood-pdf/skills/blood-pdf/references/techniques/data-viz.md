@@ -8,7 +8,7 @@
 All data displays are static CSS/SVG and accept values from JSON. Keep one
 accent colour (red or ink) per chart; reserve green/amber for status text.
 
-## 1. KPI strip with sparklines (`laporan`)
+## 1. KPI strip with sparklines (`financial-report`)
 
 ```html
 <div class="kpis">
@@ -35,7 +35,7 @@ accent colour (red or ink) per chart; reserve green/amber for status text.
 Sparkline values in JSON are bar heights in px (scale so the max is 22).
 Separators are hairlines between cards — no card borders/shadows needed.
 
-## 2. Gridlined vertical bar chart (`laporan`)
+## 2. Gridlined vertical bar chart (`financial-report`)
 
 ```html
 <div class="chart-box avoid-break">
@@ -64,7 +64,7 @@ Separators are hairlines between cards — no card borders/shadows needed.
 Bar heights must be precomputed in JSON (`height_px` ≤ chart height − 20px
 so value labels fit). Highlight only the final/hero bar in ink.
 
-## 3. Horizontal segment bars (`laporan`)
+## 3. Horizontal segment bars (`financial-report`)
 
 ```html
 <div class="seg-row"><div class="seg-name">{{name}}</div>

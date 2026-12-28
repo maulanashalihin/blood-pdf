@@ -36,9 +36,9 @@ claim a visual check.
 Any of these fails the delivery, whatever else is good:
 
 - Text clipped, overflowing margins, overlapping another element, or a
-  page that spills to 2 (invoice, quotation, surat, résumé, certificate,
-  menu) or breaks the expected rhythm (laporan 3, proposal 3, report 2,
-  newsletter 2, slides 6, buku 4).
+  page that spills to 2 (invoice, quotation, letter, résumé, certificate,
+  menu) or breaks the expected rhythm (financial-report 3, proposal 3, report 2,
+  newsletter 2, slides 6, book 4).
 - Blank page, near-empty page, or a page holding only a footer.
 - **Template / AI-slop tells:** a house-style kit applied across templates
   (same red kicker, square mark, masthead rule everywhere); every slide
@@ -55,7 +55,7 @@ Any of these fails the delivery, whatever else is good:
 - Unreadable contrast: muted grey on tint, dark text on ink panel, body
   copy in the accent colour.
 - Wrong paper size or orientation (`certificate` landscape, `slides` 16:9,
-  `poster` A3, `buku` A5) or wrong folios.
+  `poster` A3, `book` A5) or wrong folios.
 - Content order wrong, or a requested section missing.
 
 ## Score 1–10 on each

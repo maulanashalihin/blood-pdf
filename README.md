@@ -119,15 +119,15 @@ JSON example in [`examples/`](examples/INDEX.md).
 
 | Template | Paper | For |
 |---|---|---|
-| [`laporan`](gallery/laporan.png) | A4 / Letter | Financial report: pine editorial layout, KPI ledger, statements, ratios, cash flow |
+| [`financial-report`](gallery/financial-report.png) | A4 / Letter | Financial report: pine editorial layout, KPI ledger, statements, ratios, cash flow |
 | [`report`](gallery/report.png) | A4 | Management report: editorial standfirst, metric ledger, findings, progress, next steps |
 | [`proposal`](gallery/proposal.png) | A4 | Consulting proposal: navy hero, objectives, scope, Gantt timeline, investment, signatures |
 | [`invoice`](gallery/invoice.png) | A4 / Letter | Invoice: accountancy layout, line items, ruled total, plain status, payment notes |
 | [`quotation`](gallery/quotation.png) | A4 | Quotation: matching stationery, scope lines, ruled total, terms, acceptance lines |
-| [`surat`](gallery/surat.png) | A4 / Letter | Formal letter: ink-only letterhead, reference/date, serif body, signature block |
+| [`letter`](gallery/letter.png) | A4 / Letter | Formal letter: ink-only letterhead, reference/date, serif body, signature block |
 | [`resume`](gallery/resume.png) | A4 | Monochrome editorial CV: Georgia name, profile + experience, hairline sidebar |
 | [`slides`](gallery/slides.png) | 16:9 | Narrative deck: six different layouts — cover, statement, chart, table, quote, priorities |
-| [`buku`](gallery/buku.png) | A5 | Book: art-led Title Zone cover, quiet prose interior with epigraphs and indented paragraphs |
+| [`book`](gallery/book.png) | A5 | Book: art-led Title Zone cover, quiet prose interior with epigraphs and indented paragraphs |
 | [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: letterpress composition, guilloche rosette, monogram seal, signatures |
 | [`menu`](gallery/menu.png) | A4 | Bistro menu: serif masthead, hairline sections, italic descriptions, ink prices |
 | [`newsletter`](gallery/newsletter.png) | A4 | Editorial journal: newspaper masthead, cover story, contents rail, page-2 dispatches |
@@ -136,8 +136,8 @@ JSON example in [`examples/`](examples/INDEX.md).
 Each template declares its default paper via a `<!-- blood-pdf:paper … -->`
 hint; `--paper` overrides it (a preset or explicit CSS dimensions). Paper
 sizes follow the standards in `AGENTS.md`: document templates render on A4 by
-default (Letter verified on `laporan`, `invoice`, `surat`), `slides` on
-16:9 (338.7×190.5 mm), `buku` on A5 (148×210 mm), `certificate` on A4
+default (Letter verified on `financial-report`, `invoice`, `letter`), `slides` on
+16:9 (338.7×190.5 mm), `book` on A5 (148×210 mm), `certificate` on A4
 landscape, and `poster` on A3 (297×420 mm).
 
 Templates are starting points, not locked forms: agents may copy and adapt
@@ -164,7 +164,7 @@ startup, Apple silicon, December 2026:
 3 ms for the Blood binary, vs 29 ms for the former Python CLI.)
 
 On the shipped templates — same substituted HTML through both engines —
-`invoice` renders in 0.02s (blood-pdf) vs 0.33s (WeasyPrint) and `laporan`
+`invoice` renders in 0.02s (blood-pdf) vs 0.33s (WeasyPrint) and `financial-report`
 in 0.03s vs 0.43s, with page-1 output visually indistinguishable. The
 practical differences are footprint and loop speed: two checksum-verified
 native binaries (0.6 MB CLI + 24 MB engine, no interpreter), versus pip

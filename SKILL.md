@@ -191,15 +191,15 @@ When working from the skill folder before setup, read `references/`,
 
    | Template | Paper | For |
    |---|---|---|
-   | `laporan` | A4 / Letter | Annual/periodic financial reports: pine editorial layout, KPI ledger, statements, segments, ratios, cash flow |
+   | `financial-report` | A4 / Letter | Annual/periodic financial reports: pine editorial layout, KPI ledger, statements, segments, ratios, cash flow |
    | `report` | A4 | General business/project/activity reports: editorial memo, metric ledger, findings, progress, next steps |
    | `proposal` | A4 | Project or business proposals: navy hero, objectives, scope, Gantt timeline, investment, terms, signatures |
    | `invoice` | A4 / Letter | Invoices: quiet accountancy layout, line items, ruled total, plain status, payment instructions |
    | `quotation` | A4 | Price quotations: matching stationery, scope table, ruled total, numbered terms, two signature blocks |
-   | `surat` | A4 / Letter | Formal letters: classic ink letterhead, reference/date, serif body, signature block |
+   | `letter` | A4 / Letter | Formal letters: classic ink letterhead, reference/date, serif body, signature block |
    | `resume` | A4 | One-page CV/résumé: Georgia name, editorial two-column hairline layout, experience + sidebar |
    | `slides` | 16:9 | Narrative 6-slide deck: dark cover, serif statement + metrics, bar chart, comparison table, pull quote, closing priorities |
-   | `buku` | A5 | Books/booklets: Title Zone art cover + quiet book interior (epigraphs, indented prose, calm chapter openers) |
+   | `book` | A5 | Books/booklets: Title Zone art cover + quiet book interior (epigraphs, indented prose, calm chapter openers) |
    | `certificate` | A4 landscape | Certificates: letterpress editorial layout, guilloche rosette, monogram seal, signatures |
    | `menu` | A4 | Restaurant/café menus: bistro serif masthead, hairline section rules, italic descriptions, ink prices |
    | `newsletter` | A4 | Two-page editorial newsletters: newspaper masthead, cover story, contents rail, page-2 dispatches |
@@ -236,7 +236,7 @@ When working from the skill folder before setup, read `references/`,
   or write fresh HTML from scratch. `blood-pdf render` accepts any HTML path,
   with or without `--data`.
 - Book covers: read `references/book-cover.md` before designing one (the
-  `buku` cover is layout 01). Choose ONE layout by eye from
+  `book` cover is layout 01). Choose ONE layout by eye from
   `references/covers/sheet-1.jpg` / `sheet-2.jpg`; for image-led layouts
   get real art — generate it or take a free photo from
   `references/covers/media.md` — never leave a fake image box. For a
@@ -303,11 +303,11 @@ Available presets: `A4`, `Letter`, `Legal`, `A3`, or explicit CSS dimensions
 Choose by document type:
 
 - Reports, proposals, invoices, quotations, letters, résumés, menus,
-  newsletters: **A4** (or **Letter** for US readers on `laporan`, `invoice`,
-  `surat`).
+  newsletters: **A4** (or **Letter** for US readers on `financial-report`, `invoice`,
+  `letter`).
 - Presentations: **16:9 landscape** canvas, not a stretched A4 page.
 - Books: **A5** (or a trim size like `152mm 229mm`) with binding margins.
-  The `buku` cover is full-bleed within a single render (3mm bottom
+  The `book` cover is full-bleed within a single render (3mm bottom
   page margin keeps margin-box page numbers alive); for a true 0mm
   edge-to-edge cover, render the cover separately and merge —
   see `references/engine-limits.md`, "Full-bleed cover pages". For a
@@ -315,7 +315,7 @@ Choose by document type:
   cover, front matter and body so body folios and the contents start at
   1 (see `references/interiors/INDEX.md`).
 - Certificate: **A4 landscape**; poster: **A3**.
-- Built-in hints: `<!-- blood-pdf:paper … -->`; `laporan`/`invoice`/`surat`
+- Built-in hints: `<!-- blood-pdf:paper … -->`; `financial-report`/`invoice`/`letter`
   declare no locked size so `--paper Letter` works. For any other paper class
   or size, adapt the layout and QA-render it before delivering.
 
@@ -347,8 +347,8 @@ Choose by document type:
      Python PyMuPDF; on macOS without those, `qlmanage -t` gives page 1).
    - Open the PNGs and **look at them**. Check against `references/review.md`:
      no clipping/overlap, page count matches expectation (invoice, quotation,
-     surat, résumé, certificate, menu = 1; laporan, proposal = 3;
-     slides = 6; buku = 4; report, newsletter = 2), table rows intact, no
+     letter, résumé, certificate, menu = 1; financial-report, proposal = 3;
+     slides = 6; book = 4; report, newsletter = 2), table rows intact, no
      stranded headings, no `{{` placeholders.
    - Fix every blocking defect and the two weakest rubric scores, then
      re-render once. If no rasteriser exists, say plainly which pages were

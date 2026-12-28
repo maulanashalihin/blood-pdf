@@ -45,7 +45,7 @@ test files; respect them or a template will silently degrade.
   element does not increment; use margin boxes for page numbers.
 - **`counter-reset: page`** — ignored (`@page :first` cannot restart page
   numbering at 0). Do not promise page-1 numbering without a cover page
-  trick unless verified; the built-in `buku` suppresses footer content on
+  trick unless verified; the built-in `book` suppresses footer content on
   page 1 via `@page :first { @bottom-* { content: none } }`.
 - **External resources** — no web fonts, remote images, Google Fonts, or
   CDN scripts. Only system fonts and local relative assets.
@@ -98,7 +98,7 @@ to every page, and the engine ignores named pages (`page: cover`),
 against the pinned engine), and `counter(page)` only works inside
 margin boxes — so a global `margin: 0` would kill page numbers too.
 
-The built-in `buku` template therefore uses `@page { margin: 0 0 3mm 0 }`
+The built-in `book` template therefore uses `@page { margin: 0 0 3mm 0 }`
 — a 3mm bottom strip is the minimum that keeps the margin-box footer
 (page numbers) rendering unclipped (1-2mm strips clip the glyphs;
 `margin: 0` everywhere bleeds perfectly but the margin boxes collapse
@@ -116,7 +116,7 @@ For a true edge-to-edge cover, render it separately and merge:
    with the same `{{book.*}}` placeholders if you like.
 2. Render body and cover separately:
    `blood-pdf render cover.html --data data.json -o cover.pdf` and
-   `blood-pdf render buku.html --data data.json -o body.pdf` (the body
+   `blood-pdf render book.html --data data.json -o body.pdf` (the body
    template without its cover section).
 3. Merge in order: `pdfunite cover.pdf body.pdf out.pdf`
    (poppler's `pdfunite`, or PyMuPDF `insert_pdf`).

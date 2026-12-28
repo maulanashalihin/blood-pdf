@@ -54,24 +54,24 @@ type pairing and one signature gesture.
 - **Type:** pick one pairing for the whole document. System fonts only:
   `Georgia` (and italic/bold) for editorial/serif voices; `Helvetica Neue` /
   `Arial` for data, labels, tables. Three families is a costume party.
-- **Signature:** one memorable move per document — e.g. `buku`'s full-bleed
+- **Signature:** one memorable move per document — e.g. `book`'s full-bleed
   painting cover, `poster`'s oversized title + bespoke data-bar band,
   `certificate`'s left-aligned letterpress composition + guilloche,
-  `slides`' varied narrative layouts, `laporan`'s pine-green editorial
+  `slides`' varied narrative layouts, `financial-report`'s pine-green editorial
   annual report, `invoice`'s typographic total rule. Do not stack five
   signatures into one page.
 - **Built-in directions (for reference, not a law):**
 
 | Template | Direction | Type | Palette |
 |---|---|---|---|
-| `laporan` | Pine-green editorial annual report | Georgia figures + Helvetica | ink, warm paper, pine green |
+| `financial-report` | Pine-green editorial annual report | Georgia figures + Helvetica | ink, warm paper, pine green |
 | `report` | Editorial management memo | Georgia + Helvetica | ink, oxblood risk only |
 | `proposal` | Consulting proposal, flat navy hero | Georgia + Helvetica | ink, navy, warm paper |
 | `invoice` / `quotation` | Quiet accountancy stationery | Helvetica | ink, hairline grey, oxblood accent |
-| `surat` | Classic corporate letterhead | Georgia + Helvetica | ink only |
+| `letter` | Classic corporate letterhead | Georgia + Helvetica | ink only |
 | `resume` | Monochrome editorial CV | Georgia + Helvetica | ink, warm grey |
 | `slides` | Editorial annual-results deck, 6 layouts | Georgia + Helvetica | ink, paper, sand, oxblood |
-| `buku` | Art-led cover + quiet book interior | Georgia + Helvetica | cover art + ink; interior ink |
+| `book` | Art-led cover + quiet book interior | Georgia + Helvetica | cover art + ink; interior ink |
 | `certificate` | Letterpress certificate, guilloche + monogram | Georgia + Helvetica | warm paper, ink, brick red seal |
 | `menu` | Bistro editorial menu | Georgia + Helvetica | cream, ink, brick accent |
 | `newsletter` | Independent journal / newspaper | Georgia + Helvetica | newsprint, ink, river teal |
@@ -167,15 +167,15 @@ Rules:
 
 | Document | Paper | First-impression anchor | Tone |
 |---|---|---|---|
-| `laporan` | A4 / Letter, 3 pp | Georgia annual-report title, pine KPI ledger, quarterly chart | Disciplined, audited |
+| `financial-report` | A4 / Letter, 3 pp | Georgia annual-report title, pine KPI ledger, quarterly chart | Disciplined, audited |
 | `report` | A4, 2 pp | Masthead, serif title, standfirst, metric ledger, findings | Clear, factual |
 | `proposal` | A4, 3 pp | Flat navy hero panel, objectives, scope/timeline, investment | Persuasive, structured |
 | `invoice` | A4 / Letter, 1 p | Large "Invoice", metadata strip, table, ruled total | Precise, quiet |
 | `quotation` | A4, 1 p | Matching stationery, scope lines, ruled total, terms/signatures | Formal offer |
-| `surat` | A4 / Letter, 1 p | Ink letterhead, recipient, subject, serif body, signature | Quiet, formal |
+| `letter` | A4 / Letter, 1 p | Ink letterhead, recipient, subject, serif body, signature | Quiet, formal |
 | `resume` | A4, 1 p | 34pt Georgia name, italic headline, contact row, two-column hairline | Personal, confident |
 | `slides` | 16:9, 6 slides | Six different layouts: dark cover, statement, chart, table, quote, next steps | Narrative, varied |
-| `buku` | A5 | Title Zone art cover; quiet prose interior (`book-interior.md`) | Literary, calm |
+| `book` | A5 | Title Zone art cover; quiet prose interior (`book-interior.md`) | Literary, calm |
 | `certificate` | A4 landscape, 1 p | Left-aligned letterpress title, 52pt Georgia recipient, guilloche + red monogram seal | Ceremonial, modern |
 | `menu` | A4, 1 p | Bistro masthead, hairline section rules, names + italic descriptions, ink prices | Appetising, editorial |
 | `newsletter` | A4, 2 pp | Newspaper masthead + cover story + quiet contents rail; page 2 dispatches | Journalistic, dense |
@@ -195,8 +195,8 @@ certificate. Restraint in a letter is a feature.
 - Use `break-before: page` only for deliberate section openers; never leave
   a blank or near-empty page (a page must end naturally or be designed).
 - Verify page counts after any CSS change: 1-page docs (invoice,
-  quotation, surat, résumé, certificate, menu) stay 1; `report` 2,
-  `newsletter` 2, `laporan` 3, `proposal` 3, `slides` 6, `buku` 4.
+  quotation, letter, résumé, certificate, menu) stay 1; `report` 2,
+  `newsletter` 2, `financial-report` 3, `proposal` 3, `slides` 6, `book` 4.
 - A4/Letter templates must render clean on both sizes; never stretch a
   template to a paper class it was not designed for.
 - No placeholder text, lorem ipsum or unanswered `{{tokens}}`. Keep
@@ -207,8 +207,8 @@ certificate. Restraint in a letter is a feature.
 
 ## 9. Assets
 
-- `templates/assets/buku-cover.webp` — bundled Title Zone illustration for
-  the `buku` cover (replace with the book's own art).
+- `templates/assets/book-cover.webp` — bundled Title Zone illustration for
+  the `book` cover (replace with the book's own art).
 - `templates/assets/cover-art.svg`, `seal.svg`, `ornament.svg` — legacy
   decorative assets; optional only, not part of the current default
   directions.
