@@ -1,0 +1,12 @@
+{
+  "name": "blood-pdf-exp-bediz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "make": "node make.mjs"
+  },
+  "dependencies": {
+    "@code-a-man/bediz": "^0.0.2"
+  }
+}
