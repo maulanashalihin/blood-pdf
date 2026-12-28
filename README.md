@@ -13,21 +13,27 @@ renderers benchmarked, three approaches prototyped as branches — lives in
 
 ## Installation
 
-Agent way (recommended for general users): give your terminal agent this
-repo's `SKILL.md` — the agent installs everything and verifies it with a
-smoke test.
+Nobody installs this by hand. Give your terminal agent this repo's
+`SKILL.md` (or simply tell it: *"set up blood-pdf from
+https://github.com/maulanashalihin/blood-pdf — read SKILL.md"*).
+The agent downloads the release tarball, verifies its SHA-256, installs
+the CLI + templates, ensures the blood-browser engine is present, and
+proves it with a smoke render — then reports back. Full auto-install is
+the product's one supported path for general users.
 
-Manually, from a checkout of this repository:
+For developers working from a checkout, the same setup is one script
+(the agent runs it for you; shown here for reference):
 
 ```bash
-./install.sh            # installs the CLI + templates, ensures blood-browser exists
-blood-pdf doctor        # verifies engine + smoke render
+./install.sh            # installs CLI + templates, ensures blood-browser, smoke-tests
+blood-pdf doctor        # verify any time
 ```
 
 `install.sh` downloads nothing silently: if `blood-browser` is missing,
 provide it via `BLOOD_BROWSER_BIN=/path/to/binary` or
 `BLOOD_BROWSER_URL=… BLOOD_BROWSER_SHA256=… ./install.sh`
-(the checksum is verified before installing).
+(the checksum is verified before installing). `--uninstall` removes
+blood-pdf again (the engine binary is kept).
 
 ## Usage
 

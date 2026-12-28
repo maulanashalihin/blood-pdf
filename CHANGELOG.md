@@ -11,8 +11,9 @@ promoted from the `exp/html-blood-browser` research branch
 - Built-in template engine: HTML-escaped `{{dotted.path}}` substitution,
   `{{#each}}` loops with `{{@index}}`, aggregated missing-key errors
 - `laporan`, `invoice`, and `surat` templates + example data in `examples/`
-- `install.sh`: installs the CLI + templates and ensures the
-  `blood-browser` 0.1.1 engine exists (already present, by path, or
-  checksum-verified download)
+- Installer: one command installs a checksum-verified release tarball
+  (from a checkout or standalone), ensures the `blood-browser` 0.1.1 engine,
+  handles PATH, supports `--uninstall`, and smoke-tests via `doctor`;
+  packaging via `scripts/package-release.sh`, verified by `tests/install_smoke.sh`
 - `SKILL.md`: setup and usage instructions for AI agents
 - Test suite (`tests/`) with a stub engine + real-engine smoke render when available

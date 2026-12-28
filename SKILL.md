@@ -9,18 +9,32 @@ PDF documents are produced from an HTML template + JSON data using the
 `blood-browser` binary (pinned version 0.1.1). You (the agent) handle every
 technical step; the user only describes the document they want.
 
-## Setup (once per machine)
+## Setup (once per machine — you run this, the user never does)
 
-1. From a checkout of the blood-pdf repository, run `./install.sh`.
-   The script ensures `blood-browser` exists (already installed, or provided
-   via `BLOOD_BROWSER_BIN`, or `BLOOD_BROWSER_URL` + `BLOOD_BROWSER_SHA256`),
-   installs the `blood-pdf` CLI and templates to
-   `~/.local/bin` + `~/.local/share/blood-pdf/templates`, then smoke-tests.
-2. Verify: `blood-pdf doctor` must print `PASS engine` and
-   `PASS smoke render`. On FAIL, report it as-is — never invent your own
-   download commands outside `install.sh`.
-3. The installer is idempotent: running it again when everything is already
-   in place is safe.
+The user does not install anything by hand. You (the agent) execute the
+setup yourself, non-interactively, and report the result. Steps:
+
+1. Get a release tarball + its checksum and verify before extracting:
+   ```bash
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.1.0
+   curl -fsSL -O $REL/blood-pdf-0.1.0.tar.gz -O $REL/blood-pdf-0.1.0.tar.gz.sha256
+   # verify: recomputed sha256 must equal the first field of the .sha256 file;
+   # on mismatch STOP and report — never install unverified bytes.
+   tar -xzf blood-pdf-0.1.0.tar.gz
+   ```
+   (A pre-existing checkout of the repo is equivalent — use its `install.sh`.)
+2. Run the installer from the extracted directory: `./install.sh`
+   It ensures the `blood-browser` engine exists (already on PATH, or via
+   `BLOOD_BROWSER_BIN`, or `BLOOD_BROWSER_URL` + `BLOOD_BROWSER_SHA256`),
+   installs the CLI to `~/.local/bin/blood-pdf` and templates to
+   `~/.local/share/blood-pdf/templates`, then smoke-tests. It is idempotent:
+   re-running it when everything is in place is safe. Never invent your own
+   download/install commands outside this script.
+3. Verify: `blood-pdf doctor` must print `PASS engine` and
+   `PASS smoke render`. On FAIL, report the doctor output as-is.
+4. Tell the user setup is done (or exactly what failed). PATH note: if
+   `~/.local/bin` is not on the user's PATH, say so and give the one-line
+   fix — or re-run with `./install.sh --add-path` when they agree.
 
 ## Producing a PDF for the user
 

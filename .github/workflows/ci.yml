@@ -21,6 +21,8 @@ jobs:
       # blood-browser binary is present on the runner (skipped otherwise).
       - name: run tests
         run: python -m unittest discover -s tests -v
+      - name: installer smoke (checkout + standalone modes, stub engine)
+        run: bash tests/install_smoke.sh
       - name: report engine presence
         run: |
           if command -v blood-browser >/dev/null 2>&1; then

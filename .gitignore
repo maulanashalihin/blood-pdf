@@ -4,3 +4,4 @@ node_modules/
 *.pdf
 .DS_Store
 /prototype/blood-writer
+dist/
