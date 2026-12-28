@@ -29,6 +29,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/blood"
           bindir="$(find "$RUNNER_TEMP/blood" -name blood -type f -exec dirname {} \; | head -1)"
           echo "$bindir" >> "$GITHUB_PATH"
+          export PATH="$bindir:$PATH"
           blood version
       - name: build, package, upload
         env:
@@ -65,6 +66,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/blood"
           bindir="$(find "$RUNNER_TEMP/blood" -name blood -type f -exec dirname {} \; | head -1)"
           echo "$bindir" >> "$GITHUB_PATH"
+          export PATH="$bindir:$PATH"
           blood version
       - name: build, package, upload
         env:
@@ -103,6 +105,7 @@ jobs:
           Expand-Archive "$env:RUNNER_TEMP\$asset" -DestinationPath "$env:RUNNER_TEMP\blood" -Force
           $bindir = (Get-ChildItem "$env:RUNNER_TEMP\blood" -Recurse -Filter 'blood.exe' -File | Select-Object -First 1).DirectoryName
           $bindir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding ascii
+          $env:PATH = "$bindir;$env:PATH"
           blood version
       - name: build, package, upload
         shell: pwsh
