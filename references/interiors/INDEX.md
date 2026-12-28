@@ -21,7 +21,7 @@ the box (adapt it; replace the text with the book's own).
   half-title, title page, imprint, epigraph, contents. All centred or
   quietly left-aligned on paper; no boxes, rules or accent colour.
 - **Body** (`01-novel-body.html`) — chapters open on a new page with a
-  deep 26mm sink: a small tracked uppercase label (`Bab 01`), a 19pt
+  deep 26mm sink: a small tracked uppercase label (`Chapter 1`; localize the label text, e.g. `Bab 1`, in the data), a 19pt
   serif title, a quiet italic epigraph, then justified 10.5pt prose with
   4.8mm first-line indents and no gap between paragraphs. A single dark
   raised initial marks the chapter's first paragraph. Prose flows across
@@ -48,7 +48,7 @@ the box (adapt it; replace the text with the book's own).
     "contents_title": "Contents"
   },
   "contents": [
-    { "number": "Bab 01", "title": "…", "page": "1" }
+    { "number": "Chapter 1", "title": "…", "page": "1" }
   ]
 }
 ```
@@ -59,7 +59,7 @@ the box (adapt it; replace the text with the book's own).
 {
   "book": { "title": "", "author": "" },
   "chapters": [
-    { "number": "Bab 01", "title": "…", "paragraphs": ["…", "…"],
+    { "number": "Chapter 1", "title": "…", "paragraphs": ["…", "…"],
       "quote": "…", "quote_attr": "…" }
   ],
   "back": [

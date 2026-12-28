@@ -20,12 +20,12 @@
   },
   "contents": [
     {
-      "number": "Bab 01",
+      "number": "Chapter 1",
       "title": "The Tide Keeper",
       "page": "1"
     },
     {
-      "number": "Bab 02",
+      "number": "Chapter 2",
       "title": "What the Boats Remember",
       "page": "3"
     },
@@ -37,7 +37,7 @@
   ],
   "chapters": [
     {
-      "number": "Bab 01",
+      "number": "Chapter 1",
       "title": "The Tide Keeper",
       "paragraphs": [
         "Every morning before the town woke, the old man walked the length of the breakwater with a lantern he no longer needed. He had kept the harbor's tide tables for forty-one years, first in a ledger, then on a chalkboard, and now in the small notebook he carried everywhere, its pages swollen with salt.",
@@ -50,7 +50,7 @@
       "quote_attr": "Old harbor inscription"
     },
     {
-      "number": "Bab 02",
+      "number": "Chapter 2",
       "title": "What the Boats Remember",
       "paragraphs": [
         "The boat that returned was called the Sinar Pagi, and the boy who stepped off it was too young to have sailed on it the year it disappeared. He carried a canvas bag, a folded chart, and a letter addressed in a hand the old man recognized before he even opened it.",
