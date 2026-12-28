@@ -956,6 +956,7 @@ fn cmd_render(argv: Vec<str>) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Pr
     // Render beside the template so relative assets (images/, fonts/) resolve.
     let rendered_path = std.path.join(parent_or_dot(template_path.clone()), ".blood-pdf.rendered.html")
     std.sys.Fs.write(rendered_path.clone(), rendered.clone())?
+    let rendered_url_path = std.sys.Fs.resolve(rendered_path.clone())?
     let eargs: Vec<str> = Vec.new()
     eargs.push("pdf".clone())
     eargs.push("--paper".clone())
@@ -965,7 +966,7 @@ fn cmd_render(argv: Vec<str>) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.Pr
     eargs.push(args.margin.clone())
     eargs.push("-o".clone())
     eargs.push(args.output.clone())
-    eargs.push("file://${rendered_path}")
+    eargs.push("file://${rendered_url_path}")
     let run = run_cmd(engine.clone(), eargs, 300u64)?
     try { std.sys.Fs.remove(rendered_path.clone())? } catch { _ => {} }
     if run.timed_out {
@@ -1016,7 +1017,7 @@ fn cmd_doctor(engine_arg: str) -> u64 needs { std.sys.Env, std.sys.Fs, std.sys.P
     eargs.push("--print-background".clone())
     eargs.push("-o".clone())
     eargs.push(pdf_path.clone())
-    eargs.push("file://${html_path}")
+    eargs.push("file://${std.sys.Fs.resolve(html_path.clone())?}")
     let run = run_cmd(engine.clone(), eargs, 120u64)?
     let pdf_bytes = try { std.sys.Fs.read(pdf_path.clone())? } catch { _ => Vec.new() }
     let good = run.code == 0u64 && !run.timed_out && pdf_bytes.len() >= 4u64 && pdf_bytes[0] == 37u8 && pdf_bytes[1] == 80u8 && pdf_bytes[2] == 68u8 && pdf_bytes[3] == 70u8
