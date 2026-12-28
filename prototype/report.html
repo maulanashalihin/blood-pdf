@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Keuangan 2026 — PT Arus Nusantara Tbk</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm 16mm;
+    @bottom-center {
+      content: "PT Arus Nusantara Tbk · Laporan Keuangan 2026 · Halaman " counter(page) " dari " counter(pages);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #6b7a8d;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #1c2b3a;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  :root { }
+
+  /* ---------- header band ---------- */
+  .band {
+    background: #0f2a44;
+    color: #ffffff;
+    padding: 22px 26px 18px 26px;
+    border-bottom: 5px solid #139487;
+    margin-bottom: 18px;
+  }
+  .band .company {
+    font-size: 9pt; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #8fd8cf; font-weight: 700; margin-bottom: 6px;
+  }
+  .band h1 { font-size: 23pt; font-weight: 800; line-height: 1.1; margin-bottom: 6px; }
+  .band .sub { font-size: 10.5pt; color: #c6d4e4; }
+  .band .meta { display: table; width: 100%; margin-top: 12px; border-top: 1px solid #2b4a68; padding-top: 10px; }
+  .band .meta div { display: table-cell; font-size: 8.5pt; color: #a9bccd; }
+  .band .meta b { display: block; color: #ffffff; font-size: 9pt; margin-top: 2px; }
+
+  /* ---------- KPI cards ---------- */
+  .kpis { display: flex; margin-bottom: 18px; }
+  .kpi {
+    flex: 1; background: #f2f6fa; border-top: 4px solid #139487;
+    padding: 12px 14px 10px 14px; margin-right: 10px;
+  }
+  .kpi:last-child { margin-right: 0; }
+  .kpi .label { font-size: 8pt; letter-spacing: 1.2px; text-transform: uppercase; color: #5b6f84; font-weight: 700; }
+  .kpi .value { font-size: 19pt; font-weight: 800; color: #0f2a44; margin: 3px 0 2px 0; }
+  .kpi .note { font-size: 9pt; color: #139487; font-weight: 700; }
+  .kpi .note.neutral { color: #5b6f84; font-weight: 600; }
+
+  /* ---------- section headings ---------- */
+  h2 {
+    font-size: 13pt; font-weight: 800; color: #0f2a44;
+    border-bottom: 2px solid #139487; padding-bottom: 4px; margin: 20px 0 10px 0;
+  }
+  h2 .no { color: #139487; }
+  p { margin-bottom: 8px; }
+  ul.tight { margin: 0 0 10px 18px; }
+  ul.tight li { margin-bottom: 4px; }
+  .small { font-size: 9pt; color: #54687d; }
+
+  /* ---------- tables ---------- */
+  table.data { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 10pt; }
+  table.data th {
+    background: #0f2a44; color: #ffffff; text-align: right;
+    padding: 8px 10px; font-weight: 700;
+  }
+  table.data th:first-child { text-align: left; }
+  table.data td { padding: 6px 10px; text-align: right; border-bottom: 1px solid #dbe4ee; }
+  table.data td:first-child { text-align: left; }
+  table.data tr:nth-child(even) td { background: #f6f9fb; }
+  table.data tr.subtotal td { font-weight: 700; background: #e8f0f6 !important; border-top: 1.5px solid #0f2a44; }
+  table.data tr.grand td {
+    font-weight: 800; color: #0f2a44; background: #d9e8e2 !important;
+    border-top: 2px solid #139487; border-bottom: 2.5px double #139487;
+  }
+  .num-neg { color: #54687d; }
+  .up { color: #0d7a6e; font-weight: 700; }
+  .down { color: #b3541e; font-weight: 700; }
+
+  /* ---------- quarterly bar chart ---------- */
+  .chart-box { border: 1px solid #dbe4ee; padding: 16px 18px 12px 18px; margin-bottom: 16px; background: #ffffff; }
+  .chart-title { font-size: 10pt; font-weight: 800; color: #0f2a44; margin-bottom: 2px; }
+  .chart-sub { font-size: 8.5pt; color: #6b7a8d; margin-bottom: 12px; }
+  .qchart { display: flex; align-items: stretch; height: 190px; border-bottom: 2px solid #0f2a44; padding: 0 8px; }
+  .qcol { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .qval { font-size: 9.5pt; font-weight: 800; color: #0f2a44; margin-bottom: 5px; }
+  .qbar { width: 58px; background: #139487; border-radius: 3px 3px 0 0; }
+  .qbar.last { background: #0f2a44; }
+  .qlabels { display: flex; padding: 6px 8px 0 8px; }
+  .qlabels div { flex: 1; text-align: center; font-size: 9pt; font-weight: 700; color: #54687d; }
+
+  /* ---------- horizontal segment bars ---------- */
+  .seg-row { display: flex; align-items: center; margin-bottom: 9px; }
+  .seg-name { width: 180px; font-size: 10pt; font-weight: 600; }
+  .seg-track { flex: 1; background: #e8f0f6; height: 20px; margin: 0 12px; }
+  .seg-fill { height: 20px; background: #139487; }
+  .seg-fill.b2 { background: #0f2a44; }
+  .seg-fill.b3 { background: #5b8db8; }
+  .seg-fill.b4 { background: #9db8cc; }
+  .seg-val { width: 120px; text-align: right; font-size: 10pt; font-weight: 700; color: #0f2a44; }
+
+  .two-col { display: flex; }
+  .two-col .col { flex: 1; }
+  .two-col .col:first-child { margin-right: 22px; }
+
+  .callout {
+    background: #eef6f4; border-left: 5px solid #139487;
+    padding: 12px 16px; margin: 14px 0 16px 0; font-size: 10pt;
+  }
+  .page-break { break-before: page; }
+  .avoid-break { break-inside: avoid; }
+  .footnote { font-size: 8.5pt; color: #6b7a8d; border-top: 1px solid #dbe4ee; padding-top: 8px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="band">
+  <div class="company">PT Arus Nusantara Tbk</div>
+  <h1>Laporan Keuangan Tahunan 2026</h1>
+  <div class="sub">Ringkasan kinerja untuk tahun buku yang berakhir 31 Desember 2026</div>
+  <div class="meta">
+    <div>Periode laporan<b>Tahun buku 2026</b></div>
+    <div>Basis penyajian<b>PSAK / IFRS</b></div>
+    <div>Mata uang<b>Rupiah (Rp)</b></div>
+    <div>Satuan angka<b>Rp miliar</b></div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="label">Pendapatan</div>
+    <div class="value">4.280</div>
+    <div class="note">+18,6% yoy</div>
+  </div>
+  <div class="kpi">
+    <div class="label">EBITDA</div>
+    <div class="value">732</div>
+    <div class="note">+35,6% yoy</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Laba Bersih</div>
+    <div class="value">375</div>
+    <div class="note">+61,6% yoy</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Margin EBITDA</div>
+    <div class="value">17,1%</div>
+    <div class="note neutral">dari pendapatan</div>
+  </div>
+</div>
+
+<h2><span class="no">01</span> · Sorotan Manajemen</h2>
+<ul class="tight">
+  <li><b>Pendapatan tumbuh double-digit</b> sebesar 18,6% yoy, didorong segmen Cloud &amp; Data yang naik 24% seiring ekspansi pelanggan enterprise.</li>
+  <li><b>Margin kotor membaik ke 37,0%</b> (2025: 35,2%) berkat efisiensi infrastruktur cloud dan otomatisasi operasional.</li>
+  <li><b>Laba bersih melonjak 61,6%</b> menjadi Rp375 miliar, ditopang kenaikan laba usaha 45,0% dan penurunan beban keuangan.</li>
+  <li><b>Posisi kas tetap kuat</b> di Rp1.142 miliar setelah belanja modal Rp398 miliar untuk pembangunan pusat data tahap kedua.</li>
+</ul>
+
+<div class="chart-box avoid-break">
+  <div class="chart-title">Pendapatan per Kuartal — 2026</div>
+  <div class="chart-sub">Rp miliar · total tahun buku 2026: Rp4.280 miliar</div>
+  <div class="qchart">
+    <div class="qcol"><div class="qval">980</div><div class="qbar" style="height:128px"></div></div>
+    <div class="qcol"><div class="qval">1.045</div><div class="qbar" style="height:137px"></div></div>
+    <div class="qcol"><div class="qval">1.102</div><div class="qbar" style="height:144px"></div></div>
+    <div class="qcol"><div class="qval">1.153</div><div class="qbar last" style="height:151px"></div></div>
+  </div>
+  <div class="qlabels"><div>Q1</div><div>Q2</div><div>Q3</div><div>Q4</div></div>
+</div>
+
+<div class="callout">
+  <b>Intisari:</b> Perseroan menutup 2026 dengan pertumbuhan pendapatan, profitabilitas, dan arus kas operasi
+  yang melampaui tahun sebelumnya, sambil tetap menjaga struktur permodalan yang konservatif
+  (rasio utang terhadap ekuitas 0,86x).
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page-break"></div>
+<h2><span class="no">02</span> · Laporan Laba Rugi</h2>
+<p class="small">Untuk tahun yang berakhir 31 Desember · dalam Rp miliar, kecuali laba per saham</p>
+<table class="data">
+  <tr><th>Keterangan</th><th>2025</th><th>2026</th><th>Perubahan</th></tr>
+  <tr><td>Pendapatan</td><td>3.610</td><td>4.280</td><td class="up">+18,6%</td></tr>
+  <tr><td>Beban pokok pendapatan</td><td class="num-neg">(2.340)</td><td class="num-neg">(2.695)</td><td>+15,2%</td></tr>
+  <tr class="subtotal"><td>Laba kotor</td><td>1.270</td><td>1.585</td><td class="up">+24,8%</td></tr>
+  <tr><td>Beban penjualan &amp; pemasaran</td><td class="num-neg">(420)</td><td class="num-neg">(498)</td><td>+18,6%</td></tr>
+  <tr><td>Beban umum &amp; administrasi</td><td class="num-neg">(310)</td><td class="num-neg">(355)</td><td>+14,5%</td></tr>
+  <tr><td>Penyusutan &amp; amortisasi</td><td class="num-neg">(180)</td><td class="num-neg">(210)</td><td>+16,7%</td></tr>
+  <tr class="subtotal"><td>Laba usaha (EBIT)</td><td>360</td><td>522</td><td class="up">+45,0%</td></tr>
+  <tr><td>Pendapatan keuangan</td><td>45</td><td>62</td><td class="up">+37,8%</td></tr>
+  <tr><td>Beban keuangan</td><td class="num-neg">(95)</td><td class="num-neg">(88)</td><td class="down">-7,4%</td></tr>
+  <tr class="subtotal"><td>Laba sebelum pajak</td><td>310</td><td>496</td><td class="up">+60,0%</td></tr>
+  <tr><td>Beban pajak penghasilan</td><td class="num-neg">(78)</td><td class="num-neg">(121)</td><td>+55,1%</td></tr>
+  <tr class="grand"><td>Laba tahun berjalan</td><td>232</td><td>375</td><td>+61,6%</td></tr>
+  <tr><td>Laba per saham dasar (Rp penuh)</td><td>27,3</td><td>44,1</td><td class="up">+61,6%</td></tr>
+</table>
+<p class="small">EBITDA 2026 sebesar Rp732 miliar (EBIT Rp522 miliar + penyusutan &amp; amortisasi Rp210 miliar), setara margin 17,1%.</p>
+
+<h2><span class="no">03</span> · Pendapatan per Segmen</h2>
+<div class="avoid-break">
+  <div class="seg-row"><div class="seg-name">Cloud &amp; Data</div><div class="seg-track"><div class="seg-fill" style="width:100%"></div></div><div class="seg-val">1.820 · 42,5%</div></div>
+  <div class="seg-row"><div class="seg-name">Perangkat Lunak</div><div class="seg-track"><div class="seg-fill b2" style="width:72%"></div></div><div class="seg-val">1.310 · 30,6%</div></div>
+  <div class="seg-row"><div class="seg-name">Jasa Profesional</div><div class="seg-track"><div class="seg-fill b3" style="width:40%"></div></div><div class="seg-val">720 · 16,8%</div></div>
+  <div class="seg-row"><div class="seg-name">Lainnya</div><div class="seg-track"><div class="seg-fill b4" style="width:24%"></div></div><div class="seg-val">430 · 10,1%</div></div>
+</div>
+<p class="small">Segmen Cloud &amp; Data menjadi kontributor terbesar dengan pertumbuhan 24% yoy dan menyumbang hampir separuh pendapatan Perseroan.</p>
+
+<!-- ================= PAGE 3 ================= -->
+<div class="page-break"></div>
+<h2><span class="no">04</span> · Neraca Ringkas</h2>
+<p class="small">Per 31 Desember · dalam Rp miliar</p>
+<table class="data">
+  <tr><th>Keterangan</th><th>2025</th><th>2026</th></tr>
+  <tr><td>Kas &amp; setara kas</td><td>890</td><td>1.142</td></tr>
+  <tr><td>Piutang usaha</td><td>640</td><td>728</td></tr>
+  <tr><td>Persediaan &amp; aset lancar lain</td><td>310</td><td>356</td></tr>
+  <tr class="subtotal"><td>Total aset lancar</td><td>1.840</td><td>2.226</td></tr>
+  <tr><td>Aset tidak lancar</td><td>2.000</td><td>2.334</td></tr>
+  <tr class="grand"><td>Total aset</td><td>3.840</td><td>4.560</td></tr>
+  <tr><td>Total liabilitas</td><td>1.920</td><td>2.105</td></tr>
+  <tr><td>Total ekuitas</td><td>1.920</td><td>2.455</td></tr>
+  <tr class="subtotal"><td>Total liabilitas &amp; ekuitas</td><td>3.840</td><td>4.560</td></tr>
+</table>
+
+<div class="two-col">
+  <div class="col">
+    <h2><span class="no">05</span> · Rasio Kunci</h2>
+    <table class="data">
+      <tr><th>Rasio</th><th>2025</th><th>2026</th></tr>
+      <tr><td>Utang / Ekuitas</td><td>1,00x</td><td>0,86x</td></tr>
+      <tr><td>ROE</td><td>12,1%</td><td>15,3%</td></tr>
+      <tr><td>ROA</td><td>6,0%</td><td>8,2%</td></tr>
+      <tr><td>Margin laba bersih</td><td>6,4%</td><td>8,8%</td></tr>
+    </table>
+  </div>
+  <div class="col">
+    <h2><span class="no">06</span> · Arus Kas 2026</h2>
+    <table class="data">
+      <tr><th>Aktivitas</th><th>Rp miliar</th></tr>
+      <tr><td>Operasi</td><td>812</td></tr>
+      <tr><td>Investasi</td><td class="num-neg">(398)</td></tr>
+      <tr><td>Pendanaan</td><td class="num-neg">(162)</td></tr>
+      <tr class="subtotal"><td>Kenaikan kas bersih</td><td>252</td></tr>
+      <tr><td>Kas awal tahun</td><td>890</td></tr>
+      <tr class="grand"><td>Kas akhir tahun</td><td>1.142</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="footnote">
+  Catatan: Angka dalam Rp miliar dibulatkan ke satuan terdekat; persentase dihitung dari angka yang tidak dibulatkan.
+  Berbasis PSAK (Standar Akuntansi Keuangan Indonesia) yang konvergen dengan IFRS.
+  <b>Dokumen ini bersifat ilustrasi — seluruh data merupakan contoh fiktif</b> dan bukan merupakan laporan keuangan
+  sungguhan dari emiten mana pun.
+</div>
+
+</body>
+</html>
