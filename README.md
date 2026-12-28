@@ -153,38 +153,47 @@ of every template are committed as `examples/<name>.pdf`.
 
 ## Benchmarks
 
-The same 3-page report (the `financial-report/` design: header band, KPI
-cards, quarterly chart, statements, balances), rebuilt with each generator
-and judged from PNG renders. Warm median of 5 runs including process
-startup, Apple silicon, December 2026:
+Fair test: every HTML engine gets the **same filled template** — the shipped
+`templates/financial-report.html` filled with `examples/financial-report.json`
+(3 A4 pages; HTML exported with `blood-pdf render … --keep-html`). Warm
+median of 5 fresh-process runs including startup, Apple silicon, December
+2026; Max RSS from `/usr/bin/time -l`. Each tool runs its own default
+backend — blood-browser for blood-pdf, WeasyPrint's own renderer, ReportLab
+inside xhtml2pdf, Chromium via Playwright; no Python engine goes through
+blood-browser. Reproduce with `scripts/benchmark_templates.py`.
 
-| Generator | Compose (warm) | Memory | PDF size |
-|---|---|---|---|
-| **blood-pdf** (Blood binary + blood-browser) | **0.03s** | **31 MB** | 49 KB |
-| ReportLab (Python, imperative) | 0.09s | 35 MB | 8.5 KB |
-| PyMuPDF (Python, imperative) | 0.17s | 58 MB | 54 KB |
-| xhtml2pdf (Python, HTML→ReportLab) | 0.25s | — | 13 KB (4 pages, layout broken) |
-| WeasyPrint (Python, HTML/CSS) | 0.38s | 103 MB | 26 KB |
-| Chromium via Playwright (Python driver) | 1.15s | 195 MB | 124 KB |
+| Engine | Compose (warm) | Max RSS | PDF size | Runtime dependencies |
+|---|---|---|---|---|
+| **blood-pdf** (Blood binary + blood-browser) | **0.03s** | **31 MB** | **66 KB** | **None** — 2 native binaries (0.6 MB CLI + 24 MB engine, ~25 MB total) |
+| xhtml2pdf 0.2.29 (Python, HTML→ReportLab) | 0.27s | 65 MB | 13 KB (layout broken) | Python 3.14 (88 MB) + ~54 MB pip packages (xhtml2pdf, ReportLab, lxml, Pillow, pypdf, svglib, html5lib) |
+| Chromium via Playwright 1.66 (Python) | 0.37s | 130 MB† | 211 KB | Python 3.14 (88 MB) + Playwright (~170 MB incl. Node driver) + Chromium headless shell (~210 MB; full Chromium ~380 MB) |
+| WeasyPrint 68.1 (Python, HTML/CSS) | 0.44s | 105 MB | 39 KB | Python 3.14 (88 MB) + ~44 MB pip packages + system Pango/Cairo/HarfBuzz/Fontconfig |
 
-(Typst, a non-Python baseline, is next at 0.05s. CLI startup alone:
-3 ms for the Blood binary, vs 29 ms for the former Python CLI.)
+† Chromium runs several helper processes; summed RSS peaks around 470 MB.
+`/usr/bin/time -l` reports the largest single process.
 
-On the shipped templates — same substituted HTML through both engines —
-`invoice` renders in 0.02s (blood-pdf) vs 0.33s (WeasyPrint) and `financial-report`
-in 0.03s vs 0.43s, with page-1 output visually indistinguishable. The
-practical differences are footprint and loop speed: two checksum-verified
-native binaries (0.6 MB CLI + 24 MB engine, no interpreter), versus pip
-environments (Playwright's browser alone is ~380 MB), and about 3 seconds
-per 100 documents against ~38 for WeasyPrint and ~115 for Chromium. The trade-offs are equally
-concrete: blood-browser files run larger than WeasyPrint's (font
-subsetting), its CSS subset has no JavaScript or Grid, and xhtml2pdf-class
-engines quietly break flex layouts (stacked headers, missing chart bars,
-wrong pagination) — see
-[Known limitations](#known-limitations). Each Python tool keeps its niche:
-WeasyPrint for advanced paged media, ReportLab for the smallest files,
+All three pages are visually indistinguishable between blood-pdf, WeasyPrint
+and Chromium; xhtml2pdf ignores flex/`box-sizing` (chart bars disappear,
+spacing breaks). On the one-page `invoice` template with the same method:
+blood-pdf 0.02s, xhtml2pdf 0.20s, WeasyPrint 0.33s, Chromium 0.37s. Per 100
+documents on `financial-report`: ~3s (blood-pdf) vs ~27s (xhtml2pdf), ~37s
+(Chromium), ~44s (WeasyPrint). The footprint difference is sharper: two
+native binaries against an interpreter, pip packages and (for Chromium) a
+browser download. The trade-offs are equally concrete: blood-browser files
+run larger than WeasyPrint's (font subsetting), its CSS subset has no
+JavaScript or Grid, and xhtml2pdf-class engines quietly break flex layouts —
+see [Known limitations](#known-limitations). Each Python tool keeps its
+niche: WeasyPrint for advanced paged media, ReportLab for the smallest files,
 PyMuPDF for post-processing (mind its AGPL/commercial dual license), and
 Chromium when a document genuinely needs the web platform.
+
+Tools that do not consume HTML templates — ReportLab, PyMuPDF, Typst, LaTeX
+— rebuild the document in their own API instead, so they cannot enter a
+same-file race. That study (same content, separate source file per tool)
+lives in [`RESEARCH.md`](RESEARCH.md); footprints range from ReportLab
+(Python 3.14 + ~24 MB packages) and PyMuPDF (Python 3.14 + ~377 MB packages
+with deps) to Typst (single 43 MB binary) and LaTeX/Tectonic (19 MB binary
+plus a downloaded TeX bundle).
 
 ## Skill reference library
 
@@ -243,10 +252,10 @@ identically everywhere. The README banner is drawn with
 ## Research
 
 v1 is the HTML-rendering path. The full study behind that choice — the
-six-renderer comparison this benchmark re-runs, plus the three prototyped
-approaches — lives in [`RESEARCH.md`](RESEARCH.md) and
-[`APPROACHES.md`](APPROACHES.md); the generator implementations behind the
-numbers are under [`financial-report/`](financial-report/).
+six-renderer study, plus the three prototyped approaches — lives in
+[`RESEARCH.md`](RESEARCH.md) and [`APPROACHES.md`](APPROACHES.md); the
+generator implementations behind its numbers are under
+[`financial-report/`](financial-report/).
 
 ## License
 
