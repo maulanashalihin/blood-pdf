@@ -42,23 +42,32 @@ in one line which you picked and why — then keep going.
 One layout per cover. A second may donate one idea (a rule, a bar); never
 blend three.
 
-### 3. Get the artwork
+### 3. Get the artwork (photo **or illustration**)
 
-Every layout is image-led. In order of preference:
+Every layout is image-led — the art does not have to be a photograph.
+Literary, classic, children's, essay and how-to books often want an
+illustration (generated, commissioned, or an open-license/public-domain
+plate). In order of preference:
 
-1. **The user's own image** (author photo, brand art, archival shot).
-2. **Search a free stock photo** — follow `covers/media.md` §1: write a
+1. **The user's own image** (author photo, brand art, archival shot,
+   commissioned illustration).
+2. **Generate it** — with an image-generation tool, use the prompts in
+   `covers/media.md` §3 (editorial illustration, still life, conceptual
+   space, duotone portrait, landscape). Ask for 2:3 portrait, no text, one
+   calm negative zone for the title, limited palette.
+3. **Search a free stock photo** — follow `covers/media.md` §1: write a
    shot list from the layout's calm zone, search 3–5 concrete queries with
    the portrait filter — `blood-browser links "<search URL>" --json` lists
    photo pages with descriptions (it ships with blood-pdf) — shortlist by
    eye (`covers/media-sheet.jpg`), check licence + resolution, download
    full size into `assets/`.
-3. **Generate it** — use the image-generation tool if you have one, with
-   the prompts in `covers/media.md` §3. Ask for 2:3 portrait, no text, one
-   calm negative zone for the title, limited palette.
-4. No image generator, no suitable stock, and the user has no art: say so
-   and ask for their image. Do not ship a bare typographic box or a fake
-   image placeholder — that is not an industry-grade cover.
+4. **Open-license / public-domain illustration** — `covers/media.md` §5:
+   unDraw, Humaaans, Open Peeps, Open Doodles, The Met Open Access,
+   Smithsonian, Rawpixel, Old Book Illustrations, etc. Check the licence,
+   record the source.
+5. No image generator, no suitable photo or illustration, and the user has
+   no art: say so and ask for their image. Do not ship a bare typographic
+   box or a fake image placeholder — that is not an industry-grade cover.
 
 Resolution: at least 1200×1800 px for an A5 PDF, 1748×2480 px (300 dpi) for print. Save the art in `assets/`. Inspect it before building: faces/hands/lettering
 artifacts (if generated), busy detail under the text zone, and whether a

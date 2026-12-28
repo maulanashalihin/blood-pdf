@@ -1,12 +1,17 @@
 # Cover art shelf
 
 Artwork is what separates an industry-standard cover from a typographic
-exercise. Get it from one of these places, in this order:
+exercise. Not every cover needs a photograph — literary, classic,
+children's, how-to and essay books often want **illustration**. Get the
+artwork from one of these places, in this order:
 
-1. **The user's own image** (author photo, brand art, archival shot).
-2. **Search a free stock photo** — workflow and shelf below.
-3. **Generate it** if you have an image-generation tool.
-4. **Procedural art** (CSS/SVG/script) as the last resort.
+1. **The user's own image** (author photo, brand art, archival shot,
+   commissioned illustration).
+2. **Generate it** if you have an image-generation tool — illustration or
+   photographic still-life, made for this cover (§3).
+3. **Search a free stock photo** — workflow and shelf below (§1–2).
+4. **An open-license or public-domain illustration** (§5).
+5. **Procedural art** (CSS/SVG/script) as the last resort (§4).
 
 Never use watermarked previews, brand logos, celebrities, or invented
 URLs. Record the source (prompt, or stock site + photo id/URL) in the
@@ -206,6 +211,55 @@ artwork in CSS/SVG (discs, arcs, bands, a giant numeral, grain) and use
 it as the cover's art layer — but a cover with no real art is a last
 resort, not the default. For procedural raster art, a small script works
 too; save the result in `assets/` like any other art.
+
+## 5. Illustration sources
+
+For illustrated covers, first try **generating an original illustration**
+(§3, "Editorial illustration" prompt — it gives a light, quiet title zone
+by design) or the user's commissioned art. When you need ready-made
+illustration or classic art, these libraries are free and their licences
+are clear. Check the item page and record the source either way.
+
+### Modern illustration libraries
+
+| Source | Licence | Style | Notes |
+|---|---|---|---|
+| [unDraw](https://undraw.co) | free, personal + commercial, no attribution | flat vector people/scenes, recolourable | Change the accent colour to the book's palette; avoid stock "corporate" look by cropping tight and pairing with editorial type |
+| [Humaaans](https://www.humaaans.com) | CC0 | mix-and-match vector people | Build one figure; download SVG/PNG |
+| [Open Peeps](https://www.openpeeps.com) | CC0 | hand-drawn vector people, many poses | Good for warm, human covers |
+| [Open Doodles](https://opendoodles.com) | free, no credit needed | loose sketchy doodles | Playful, essay, zine |
+| [Openclipart](https://openclipart.org) | public domain (check item) | generic vector clipart | Quality varies; use only with heavy art direction |
+| [Storyset](https://storyset.com) | free with attribution | flat vector scenes | Only if a credit can be printed or the user agrees |
+
+### Public-domain art & vintage illustration archives
+
+| Source | Licence | Good for | Notes |
+|---|---|---|---|
+| [The Met Open Access](https://www.metmuseum.org/art/collection/search?showOnly=openAccess) | CC0 for Open Access works | paintings, prints, classical art | Filter "Open Access"; download the full image |
+| [Smithsonian Open Access](https://www.si.edu/openaccess) | CC0 | history, science, portraits, objects | Large archive; filter CC0 |
+| [Art Institute of Chicago](https://www.artic.edu/collection) | CC0 for public-domain images | paintings, drawings, design | Check the "Open Access" badge |
+| [Rijksmuseum](https://www.rijksmuseum.nl/en/rijksstudio) | public domain for 2D works | Dutch Golden Age, prints, drawings | Download high-res; check the item page |
+| [NYPL Digital Collections](https://digitalcollections.nypl.org) | public domain items marked | maps, posters, illustration, photographs | Filter "Public Domain" |
+| [Rawpixel](https://www.rawpixel.com) | CC0 / public domain collections | vintage illustrations, botanicals, artwork | Download the public-domain file |
+| [Old Book Illustrations](https://www.oldbookillustrations.com) | public domain (check page) | 19th-century engravings, literary plates | Perfect for classic/literary covers |
+| [Biodiversity Heritage Library](https://www.flickr.com/photos/biodivlibrary/) | public domain | botanical and natural-history plates | Amazing for nature/essay covers |
+| [Wikimedia Commons](https://commons.wikimedia.org) | varies (PD / CC) | everything, especially historical | Check the licence and credit CC BY |
+| [Openverse](https://openverse.org) | varies (CC0–CC BY) | cross-collection search | Check each item |
+
+### Using illustration in the cover layouts
+
+- **01 Title Zone** — full-bleed illustration with a quiet light top
+  (the reference art itself is an illustration).
+- **04 Top Art Band / 05 Gallery Plate** — illustration in a rectangular
+  window or inset plate on paper.
+- **06 Arch** — a centered illustration cropped in the arch on paper.
+- **02 Scrim** — busy/dark illustration with the bottom gradient scrim.
+
+Keep the title out of the illustration's busy detail; if the illustration
+has no calm zone, use a layout with a solid band (02/03/04). For a
+transparent cut-out illustration, place it on a flat field (cream/ink) and
+put the title above or below. **Animated / video illustration is not for
+print** — pause on a clean frame or use the static still.
 
 ## Art rules (all sources)
 

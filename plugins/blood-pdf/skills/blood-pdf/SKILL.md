@@ -217,8 +217,8 @@ When working from the skill folder before setup, read `references/`,
    - `references/book-cover.md` — book-cover playbook: pick one of 10
      reference layouts by eye (`references/covers/sheet-1.jpg` /
      `sheet-2.jpg`), art shelf + photo-search workflow + generate prompts
-     in `references/covers/media.md`, title sizing, look-and-fix rubric,
-     full-bleed workflow.
+     + illustration sources in `references/covers/media.md`, title sizing,
+     look-and-fix rubric, full-bleed workflow.
    - `references/engine-limits.md` — supported CSS and known engine gaps.
    - `references/review.md` — blocking defects, 1–10 rubric, fix loop.
 
