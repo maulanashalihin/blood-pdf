@@ -16,7 +16,9 @@ You execute setup yourself, non-interactively, and report the result. There
 is no installer script and no Python involved: everything is two native
 binaries — `blood-pdf` (this CLI) and the pinned `blood-browser` engine
 (0.1.12) — plus plain-text templates/data. Do the steps with your native
-shell: bash on macOS/Linux, PowerShell on Windows.
+shell: bash on macOS/Linux, PowerShell on Windows. Run steps 2–4 in a
+single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
+`$work`/`$payload`/`$share`) do not persist between separate tool calls.
 
 1. Check first — do not reinstall a healthy toolchain. If `blood-pdf` is
    on PATH, `blood-pdf version` shows the version pinned in this guide,
@@ -134,12 +136,24 @@ shell: bash on macOS/Linux, PowerShell on Windows.
      cp "$SHARE/examples/INDEX.md" "$dest/examples/INDEX.md"
    done
    ```
-   PowerShell equivalent: same candidate list (`$HOME\.claude\skills`,
-   `$HOME\.config\opencode\skills`, `$env:CODEX_HOME\skills` or
-   `$HOME\.codex\skills`, `$HOME\.agents\skills`), `Test-Path` on the
-   parent, then `Copy-Item` the same four pieces into
-   `<root>\blood-pdf\`. When no candidate exists, say so — the
-   plugin/zip/manual registration below is the fallback.
+   PowerShell loop (Windows):
+   ```powershell
+   $candidates = @("$HOME\.claude\skills", "$HOME\.config\opencode\skills", "$HOME\.agents\skills")
+   if ($env:CODEX_HOME) { $candidates += Join-Path $env:CODEX_HOME 'skills' } else { $candidates += "$HOME\.codex\skills" }
+   foreach ($root in $candidates) {
+     if (-not (Test-Path (Split-Path $root -Parent))) { continue }
+     $dest = Join-Path $root 'blood-pdf'
+     New-Item -ItemType Directory -Force (Join-Path $dest 'examples') | Out-Null
+     Copy-Item "$share\SKILL.md" "$dest\SKILL.md" -Force
+     Remove-Item (Join-Path $dest 'references') -Recurse -Force -ErrorAction SilentlyContinue
+     Remove-Item (Join-Path $dest 'gallery') -Recurse -Force -ErrorAction SilentlyContinue
+     Copy-Item "$share\references" (Join-Path $dest 'references') -Recurse -Force
+     Copy-Item "$share\gallery" (Join-Path $dest 'gallery') -Recurse -Force
+     Copy-Item "$share\examples\INDEX.md" (Join-Path $dest 'examples\INDEX.md') -Force
+   }
+   ```
+   When no candidate exists, say so — the plugin/zip/manual registration
+   below is the fallback.
 5. Verify: `blood-pdf doctor` must print `PASS engine` and
    `PASS smoke render`. On FAIL, report the doctor output as-is.
 6. Tell the user setup is done (or exactly what failed), including where
