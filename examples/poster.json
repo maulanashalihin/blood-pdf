@@ -6,11 +6,21 @@
     "date": "Saturday, 14 February 2027",
     "time": "09:00–16:00 (UTC+7)",
     "venue": "Jakarta Convention Center",
-    "contact": "Registration: forum@arus.example · (021) 555-0100"
+    "contact": "Registration: forum@arus.example · (021) 555-0100",
+    "watermark": "2027"
   },
   "speakers": [
-    { "name": "Ratna Prameswari", "role": "Chief Operating Officer, PT Arus Nusantara Tbk" },
-    { "name": "Bimo Aditama", "role": "Urban Data Researcher, Universitas Indonesia" },
-    { "name": "Sari Wulandari", "role": "Head of Communication and Informatics Agency" }
+    {
+      "name": "Ratna Prameswari",
+      "role": "Chief Operating Officer, PT Arus Nusantara Tbk"
+    },
+    {
+      "name": "Bimo Aditama",
+      "role": "Urban Data Researcher, Universitas Indonesia"
+    },
+    {
+      "name": "Sari Wulandari",
+      "role": "Head of Communication and Informatics Agency"
+    }
   ]
 }

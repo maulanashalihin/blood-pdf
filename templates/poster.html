@@ -25,7 +25,7 @@
     text-transform: uppercase; color: #ffb3bc; margin-bottom: 10mm;
   }
   h1 {
-    font-size: 58pt; font-weight: 800; line-height: 1.02;
+    font-size: 66pt; font-weight: 800; line-height: 1.02;
     text-transform: uppercase; margin-bottom: 8mm;
   }
   .tagline { font-size: 17pt; color: #f3c6cc; line-height: 1.4; margin-bottom: 14mm; }
@@ -53,6 +53,10 @@
   .poster-art {
     position: absolute; right: 0; bottom: 14mm; width: 115mm; opacity: 0.22;
   }
+  .poster .watermark {
+    position: absolute; right: 8mm; bottom: 30mm; line-height: 1;
+    font-size: 110pt; font-weight: 800; color: #ffffff; opacity: 0.10;
+  }
   .foot {
     margin-top: auto;
     border-top: 1px solid #6e1220;
@@ -76,6 +80,7 @@
   <div class="speakers-h">Speakers</div>
   {{#each speakers}}<div class="speaker"><div class="nm">{{name}}</div><div class="rl">{{role}}</div></div>{{/each}}
 
+  <div class="watermark">{{event.watermark}}</div>
   <img class="poster-art" src="assets/cover-art.svg" alt="">
   <div class="foot">{{event.contact}}</div>
 </div>

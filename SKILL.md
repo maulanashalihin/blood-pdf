@@ -71,6 +71,18 @@ report the result. Steps:
 
 ### Design guidance (what makes output attractive)
 
+**First impression is a requirement, not a bonus.** The first page must
+land within seconds: one unmistakable focal point (a hero title, an
+oversized key number, or a full-bleed cover), strong contrast, and
+generous scale — never a flat wall of small, equal-weight text. Calibrate
+boldness to the document's purpose: financial reports earn trust through
+oversized KPIs and disciplined tables; invoices through one dominant
+total; letters through restrained elegance (a flat, formal page *is* the
+correct first impression there); slides and posters may be loud;
+book covers should look like book covers. When delivering, check the
+first page at thumbnail size: if the focal point does not read instantly,
+enlarge it before anything else.
+
 Templates provide rhythm and components; **you** choose the composition
 for each document. Prefer assembling from the proven vocabulary over
 inventing raw CSS per page:
