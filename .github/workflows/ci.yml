@@ -10,7 +10,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macOS runners dropped: they queue for a very long time on this
+        # repo. Ubuntu covers the test suite; Windows has its own job.
+        os: [ubuntu-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,3 +32,50 @@ jobs:
           else
             echo "blood-browser tidak ada di runner ini; smoke render engine asli dilewati"
           fi
+
+  windows-smoke:
+    name: windows terminal smoke
+    runs-on: windows-latest
+    env:
+      BLOOD_BROWSER_BIN: ${{ runner.temp }}\blood-browser.exe
+      BLOOD_PDF_TEMPLATES: ${{ github.workspace }}\templates
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Same engine pin as SKILL.md / install.sh.
+      - name: download pinned engine and verify sha256
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $url = 'https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/blood-browser-windows-x64.exe'
+          Invoke-WebRequest $url -OutFile $env:BLOOD_BROWSER_BIN
+          $pin = 'b83a2c8b4466dac694748d11e6264b6a1f3d762da2c1067ee7c26942cd97e499'
+          $got = (Get-FileHash $env:BLOOD_BROWSER_BIN -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $pin) { throw "engine checksum mismatch: $got" }
+          & $env:BLOOD_BROWSER_BIN version
+      # Installed layout, as the SKILL.md PowerShell setup creates it:
+      # extensionless CLI script plus .cmd/.ps1 launchers in one bin dir.
+      - name: assemble installed layout (cli + launchers)
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:RUNNER_TEMP 'bin'
+          New-Item -ItemType Directory -Force $bin | Out-Null
+          Copy-Item blood-pdf, blood-pdf.cmd, blood-pdf.ps1 $bin
+          Get-ChildItem $bin | Select-Object Name
+      - name: version via cmd shim
+        shell: cmd
+        run: '"%RUNNER_TEMP%\bin\blood-pdf.cmd" version'
+      - name: version via PowerShell shim
+        shell: pwsh
+        run: pwsh -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\bin\blood-pdf.ps1" version
+      - name: render invoice and doctor (real Windows engine)
+        shell: pwsh
+        run: |
+          & "$env:RUNNER_TEMP\bin\blood-pdf.cmd" render invoice --data "$PWD\examples\invoice.json" -o "$env:RUNNER_TEMP\invoice.pdf"
+          if ($LASTEXITCODE -ne 0) { throw "render failed with exit code $LASTEXITCODE" }
+          $bytes = [System.IO.File]::ReadAllBytes("$env:RUNNER_TEMP\invoice.pdf")
+          if ([System.Text.Encoding]::ASCII.GetString($bytes[0..3]) -ne '%PDF') { throw 'invoice.pdf is not a PDF' }
+          & "$env:RUNNER_TEMP\bin\blood-pdf.cmd" doctor
+          if ($LASTEXITCODE -ne 0) { throw "doctor failed with exit code $LASTEXITCODE" }
