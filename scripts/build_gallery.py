@@ -28,7 +28,7 @@ ORDER = [
     ("newsletter", "A4 · 2 pages"),
     ("menu", "A4 · 1 page"),
     ("certificate", "A4 landscape"),
-    ("slides", "16:9 · 3 slides"),
+    ("slides", "16:9 · 6 slides"),
     ("buku", "A5 · 4 pages"),
     ("poster", "A3 · 1 page"),
 ]
@@ -110,7 +110,7 @@ def build_overview():
     draw.rectangle([x + 34, y + 270, x + 110, y + 274], fill=RED)
     lines = [
         "13 templates · 7 paper classes",
-        "Editorial ink + blood-red system",
+        "A distinct direction per document",
         "Tested recipes · review rubric",
         "One command: blood-pdf render",
     ]
@@ -124,15 +124,15 @@ def build_overview():
     # tile 15: design tokens card
     x, y = tile_origin(len(ORDER) + 1)
     draw.rectangle([x, y, x + tw, y + lh + fh], fill=(251, 246, 238))
-    draw.text((x + 34, y + 44), "Design tokens", fill=INK, font=font(30, bold=True))
-    draw.text((x + 34, y + 90), "one system, every paper class", fill=(125, 98, 106), font=font(19))
+    draw.text((x + 34, y + 44), "Art directions", fill=INK, font=font(30, bold=True))
+    draw.text((x + 34, y + 90), "no house kit — choose per document", fill=(125, 98, 106), font=font(19))
     swatches = [
-        ("Ink", "#1b1215", (27, 18, 21)),
-        ("Accent", "#c8102e", (200, 16, 46)),
-        ("Deep", "#7a0c1f", (122, 12, 31)),
-        ("Tint", "#fbf2f3", (251, 242, 243)),
-        ("Hairline", "#e7d5d9", (231, 213, 217)),
-        ("Paper", "#fbf6ee", (251, 246, 238)),
+        ("Ink", "#181512", (24, 21, 18)),
+        ("Paper", "#f4efe5", (244, 239, 229)),
+        ("Pine", "#1c4a3a", (28, 74, 58)),
+        ("Navy", "#1d3857", (29, 56, 87)),
+        ("Oxblood", "#6e1220", (110, 18, 32)),
+        ("River teal", "#14535a", (20, 83, 90)),
     ]
     sy = y + 150
     for label, hexv, rgb in swatches:
@@ -141,7 +141,7 @@ def build_overview():
         draw.text((x + 250, sy + 10), hexv, fill=(125, 98, 106), font=font(19))
         sy += 58
     draw.rectangle([x + 34, y + lh + fh - 64, x + tw - 34, y + lh + fh - 63], fill=GREY)
-    draw.text((x + 34, y + lh + fh - 48), "~65% paper · ~25% ink · ≤10% red",
+    draw.text((x + 34, y + lh + fh - 48), "palette · type · one signature",
               fill=(125, 98, 106), font=font(19))
 
     # tile 16: workflow card
