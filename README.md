@@ -72,6 +72,10 @@ JSON and render again.
 | `invoice` | Invoice with line items, subtotal/tax/total, payment instructions | `examples/invoice.json` |
 | `surat` | Formal letter with company letterhead and signature block | `examples/surat.json` |
 
+Templates are starting points, not locked forms: agents may copy and
+adapt them per document, or render freeform HTML of their own
+(see the template guidance in `SKILL.md`).
+
 ## Known limitations
 
 - Rendering uses the blood-browser engine subset: rely on static CSS

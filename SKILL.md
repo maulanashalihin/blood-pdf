@@ -39,6 +39,17 @@ report the result. Steps:
 ## Producing a PDF for the user
 
 1. Pick a template: `blood-pdf templates` (built in: `laporan`, `invoice`, `surat`).
+
+### Templates are starting points, not forms
+
+- Repeatable documents (invoices, periodic reports, same-layout letters):
+  fill data into the built-in template unchanged.
+- Bespoke requests (custom design, different structure or branding): copy
+  the nearest template and edit its structure/CSS freely — or write fresh
+  HTML from scratch. `blood-pdf render` accepts any HTML path, with or
+  without `--data`.
+- Never force a user's request into the closest template when the design
+  intent differs: adapt the template or create new HTML.
 2. Write the JSON data to match the template placeholders. Syntax:
    - `{{company.name}}` — dotted-path lookup, **always HTML-escaped**
      (user data containing `<script>` becomes inert text, never code).
