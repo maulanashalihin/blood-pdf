@@ -1,0 +1,8 @@
+Package {
+    name: "gen_laporan"
+    version: "0.0.0"
+    entry: "gen_laporan.main"
+    src: "src"
+    deps: []
+    toolchain: "0.0.25"
+}

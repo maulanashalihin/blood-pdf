@@ -134,16 +134,6 @@ fn run_cmd(program: str, args: Vec<str>, timeout_s: u64) -> RunResult needs { st
 // byte helpers (templates and JSON are processed as bytes; {{ }} is ASCII)
 // ---------------------------------------------------------------------------
 
-fn append_str(move buf: Vec<u8>, s: str) -> Vec<u8> {
-    let b: [u8] = s
-    let i: u64 = 0u64
-    while i < b.len() {
-        buf.push(b[i])
-        i = i + 1u64
-    }
-    buf
-}
-
 fn slice_to_vec(b: [u8], a: u64, n: u64) -> Vec<u8> {
     let out: Vec<u8> = Vec.new()
     let i = a
@@ -214,37 +204,8 @@ fn bytes_to_string(b: [u8]) -> str {
     try { std.text.from_utf8_slice(b)? } catch { _ => "" }
 }
 
-fn html_escape(s: str) -> Vec<u8> {
-    let out: Vec<u8> = Vec.new()
-    let b: [u8] = s
-    let i: u64 = 0u64
-    while i < b.len() {
-        let c = b[i]
-        if c == 38u8 {
-            out = append_str(out, "&amp;")
-        } else if c == 60u8 {
-            out = append_str(out, "&lt;")
-        } else if c == 62u8 {
-            out = append_str(out, "&gt;")
-        } else if c == 34u8 {
-            out = append_str(out, "&quot;")
-        } else if c == 39u8 {
-            out = append_str(out, "&#x27;")
-        } else {
-            out.push(c)
-        }
-        i = i + 1u64
-    }
-    out
-}
-
-fn append_bytes(move buf: Vec<u8>, b: [u8]) -> Vec<u8> {
-    let i: u64 = 0u64
-    while i < b.len() {
-        buf.push(b[i])
-        i = i + 1u64
-    }
-    buf
+fn html_escape(s: str) -> str {
+    s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#x27;")
 }
 
 // ---------------------------------------------------------------------------
@@ -492,22 +453,15 @@ fn lookup_path(root: Value, path: str, missing: Vec<str>) -> (Option<Value>, Vec
     let missing = missing.clone()
     let cur = root.clone()
     for part in path.split(".") {
-        match cur.clone() {
-            .Obj(_) => {
-                match obj_get(cur.clone(), part.clone()) {
-                    .Some(v) => {
-                        cur = v
-                    }
-                    .None => {
-                        missing.push(path.clone())
-                        return (Option.None, missing)
-                    }
-                }
-            }
-            _ => {
+        if cur is .Obj(_) {
+            let .Some(v) = obj_get(cur.clone(), part.clone()) else {
                 missing.push(path.clone())
                 return (Option.None, missing)
             }
+            cur = v
+        } else {
+            missing.push(path.clone())
+            return (Option.None, missing)
         }
     }
     (Option.Some(cur), missing)
@@ -522,13 +476,11 @@ fn resolve_key(key: str, chain: Vec<Value>, root: Value, missing: Vec<str>) -> (
     }
     let first = key.split(".")[0].clone()
     for ctx in chain {
-        let m: Option<Value> = match ctx.clone() {
-            .Obj(_) => obj_get(ctx.clone(), first.clone()),
-            _ => Option.None,
-        }
-        match m {
-            .Some(_) => return lookup_path(ctx.clone(), key, missing),
-            .None => {}
+        if ctx is .Obj(_) {
+            match obj_get(ctx.clone(), first.clone()) {
+                .Some(_) => return lookup_path(ctx.clone(), key, missing),
+                .None => {}
+            }
         }
     }
     lookup_path(root.clone(), key, missing)
@@ -546,10 +498,73 @@ fn value_to_string(v: Value) -> str {
     }
 }
 
+fn obj_has(v: Value, key: str) -> bool {
+    match v {
+        .Obj(ps) => {
+            for p in ps {
+                if p.0 == key {
+                    return true
+                }
+            }
+            false
+        }
+        _ => false,
+    }
+}
+
+fn obj_field_view(v: view Value, key: str) -> Option<view Value> from { v } {
+    match v {
+        .Obj(ps) => {
+            for pair in ps {
+                if pair.0 == key {
+                    return Option.Some(pair.1)
+                }
+            }
+            Option.None
+        }
+        _ => Option.None,
+    }
+}
+
+fn lookup_string(root: Value, path: str, missing: Vec<str>) -> (Option<str>, Vec<str>) {
+    let missing = missing.clone()
+    let cur: view Value = root
+    for seg in path.split(".") {
+        let .Some(next) = obj_field_view(cur, seg.clone()) else {
+            missing.push(path.clone())
+            return (Option.None, missing)
+        }
+        cur = next
+    }
+    (Option.Some(value_to_string(cur)), missing)
+}
+
+fn resolve_string(key: str, chain: Vec<Value>, root: Value, missing: Vec<str>) -> (Option<str>, Vec<str>) {
+    if key == "." || key == "@value" {
+        if chain.is_empty() {
+            return (Option.Some("".clone()), missing.clone())
+        }
+        return (Option.Some(value_to_string(chain[0])), missing.clone())
+    }
+    let first = key.split(".")[0].clone()
+    for ctx in chain {
+        if obj_has(ctx, first.clone()) {
+            return lookup_string(ctx, key.clone(), missing)
+        }
+    }
+    lookup_string(root, key.clone(), missing)
+}
+
 // token = (open_start, inner_start, inner_end, after_close)
 fn find_token(seg: [u8], from: u64) -> Option<(u64, u64, u64, u64)> {
-    let .Some(open) = find_bytes(seg, std.bytes.of_str("{{"), from) else { return Option.None }
-    let .Some(close) = find_bytes(seg, std.bytes.of_str("}}"), open + 2u64) else { return Option.None }
+    let open = std.bytes.find(seg, from, seg.len(), std.bytes.of_str("{{"))
+    if open == seg.len() {
+        return Option.None
+    }
+    let close = std.bytes.find(seg, open + 2u64, seg.len(), std.bytes.of_str("}}"))
+    if close == seg.len() {
+        return Option.None
+    }
     Option.Some((open, open + 2u64, close, close + 2u64))
 }
 
@@ -581,41 +596,41 @@ fn is_each_close(inner: Vec<u8>) -> bool {
 }
 
 fn substitute_vars(seg: [u8], chain: Vec<Value>, index: i64, root: Value, missing: Vec<str>) -> (Vec<u8>, Vec<str>) {
-    let out: Vec<u8> = Vec.new()
+    let out = std.bytes.Bytes.with_capacity(seg.len())
     let missing = missing.clone()
     let pos: u64 = 0u64
-    loop {
+    while pos < seg.len() {
         let .Some((open, istart, iend, after)) = find_token(seg, pos) else { break }
-        out = append_bytes(out, slice_to_vec(seg, pos, open))
+        out.push_bytes(seg[pos..open])
         let inner = trim_bytes(seg, istart, iend)
         let key = bytes_to_string(inner.clone())
         if key == "@index" {
             if index >= 0i64 {
-                out = append_str(out, std.text.show(index))
+                out.push_i64(index)
             }
         } else if !inner.is_empty() && (inner[0] == 35u8 || inner[0] == 47u8) {
             missing.push("unsupported syntax: {{${key}}}")
         } else {
-            let (val, m2) = resolve_key(key.clone(), chain, root.clone(), missing)
+            let (val, m2) = resolve_string(key.clone(), chain, root.clone(), missing)
             missing = m2
             match val {
-                .Some(v) => {
-                    out = append_bytes(out, html_escape(value_to_string(v)))
+                .Some(s) => {
+                    out.push_str(html_escape(s))
                 }
                 .None => {}
             }
         }
         pos = after
     }
-    out = append_bytes(out, slice_to_vec(seg, pos, seg.len()))
-    (out, missing)
+    out.push_bytes(seg[pos..seg.len()])
+    (std.bytes.Bytes.into_vec(out), missing)
 }
 
 fn render_segment(seg: [u8], chain: Vec<Value>, index: i64, root: Value, missing: Vec<str>) -> (Vec<u8>, Vec<str>) fails { CliFail } {
-    let out: Vec<u8> = Vec.new()
+    let out = std.bytes.Bytes.with_capacity(seg.len())
     let missing = missing.clone()
     let pos: u64 = 0u64
-    loop {
+    while pos < seg.len() {
         // find the next valid {{#each path}} open at or after pos
         let scan = pos
         let found: Option<(u64, u64, u64, str)> = Option.None
@@ -633,9 +648,9 @@ fn render_segment(seg: [u8], chain: Vec<Value>, index: i64, root: Value, missing
             }
         }
         let .Some((open, body_start, after_open, path)) = found else { break }
-        let (chunk, m2) = substitute_vars(slice_to_vec(seg, pos, open), chain, index, root.clone(), missing)
+        let (chunk, m2) = substitute_vars(seg[pos..open], chain, index, root.clone(), missing)
         missing = m2
-        out = append_bytes(out, chunk)
+        out.push_bytes(chunk)
         // scan for the matching {{/each}} with depth counting
         let depth: u64 = 1u64
         let scan2 = after_open
@@ -657,22 +672,20 @@ fn render_segment(seg: [u8], chain: Vec<Value>, index: i64, root: Value, missing
         let .Some((body_end, after_close)) = close_info else {
             fail .Message { text: "template syntax: {{#each ${path}}} is not closed with {{/each}}", code: 2u64 }
         }
-        let body = slice_to_vec(seg, body_start, body_end)
+        let body = seg[body_start..body_end]
         let (items, m3) = resolve_key(path.clone(), chain, root.clone(), missing)
         missing = m3
         match items {
             .Some(.Arr(xs)) => {
-                let idx: i64 = 0i64
-                for item in xs {
-                    idx = idx + 1i64
+                for i in 0..xs.len() {
                     let nchain: Vec<Value> = Vec.new()
-                    nchain.push(item.clone())
+                    nchain.push(xs[i].clone())
                     for c in chain {
                         nchain.push(c.clone())
                     }
-                    let (c2, m4) = render_segment(body, nchain, idx, root.clone(), missing)?
+                    let (c2, m4) = render_segment(body, nchain, (i + 1u64).to_i64(), root.clone(), missing)?
                     missing = m4
-                    out = append_bytes(out, c2)
+                    out.push_bytes(c2)
                 }
             }
             .Some(_) => {
@@ -685,9 +698,10 @@ fn render_segment(seg: [u8], chain: Vec<Value>, index: i64, root: Value, missing
         }
         pos = after_close
     }
-    let (tail, m5) = substitute_vars(slice_to_vec(seg, pos, seg.len()), chain, index, root.clone(), missing)
-    out = append_bytes(out, tail)
-    (out, m5)
+    let (tail, m5) = substitute_vars(seg[pos..seg.len()], chain, index, root.clone(), missing)
+    missing = m5
+    out.push_bytes(tail)
+    (std.bytes.Bytes.into_vec(out), missing)
 }
 
 fn sorted_unique(xs: Vec<str>) -> Vec<str> {
@@ -717,7 +731,10 @@ fn is_paper_byte(b: u8) -> bool {
 }
 
 fn paper_hint(text: [u8]) -> Option<str> {
-    let .Some(at) = find_bytes(text, std.bytes.of_str("blood-pdf:paper"), 0u64) else { return Option.None }
+    let at = std.bytes.find(text, 0u64, text.len(), std.bytes.of_str("blood-pdf:paper"))
+    if at == text.len() {
+        return Option.None
+    }
     let p = at + 15u64
     p = skip_ws(text, p)
     let start = p
