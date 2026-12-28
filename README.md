@@ -16,12 +16,12 @@ Chrome, no Node, no Python graph).
 Templates and data are plain text; the engine and CLI stay fixed. Every
 substitution is HTML-escaped, missing keys fail loudly with the full list,
 and 13 tested templates plus a craft reference let an agent go from
-description to print-ready pages without inventing a design system each
+description to print-ready pages without starting from a blank page each
 time. How this stacks up against the Python-based generators it replaces —
 speed, memory, footprint — is measured under
 [Benchmarks](#benchmarks) below.
 
-![blood-pdf — 13 templates, 7 paper classes, one design system](video/blood-pdf-intro-poster.png)
+![blood-pdf — 13 templates, 7 paper classes, each with its own art direction](video/blood-pdf-intro-poster.png)
 
 ![blood-pdf template gallery](gallery/overview.png)
 
