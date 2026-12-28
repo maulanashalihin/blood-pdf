@@ -1,52 +1,53 @@
-# Eksperimen: Canvas via Bediz (`exp/canvas-bediz`)
+# Experiment: Canvas via Bediz (`exp/canvas-bediz`)
 
-Pendekatan: menggambar laporan dengan API Canvas 2D Bediz ke `PDFDocument`
-(`@code-a-man/bediz`), yang menerjemahkan operasi gambar menjadi PDF vektor.
-Geometri dan data identik dengan `financial-report/pymupdf/make_report.py`;
-file ini porting-nya ke JavaScript.
+Approach: draw the report with Bediz's Canvas 2D API into `PDFDocument`
+(`@code-a-man/bediz`), which translates drawing operations into native-vector
+PDF. Geometry and data are identical to `financial-report/pymupdf/make_report.py`;
+this file is its JavaScript port.
 
-## Cara menjalankan
+## How to run
 
 ```bash
 cd prototype
 npm install
-node make.mjs   # menulis output/laporan-keuangan-bediz.pdf
+node make.mjs   # writes output/laporan-keuangan-bediz.pdf
 ```
 
-Font: Arial regular + Arial Bold dari sistem didaftarkan ke Bediz
-(`GlobalFonts.registerFromPath`), fallback `sans-serif` sistem.
+Fonts: system Arial regular + Arial Bold are registered with Bediz
+(`GlobalFonts.registerFromPath`), falling back to the system `sans-serif`.
 
-## Hasil terukur (mesin ini)
+## Measured results (this machine)
 
-- 3 halaman A4, PDF 1.7, 209.849 byte (±205 KB)
-- Composing time: run pertama 0,65 dtk (muat native module), berikutnya
-  0,14 / 0,08 / 0,08 dtk (median hangat ±0,08 dtk) — sekelas Typst/ReportLab
-- Metadata: `producer: "blood-pdf (exp/canvas-bediz)"` dari opsi konstruktor
-  dihormati (di file teman antum di RESEARCH.md, Producer-lah penanda generatornya);
-  tanpa opsi itu default-nya `Bediz`
-- Anotasi: `annotateLinkUrl` pada band header menghasilkan `/URI` yang valid
-  di output — diferensiator yang tidak dimiliki jalur drawing Python kita
+- 3 A4 pages, PDF 1.7, 209,849 bytes (±205 KB)
+- Compose time: first run 0.65s (native module load), following runs
+  0.14 / 0.08 / 0.08s (warm median ±0.08s) — rivaling Typst/ReportLab
+- Metadata: `producer: "blood-pdf (exp/canvas-bediz)"` from the constructor
+  option is honored (in the friend's file in RESEARCH.md, Producer is the
+  generator's fingerprint); without the option the default is `Bediz`
+- Annotations: `annotateLinkUrl` on the header band produces a valid `/URI`
+  in the output — a differentiator our Python drawing paths do not have
 
-## Temuan selama pembuatan
+## Findings during construction
 
-1. **Registry font Bediz menimpa per nama family internal.** Mendaftarkan
-   Arial.ttf lalu Arial Bold.ttf membuat SEMUA teks Arial ikut bold (dibuktikan
-   dengan PDF diagnostik: kelima varian string font Arial keluar bold, hanya
-   `sans-serif` yang regular benar). Obatnya: daftarkan Bold dulu dengan alias
-   `ArialBold`, regular terakhir sebagai `Arial`, lalu pilih family per weight
-   di string font. Setelah itu hierarki regular/bold benar — dengan harga
-   ukuran file naik dari 128 KB ke 205 KB (kedua face ter-embed).
-2. **Layout tetap tanggung jawab kita.** Canvas menyediakan `measureText`,
-   tetapi wrap paragraf, pecah tabel, dan penomoran halaman harus dibangun
-   manual — sama seperti versi PyMuPDF. `beginPage`/`endPage` berurutan itu
-   sederhana dan deterministik.
-3. **Kualitas visual setara tier atas** (WeasyPrint/Chromium di RESEARCH.md):
-   kartu KPI, tabel accounting, dan bar chart sama tajamnya; bullet point
-   tampil proporsional dibanding versi PyMuPDF.
+1. **Bediz's font registry overwrites per internal family name.** Registering
+   Arial.ttf then Arial Bold.ttf made ALL Arial text come out bold (proven with
+   a diagnostic PDF: all five Arial font-string variants rendered bold, only
+   `sans-serif` rendered regular correctly). The workaround: register Bold
+   first under the alias `ArialBold`, Regular last as `Arial`, then pick the
+   family per weight in the font string. After that, the regular/bold hierarchy
+   is correct — at the cost of file size growing from 128 KB to 205 KB
+   (both faces embedded).
+2. **Layout remains our responsibility.** Canvas provides `measureText`, but
+   paragraph wrapping, table splitting, and page numbering must be built
+   manually — exactly like the PyMuPDF version. Sequential
+   `beginPage`/`endPage` is simple and deterministic.
+3. **Visual quality equals the top tier** (WeasyPrint/Chromium in RESEARCH.md):
+   KPI cards, accounting tables, and bar charts are equally sharp; bullet
+   dots render at proper size compared to the PyMuPDF version.
 
-## Penilaian singkat
+## Short assessment
 
-Pendekatan Canvas-via-Bediz terbukti layak sebagai jalur utama blood-pdf:
-PDF vektor asli dari engine berbahasa Blood, metadata terkontrol, cepat.
-Utang utamanya adalah layout engine yang harus dibangun sendiri di fase
-berikutnya (wrap, flow, pecah halaman) — persis pekerjaan Fase 1 di PLAN.md.
+The Canvas-via-Bediz approach proves itself as blood-pdf's main path:
+native-vector PDF from a Blood-language engine, controllable metadata, fast.
+Its main debt is the layout engine that must still be built in later phases
+(wrap, flow, page splitting) — precisely the Phase 1 work in PLAN.md.
