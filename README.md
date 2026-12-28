@@ -148,8 +148,9 @@ default (Letter verified on `financial-report`, `invoice`, `letter`), `slides` o
 landscape, and `poster` on A3 (297×420 mm).
 
 Templates are starting points, not locked forms: agents may copy and adapt
-them per document, or render freeform HTML of their own. Rendered examples
-of every template are committed as `examples/<name>.pdf`.
+them per document — palette and typography included, for the user's brand
+— or render freeform HTML of their own. Rendered examples of every template
+are committed as `examples/<name>.pdf`.
 
 ## Benchmarks
 

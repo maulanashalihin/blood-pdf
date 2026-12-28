@@ -121,11 +121,11 @@ def build_overview():
     draw.text((x + 34, y + lh + fh - 48), "github.com/maulanashalihin/blood-pdf",
               fill=(201, 154, 162), font=font(17))
 
-    # tile 15: design tokens card
+    # tile 15: palette / art-direction card (user-facing: palettes are editable)
     x, y = tile_origin(len(ORDER) + 1)
     draw.rectangle([x, y, x + tw, y + lh + fh], fill=(251, 246, 238))
     draw.text((x + 34, y + 44), "Art directions", fill=INK, font=font(30, bold=True))
-    draw.text((x + 34, y + 90), "no house kit — choose per document", fill=(125, 98, 106), font=font(19))
+    draw.text((x + 34, y + 90), "no house kit — each template its own", fill=(125, 98, 106), font=font(18))
     swatches = [
         ("Ink", "#181512", (24, 21, 18)),
         ("Paper", "#f4efe5", (244, 239, 229)),
@@ -141,19 +141,19 @@ def build_overview():
         draw.text((x + 250, sy + 10), hexv, fill=(125, 98, 106), font=font(19))
         sy += 58
     draw.rectangle([x + 34, y + lh + fh - 64, x + tw - 34, y + lh + fh - 63], fill=GREY)
-    draw.text((x + 34, y + lh + fh - 48), "palette · type · one signature",
-              fill=(125, 98, 106), font=font(19))
+    draw.text((x + 34, y + lh + fh - 48), "palette · type · edit CSS for your brand",
+              fill=(125, 98, 106), font=font(18))
 
-    # tile 16: workflow card
+    # tile 16: user-facing flow (not the internal agent QA loop)
     x, y = tile_origin(len(ORDER) + 2)
     draw.rectangle([x, y, x + tw, y + lh + fh], fill=INK)
-    draw.text((x + 34, y + 44), "Workflow", fill=(255, 255, 255), font=font(30, bold=True))
+    draw.text((x + 34, y + 44), "How it works", fill=(255, 255, 255), font=font(30, bold=True))
     draw.rectangle([x + 34, y + 90, x + 90, y + 93], fill=RED)
     steps = [
-        ("1", "Pick a template", "by eye, from gallery/"),
-        ("2", "Copy its example JSON", "examples/<name>.json"),
-        ("3", "Render with one command", "blood-pdf render …"),
-        ("4", "Look at every page", "fix the two weakest"),
+        ("1", "Describe the document", "report · invoice · book · deck"),
+        ("2", "Agent fills the content", "picks or adapts a template"),
+        ("3", "One command renders it", "blood-pdf render …"),
+        ("4", "Checked PDF delivered", "every page reviewed first"),
     ]
     sy = y + 126
     for num, title, sub in steps:
