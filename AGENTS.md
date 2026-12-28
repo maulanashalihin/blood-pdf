@@ -1,0 +1,72 @@
+# AGENTS.md — working on the blood-pdf repository
+
+Conventions for AI agents developing blood-pdf itself. (For agents *using*
+blood-pdf to produce documents for end users, see `SKILL.md` instead.)
+
+## What this repo is
+
+- **Product (v1, `main`):** HTML templates rendered to PDF by the
+  `blood-browser` binary. CLI `blood-pdf` (Python ≥3.9, stdlib only),
+  templates in `templates/`, example data in `examples/`.
+- **Research branches (do not merge without an explicit promotion decision):**
+  `exp/canvas-bediz` (Canvas 2D via Bediz `PDFDocument`),
+  `exp/html-blood-browser` (the promoted v1 foundation),
+  `exp/blood-writer` (pure-Blood PDF writer spike).
+- **Research docs:** `RESEARCH.md` (six-tool comparison + benchmark),
+  `PLAN.md` (product plan), `APPROACHES.md` (branch comparison).
+  All documentation in this repo is written in English.
+
+## Paper size standards
+
+The supported preset set, by use case:
+
+| Class | Presets | For |
+|---|---|---|
+| Document (portrait) | A4 (default), Letter, A5, A3 | reports, invoices, letters, handouts, large tables |
+| Presentation (landscape) | 16:9 (338.7×190.5 mm), 4:3 (254×190.5 mm), A4 landscape | slides and slide handouts |
+| Book trim (portrait) | A5, B5 (182×257 mm), 6×9 in, 5.5×8.5 in | books (templates also need binding margins) |
+| Pass-through | any CSS dimension (e.g. `210mm 297mm`) | everything else, incl. Legal and posters |
+
+Rules:
+
+- The CLI `--paper` value is either an engine preset name or explicit CSS
+  dimensions; new named presets belong in the CLI, not in templates.
+- A template declares its paper class by design. Never just stretch an
+  A4-designed template to another size: A4/Letter portrait templates,
+  16:9 landscape templates, and book-trim templates are separate designs.
+- Every template must be QA-rendered at each paper size it claims to support
+  (visual check, not only exit codes) before the size is advertised for it.
+- `SKILL.md` carries the runtime guidance ("which size for which document");
+  this file carries the development standard. Keep the two consistent.
+
+## Development workflow
+
+```bash
+python3 -m unittest discover -s tests -v   # unit + stub-engine + real-engine smoke (skips cleanly without blood-browser)
+bash tests/install_smoke.sh                # installer: checkout mode + standalone tarball mode (stub engine)
+./blood-pdf doctor                         # engine presence + smoke render
+```
+
+- Templates are escape-by-construction: the data engine HTML-escapes every
+  substitution. Never add a raw/unescaped substitution path.
+- Missing data keys must fail loudly with all missing paths listed (agent UX).
+- Visual QA is part of done: render pages to PNG and inspect them
+  (`financial-report/preview/make_contact.py` is the reference tooling).
+
+## Release process
+
+1. `bash scripts/package-release.sh` builds `dist/blood-pdf-<version>-<os>-<arch>.tar.gz` + `.sha256`.
+2. Commit, push `main`, tag `v<version>`, push the tag.
+3. `gh release create v<version> dist/...` (tarball + sha256 assets).
+4. Verify the standalone path once: fetch `install.sh` from the tag's raw URL
+   into an empty directory with a fake `HOME`, run it, confirm `doctor` passes.
+   (Note: raw tag URLs can serve stale cached content right after a tag is
+   recreated — verify by content hash, not by assumption.)
+
+## Hard rules
+
+- Never commit generated PDFs, `node_modules/`, venvs, or local binaries
+  (`.gitignore` covers these; check `git status` before committing).
+- Never commit secrets or user document data; example data stays fictional.
+- Downloads in `install.sh` are checksum-verified; never add an unverified
+  download path.

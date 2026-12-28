@@ -50,6 +50,23 @@ report the result. Steps:
   without `--data`.
 - Never force a user's request into the closest template when the design
   intent differs: adapt the template or create new HTML.
+
+### Paper sizes
+
+`render` accepts `--paper` (default `A4`). Available values: the engine
+presets `A4`, `Letter`, `Legal`, `A3`, or explicit CSS dimensions
+(e.g. `--paper "338mm 190mm"` for 16:9 slides, `--paper "148mm 210mm"`
+for A5 booklets). Choose by document type:
+
+- Reports, invoices, letters: **A4** (or **Letter** for US readers).
+- Presentations/slides: **16:9 landscape** dimensions — these need a
+  template designed for that canvas, not a stretched A4 template.
+- Books/booklets: **A5** or a trim size such as `152mm 229mm` (6×9 in),
+  with a template that has binding-appropriate margins.
+
+The built-in templates (`laporan`, `invoice`, `surat`) are designed for
+A4/Letter portrait. For any other paper class, adapt the template's
+layout to that size and QA-render it before delivering.
 2. Write the JSON data to match the template placeholders. Syntax:
    - `{{company.name}}` — dotted-path lookup, **always HTML-escaped**
      (user data containing `<script>` becomes inert text, never code).
