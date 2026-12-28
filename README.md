@@ -6,6 +6,13 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://github.com/maulanashalihin/blood-pdf/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/maulanashalihin/blood-pdf/ci.yml?branch=main&amp;style=flat-square&amp;label=CI" alt="CI status"></a>
+  <a href="https://github.com/maulanashalihin/blood-pdf/releases/latest"><img src="https://img.shields.io/github/v/release/maulanashalihin/blood-pdf?style=flat-square&amp;label=release&amp;color=8c1f18" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/maulanashalihin/blood-pdf?style=flat-square&amp;color=1b1215" alt="MIT license"></a>
+  <a href="SKILL.md#setup-once-per-machine-executed-by-the-agent"><img src="https://img.shields.io/badge/downloads-SHA--256%20verified-1b1215?style=flat-square" alt="Downloads SHA-256 verified"></a>
+</p>
+
 **The user describes the document; the AI agent does the rest.** blood-pdf
 renders HTML templates filled with plain JSON data into beautiful, fast,
 deterministic PDFs — drawn by
