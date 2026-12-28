@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.6.9 — 2026-12-29
+
+- **Book-cover studio in the skill.** New `references/book-cover.md`
+  playbook (brief → pick layout by eye → get artwork → fit type →
+  full-bleed build → look-and-fix rubric 1–10 → deliver) and
+  `references/covers/`: six curated image-led layouts (Title Zone, Scrim,
+  Ink Band, Top Art Band, Gallery Plate, Arch), each a complete HTML file
+  with `{{book.*}}` placeholders, contact sheets (`sheet-1.jpg`,
+  `sheet-2.jpg`) and sample art.
+- **Cover art shelf (`references/covers/media.md`).** Photo-search
+  workflow (shot list → queries → portrait filter → licence/resolution
+  checks), searching via the bundled `blood-browser` (`links`, `screenshot`,
+  `text`), a 16-photo free Pexels shelf with variants, other free stock
+  sources, illustration sources (open-license libraries and public-domain
+  archives), image-generation prompts, and art rules (2:3, 300 dpi note).
+- **`buku` template cover rebuilt** as the image-led Title Zone layout
+  with a bundled illustration (`templates/assets/buku-cover.webp`), and
+  full-bleed in one render (3 mm bottom strip keeps page numbers).
+- **Full-bleed cover workflow documented** in `references/engine-limits.md`
+  (separate cover render with `@page { margin: 0 }` + `pdfunite` merge;
+  verified that named pages, `@page :first` margin overrides and negative
+  margins are ignored by the engine).
+- README Benchmarks refreshed for the Blood binary (0.03 s warm) and the
+  xhtml2pdf row added. Engine stays pinned at blood-browser 0.1.12.
 ## 0.6.8 — 2026-12-28
 
 - **CLI rewritten in Blood; Python removed from the product.** `blood-pdf`

@@ -1,6 +1,6 @@
 Package {
     name: "blood_pdf"
-    version: "0.6.8"
+    version: "0.6.9"
     entry: "blood_pdf.main"
     src: "src"
     deps: []
