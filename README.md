@@ -13,15 +13,18 @@ renderers benchmarked, three approaches prototyped as branches — lives in
 
 ## Installation
 
-Recommended setup: hand this repo's `SKILL.md` to your terminal agent
-(or simply tell it: *"set up blood-pdf from
-https://github.com/maulanashalihin/blood-pdf — read SKILL.md"*).
-The agent downloads the release tarball, verifies its SHA-256, installs
-the CLI + templates, ensures the blood-browser engine is present, and
-proves it with a smoke render — then reports back.
+Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any
+terminal agent):
+
+```
+Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.1.0/SKILL.md and follow its Setup section exactly: download the v0.1.0 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
+```
+
+The agent executes every step itself — download, checksum verification,
+installation, and smoke test — and reports the result.
 
 For developers working from a checkout, the equivalent setup is a
-single script:
+single script (the same one the agent runs):
 
 ```bash
 ./install.sh            # installs CLI + templates, ensures blood-browser, smoke-tests
