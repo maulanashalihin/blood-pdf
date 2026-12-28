@@ -82,7 +82,8 @@ default paper and `--paper` overrides it.
 
 Templates are starting points, not locked forms: agents may copy and
 adapt them per document, or render freeform HTML of their own
-(see the template guidance in `SKILL.md`).
+(see the template guidance in `SKILL.md`). Rendered examples of every
+template are committed as `examples/<name>.pdf`.
 
 ## Known limitations
 

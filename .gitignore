@@ -2,6 +2,7 @@ financial-report/.venv/
 node_modules/
 **/node_modules/
 *.pdf
+!examples/*.pdf
 .DS_Store
 /prototype/blood-writer
 dist/
