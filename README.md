@@ -37,19 +37,14 @@ terminal agent):
 
 ```
 Set up blood-pdf on this machine.
-Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.3/SKILL.md
-and follow its Setup section exactly: download the v0.6.3 release tarball,
-verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`.
-Report back only when the doctor checks pass.
+https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.3/SKILL.md
+Follow its Setup section and report back only when `blood-pdf doctor` passes.
 ```
 
-The agent executes every step itself — download, checksum verification,
-installation, and smoke test — and reports the result. `install.sh` needs no
-pre-installed engine: on macOS arm64, Linux x64/arm64, and Windows x64 it
-downloads the pinned `blood-browser` 0.1.12 release, verifies its SHA-256,
-and installs it; otherwise pass `BLOOD_BROWSER_BIN=/path` or
-`BLOOD_BROWSER_URL=… BLOOD_BROWSER_SHA256=…`. `--uninstall` removes
-blood-pdf again (the engine binary is kept).
+The prompt stays short on purpose: the Setup section in `SKILL.md` is the
+single source of truth — verified download, install, engine check, and smoke
+test. Platform details, engine overrides, and `--uninstall` live in
+`install.sh --help`.
 
 For developers working from a checkout, setup is one script:
 
