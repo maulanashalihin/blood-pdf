@@ -1,253 +1,254 @@
-# Research: Tools Pembuatan PDF untuk AI Agent
+# Research: PDF creation tools for AI agents
 
-Tanggal: 28 Desember 2026
-Konteks: mencari tool pembuatan PDF terbaik untuk dipakai AI agent, lalu membandingkan
-secara empiris dengan membuat laporan yang sama memakai enam tool.
+Date: 28 December 2026
+Context: finding the best PDF creation tool for use by AI agents, then
+comparing empirically by producing the same report with six tools.
 
-## Ringkasan eksekutif
+## Executive summary
 
-- **Kualitas visual (peringkat):** 1) WeasyPrint, 2) Chromium/Playwright, 3) PyMuPDF,
-  4) ReportLab, 5) Typst, 6) LaTeX (Tectonic). WeasyPrint dan Chromium memakai sumber
-  HTML/CSS yang sama, jadi selisihnya murni soal mesin pagination, bukan desain.
-- **Performa (composing time, run hangat):** Typst 0,05 dtk dan ReportLab 0,09 dtk
-  tercepat; Chromium 1,88 dtk terlama. Semua di bawah 2 detik untuk dokumen 3 halaman.
-- **Rekomendasi default untuk AI agent:** Typst untuk dokumen terstruktur/laporan teks,
-  WeasyPrint untuk laporan branded berbasis HTML/CSS, Chromium untuk output web persis
-  (termasuk chart JS), PyMuPDF/ReportLab untuk pembuatan presisi per koordinat.
-  LaTeX hindari sebagai default (setup berat, pitfall font di Tectonic).
-- **Temuan forensik:** file `Database-2026-Items-report.pdf` yang diklaim dibuat dengan
-  PyMuPDF ternyata hasil render HeadlessChrome (`Producer: Skia/PDF m159`,
-  `Creator: …HeadlessChrome/159.0.0.0`). Detail dan caveat metodologinya di bagian 6.
+- **Visual quality (ranking):** 1) WeasyPrint, 2) Chromium/Playwright, 3) PyMuPDF,
+  4) ReportLab, 5) Typst, 6) LaTeX (Tectonic). WeasyPrint and Chromium share the
+  same HTML source, so their difference is purely the pagination engine, not design.
+- **Performance (compose time, warm runs):** Typst 0.05s and ReportLab 0.09s are
+  fastest; Chromium 1.88s is slowest. All under 2 seconds for a 3-page document.
+- **Recommended default stack for AI agents:** Typst for structured documents/text
+  reports, WeasyPrint for branded HTML/CSS reports, Chromium for pixel-exact web
+  output (including JS charts), PyMuPDF/ReportLab for precise coordinate-based
+  drawing. Avoid LaTeX as the default (heavy setup, font pitfalls under Tectonic).
+- **Forensic finding:** the file `Database-2026-Items-report.pdf`, claimed to be
+  made with PyMuPDF, was actually rendered by HeadlessChrome
+  (`Producer: Skia/PDF m159`, `Creator: …HeadlessChrome/159.0.0.0`).
+  Details and methodology caveats in section 6.
 
-## 1. Metode perbandingan
+## 1. Comparison method
 
-Satu laporan yang sama dibuat ulang dengan enam generator:
+One report was rebuilt with six generators:
 
-- **Subjek:** "Laporan Keuangan Tahunan 2026 — PT Arus Nusantara Tbk", data fiktif/ilustrasi
-  dalam Rp miliar (pendapatan 4.280, EBITDA 732, laba bersih 375; laba rugi, neraca,
-  rasio kunci, arus kas, segmen, dan chart kuartalan semuanya saling cocok angkanya).
-- **Desain diseragamkan:** palet navy `#0F2A44` + teal `#139487`, struktur 3 halaman
-  (halaman 1: band header + 4 kartu KPI + sorotan + chart kuartal + callout; halaman 2:
-  laba rugi + segmen; halaman 3: neraca + rasio + arus kas), footer bernomor.
-- **Generator yang diuji:** Typst 0.15.1, WeasyPrint 68.1, Chromium via Playwright
-  (Chrome sistem), LaTeX via Tectonic 0.17.0, ReportLab 5.2.0, PyMuPDF (terbaru, venv).
-- **Prince tidak diuji** karena komersial/berlisensi. `pypdf`/`PyMuPDF` sebagai
-  post-processor (merge, metadata, render preview) dipakai di luar komparasi layout;
-  PyMuPDF kemudian diuji juga sebagai generator penuh atas permintaan lanjutan.
-- Hasil dinilai dari render PNG 110 dpi (contact sheet) pada level detail per halaman,
-  bukan thumbnail saja.
+- **Subject:** "2026 Annual Financial Report — PT Arus Nusantara Tbk", fictional
+  illustrative data in IDR billions (revenue 4,280; EBITDA 732; net profit 375;
+  income statement, balance sheet, key ratios, cash flow, segments, and the
+  quarterly chart all tie out arithmetically).
+- **Design held constant:** navy `#0F2A44` + teal `#139487` palette, 3-page
+  structure (p1: header band + 4 KPI cards + highlights + quarterly chart +
+  callout; p2: income statement + segments; p3: balance sheet + ratios + cash
+  flow), numbered footers.
+- **Generators tested:** Typst 0.15.1, WeasyPrint 68.1, Chromium via Playwright
+  (system Chrome), LaTeX via Tectonic 0.17.0, ReportLab 5.2.0, PyMuPDF (latest, venv).
+- **Prince was not tested** (commercial/licensed). `pypdf`/`PyMuPDF` as
+  post-processors (merge, metadata, preview rendering) were used outside the
+  layout comparison; PyMuPDF was later also tested as a full generator on request.
+- Results were judged from 110 dpi PNG renders (contact sheet) at per-page detail
+  level, not thumbnail scale.
 
-## 2. Keluarga teknologi pembuatan
+## 2. Technology families
 
-Tiga keluarga besar, dengan cara "memikirkan" halaman yang sangat berbeda:
+Three large families that "think" about a page very differently:
 
-1. **Mesin layout HTML/CSS** — WeasyPrint, Chromium.
-   Sumber berupa HTML/CSS; mesin mengurus flow layout dan pagination.
-   WeasyPrint memakai layout engine sendiri berbasis Pango/HarfBuzz (Python);
-   Chromium memakai Blink (mesin browser) + Skia sebagai penulis PDF.
-2. **Bahasa typesetting khusus** — Typst, LaTeX.
-   Sumber berupa markup dokumen. Typst adalah engine Rust modern; LaTeX memakai
-   algoritma klasik TeX (box-and-glue + hyphenasi Knuth-Plass) dijalankan XeTeX
-   melalui Tectonic, dengan xdvipdfmx sebagai driver PDF.
-3. **API menggambar imperatif** — ReportLab, PyMuPDF.
-   Tidak ada layout otomatis (ReportLab punya lapisan flowable Platypus, tapi tetap
-   berbasis kode): semua rect, garis, dan teks digambar per koordinat oleh program.
-   ReportLab memakai canvas Python-nya sendiri; PyMuPDF memakai engine C MuPDF.
+1. **HTML/CSS layout engines** — WeasyPrint, Chromium.
+   Source is HTML/CSS; the engine handles flow layout and pagination.
+   WeasyPrint uses its own Pango/HarfBuzz-based layout engine (Python);
+   Chromium uses Blink (the browser engine) + Skia as the PDF writer.
+2. **Dedicated typesetting languages** — Typst, LaTeX.
+   Source is document markup. Typst is a modern Rust engine; LaTeX uses the
+   classic TeX algorithm (box-and-glue + Knuth–Plass hyphenation) run by XeTeX
+   via Tectonic, with xdvipdfmx as the PDF driver.
+3. **Imperative drawing APIs** — ReportLab, PyMuPDF.
+   No automatic layout (ReportLab has a Platypus flowable layer, but it is still
+   code-driven): every rect, line, and text run is drawn per coordinate by the
+   program. ReportLab uses its own Python canvas; PyMuPDF uses the MuPDF C engine.
 
-## 3. Hasil kualitas visual
+## 3. Visual quality results
 
-| Peringkat | Tool | Penilaian |
+| Rank | Tool | Assessment |
 |---|---|---|
-| 1 | WeasyPrint | Paling rapi keseluruhan: chart kuartal proporsional penuh, aksen kartu KPI flush dengan kartu, tabel subtotal bergaris tegas khas laporan keuangan, footer "Halaman X dari 3" dari CSS Paged Media (@page margin box) bekerja sempurna. |
-| 2 | Chromium (Playwright) | Visual identik dengan WeasyPrint karena HTML-nya sama; kalah tipis di tinggi bar chart. Keunggulan struktural: fidelitas web 100% dan chart JS apa pun bisa dipakai. |
-| 3 | PyMuPDF | Tabel dan chart bersih setara ReportLab, band header lega. Minus: bullet point kecil, bar chart sedikit lebih pendek dari WeasyPrint. |
-| 4 | ReportLab | Tabel kuat dan file terkecil, tapi judul di band header mepet baris nama perusahaan, garis aksen teal kartu KPI sedikit melayang, ada ruang kosong di bawah chart. |
-| 5 | Typst | Tipografi dan spacing tabel sebenarnya paling lega, tapi chart kuartal jadi mungil karena harus muat di halaman 1 bersama callout — terlihat paling lemah di halaman pertama. |
-| 6 | LaTeX (Tectonic) | Paling sempit dan terasa kuno dalam implementasi ini: teks band header mepet, rule meta melebar keluar band, aksen KPI melayang, hyphenasi teks justified ("penu-runan"), judul chart rata tengah sendiri, penomoran bab "1 ·" bukan "01 ·". |
+| 1 | WeasyPrint | Cleanest overall: full-proportion quarterly chart, flush KPI card accents, sharply ruled subtotal rows like a real financial report, and a working "Page X of 3" footer from CSS Paged Media (@page margin boxes). |
+| 2 | Chromium (Playwright) | Visually identical to WeasyPrint because the HTML is the same; loses narrowly on chart-bar height. Structural edge: 100% web fidelity, any JS chart works. |
+| 3 | PyMuPDF | Tables and charts as clean as ReportLab, roomier header band. Minuses: tiny bullet dots, chart bars slightly shorter than WeasyPrint's. |
+| 4 | ReportLab | Strong tables and the smallest file, but the band-header title sits tight against the company line, the KPI teal accent line floats slightly, and there is excess empty space under the chart. |
+| 5 | Typst | Typography and table spacing are actually the roomiest, but the quarterly chart shrank to fit page 1 with the callout — weakest-looking first page. |
+| 6 | LaTeX (Tectonic) | Cramped and old-fashioned in this implementation: tight header band, meta rule overflowing the band, floating KPI accents, justified-text hyphenation ("penu-runan"), a standalone centered chart title, "1 ·" section numbering instead of "01 ·". |
 
-Catatan kejujuran: peringkat ini menilai *hasil implementasi saya* untuk satu jenis
-dokumen (laporan keuangan bisnis). Typst peringkat 5 hanya karena chart kuartalnya
-dipadatkan; tipografinya sendiri terbaik. WeasyPrint vs Chromium bukan adu desain —
-keduanya berbagi satu HTML.
+Honesty note: this ranking judges *my implementations* for one document type
+(business financial report). Typst is 5th only because its chart was compressed;
+its typography itself is the best. WeasyPrint vs Chromium is not a design contest —
+they share one HTML file.
 
-## 4. Performa: composing time dan ukuran file
+## 4. Performance: compose time and file size
 
-Metode: tiap tool menjalankan ulang pembuatan dari source yang sama sebanyak 3 kali
-(warm), diukur wall-clock termasuk startup proses — seperti yang dialami agent.
-Median dari 3 run; ukuran file dari PDF hasil run terakhir.
+Method: each tool rebuilt the document from the same sources 3 times (warm),
+measured as wall-clock including process startup — as an agent experiences it.
+Median of 3 runs; file size from the last run's PDF.
 
-| Tool | Composing time (median) | Run mentah (dtk) | Ukuran file |
+| Tool | Compose time (median) | Raw runs (s) | File size |
 |---|---|---|---|
-| Typst | 0,05 dtk | 1,16 / 0,05 / 0,05 | 74 KB |
-| ReportLab | 0,09 dtk | 1,01 / 0,09 / 0,09 | 8 KB |
-| PyMuPDF | 0,23 dtk | 0,24 / 0,21 / 0,23 | 54 KB |
-| LaTeX (Tectonic) | 0,81 dtk | 0,81 / 1,15 / 0,73 | 31 KB |
-| WeasyPrint | 1,30 dtk | 1,46 / 1,30 / 0,41 | 26 KB |
-| Chromium | 1,88 dtk | 2,40 / 1,14 / 1,88 | 124 KB |
+| Typst | 0.05s | 1.16 / 0.05 / 0.05 | 74 KB |
+| ReportLab | 0.09s | 1.01 / 0.09 / 0.09 | 8 KB |
+| PyMuPDF | 0.23s | 0.24 / 0.21 / 0.23 | 54 KB |
+| LaTeX (Tectonic) | 0.81s | 0.81 / 1.15 / 0.73 | 31 KB |
+| WeasyPrint | 1.30s | 1.46 / 1.30 / 0.41 | 26 KB |
+| Chromium | 1.88s | 2.40 / 1.14 / 1.88 | 124 KB |
 
-Insight performa:
+Performance insights:
 
-- Untuk dokumen 3 halaman semua di bawah 2 detik; selisih baru terasa pada loop
-  iterasi agent atau pembuatan massal. Typst/ReportLab/PyMuPDF < 0,25 dtk membuat
-  puluhan percobaan per menit realistis; Chromium < 2 dtk masih nyaman untuk dokumen
-  tunggal tetapi paling lambat untuk di-loop.
-- **Cold start berbeda jauh dari warm:** run pertama LaTeX/Tectonic mengunduh ratusan
-  file bundle TeX (menit-an) sebelum compile pertama; run pertama Typst dan ReportLab
-  menunjukkan ~1 dtk (cache font/OS dan kompilasi .pyc) lalu turun ke puluhan ms;
-  Chromium selalu membayar startup browser (~1–2 dtk) di setiap run.
-- **Ukuran file ditentukan strategi font:** ReportLab terkecil (8 KB) karena font
-  Base-14 Helvetica tidak di-embed sama sekali; WeasyPrint 26 KB dan LaTeX 31 KB
-  meng-embed font ter-subset; Typst 74 KB meng-embed subset Unicode yang lebih penuh;
-  Chromium terbesar (124 KB) karena overhead penulis PDF Skia + subset font browser.
-  PyMuPDF 54 KB dengan font Base-14 tidak ter-embed — besarnya dari content stream
-  hasil gambar imperatif (disimpan dengan garbage collection + deflate).
+- For a 3-page document everything is under 2 seconds; differences only matter
+  in agent iteration loops or bulk generation. Typst/ReportLab/PyMuPDF < 0.25s
+  enables dozens of tries per minute; Chromium < 2s is still fine for single
+  documents but slowest to loop.
+- **Cold start differs sharply from warm:** LaTeX/Tectonic's first run downloaded
+  hundreds of TeX bundle files (minutes) before the first compile; Typst and
+  ReportLab's first runs showed ~1s (font/OS caches and .pyc compilation) then
+  dropped to tens of milliseconds; Chromium pays browser startup (~1–2s) on every run.
+- **File size is driven by font strategy:** ReportLab is smallest (8 KB) because
+  Base-14 Helvetica is not embedded at all; WeasyPrint 26 KB and LaTeX 31 KB embed
+  subset fonts; Typst 74 KB embeds fuller Unicode subsets; Chromium is largest
+  (124 KB) from Skia writer overhead + browser font subsets.
+  PyMuPDF's 54 KB uses non-embedded Base-14 — its size comes from imperative
+  content streams (saved with garbage collection + deflate).
 
-## 5. PyMuPDF: asal-usul dan lisensi
+## 5. PyMuPDF: provenance and licensing
 
-- PyMuPDF adalah binding Python resmi untuk **MuPDF**, library rendering PDF yang
-  ditulis dalam C oleh **Artifex Software, Inc.** (perusahaan yang sama dengan
-  pembuat Ghostscript). Source: github.com/pymupdf/PyMuPDF; nama impor lawas `fitz`
-  masih berfungsi sebagai alias.
-- Lisensi **dual**: AGPL-3.0 untuk open-source, lisensi komersial terpisah dari
-  Artifex untuk aplikasi proprietary. Aman untuk tool internal/agent lokal; produk
-  proprietary yang mendistribusikan PyMuPDF perlu lisensi komersial atau memenuhi
-  kewajiban AGPL. Alternatif permisif: `pypdf` (BSD, pure-Python, jauh lebih lambat).
-- MuPDF/PyMuPDF berjalan penuh lokal (in-process, tanpa cloud/telemetri) setelah
-  instalasi — relevan untuk data keuangan yang tidak boleh keluar mesin.
+- PyMuPDF is the official Python binding for **MuPDF**, a PDF rendering library
+  written in C by **Artifex Software, Inc.** (the company behind Ghostscript).
+  Source: github.com/pymupdf/PyMuPDF; the legacy import name `fitz` still works
+  as an alias.
+- **Dual license:** AGPL-3.0 for open source, a separate commercial license from
+  Artifex for proprietary applications. Safe for internal tools/local agents;
+  proprietary products distributing PyMuPDF need a commercial license or must
+  meet AGPL obligations. Permissive alternative: `pypdf` (BSD, pure Python,
+  much slower).
+- MuPDF/PyMuPDF runs fully locally (in-process, no cloud/telemetry) after
+  installation — relevant for financial data that must not leave the machine.
 
-## 6. Studi kasus: `Database-2026-Items-report.pdf` benar buatan PyMuPDF?
+## 6. Case study: was `Database-2026-Items-report.pdf` really made with PyMuPDF?
 
-**Kesimpulan: bukan. File itu ditulis oleh HeadlessChrome.**
+**Conclusion: no. The file was written by HeadlessChrome.**
 
-Bukti dari metadata file (7 halaman, 965.685 byte, judul "Database 2026 · Items & Posts"):
+Evidence from the file's metadata (7 pages, 965,685 bytes, title "Database 2026 · Items & Posts"):
 
-- `Producer: Skia/PDF m159` — Skia adalah penulis PDF bawaan Chrome.
+- `Producer: Skia/PDF m159` — Skia is Chrome's built-in PDF writer.
 - `Creator: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
-  (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36` — sidik jari headless Chrome.
-- `CreationDate` dan `ModDate` identik sampai detik (2026-12-27 16:05:43 UTC),
-  khas satu kali penulisan oleh Chrome.
-- Signature-nya byte-identical dengan PDF Chromium yang saya hasilkan via Playwright
-  di studi ini (`Producer (Skia/PDF m159)`), sedangkan PDF yang saya buat dari nol
-  dengan PyMuPDF memiliki `Producer` kosong (`''`) — dari uji langsung.
+  (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36` — a headless-Chrome fingerprint.
+- `CreationDate` and `ModDate` identical to the second (2026-12-27 16:05:43 UTC),
+  typical of a single write by Chrome.
+- Its signature is byte-identical to the Chromium PDF I produced via Playwright
+  in this study (`Producer (Skia/PDF m159)`), whereas a PDF created from scratch
+  with PyMuPDF has an empty `Producer` (`''`) — from a direct test.
 
-Caveat metodologi (penting agar kesimpulan tidak overstated): saya menguji sendiri
-bahwa PyMuPDF *mempertahankan* Producer/Creator asli saat menyimpan ulang dokumen
-secara penuh (simulasi: buka file itu, ubah judul, simpan ulang — Producer tetap
-`Skia/PDF m159`). Jadi metadata membuktikan generator asalnya Chromium, tetapi tidak
-bisa membuktikan PyMuPDF tidak pernah menyentuhnya sesudahnya (mis. merge kecil).
-Klaim "dibuat dengan PyMuPDF" sebagai generator layout tetap tidak benar: layout
-HTML/CSS tidak bisa dihasilkan PyMuPDF sebanding Chromium, dan jejak penulis
-pertamanya adalah Skia.
+Methodology caveat (important so the conclusion is not overstated): I tested
+myself that PyMuPDF *preserves* the original Producer/Creator on a full resave
+(simulation: open the file, change the title, save again — Producer stayed
+`Skia/PDF m159`). So metadata proves the original generator was Chromium, but
+cannot prove PyMuPDF never touched the file afterwards (e.g. a small merge).
+The claim "made with PyMuPDF" as the layout generator is still wrong: PyMuPDF
+cannot produce this HTML/CSS layout comparably, and the first writer's trace is Skia.
 
-## 7. Jebakan implementasi yang ditemukan per tool
+## 7. Implementation pitfalls found per tool
 
 ### Typst
-- `table()` secara default bergaris hitam; harus `stroke: none` eksplisit.
-- Versi 0.15 menolak parameter `width:` pada `table()` — untuk membentang penuh
-  gunakan kolom `1fr` (bukan `columns: 4` yang shrink-wrap ke konten).
-- `text()` tidak menerima parameter `leading` (itu properti `par`).
-- Konstruksi chart `grid + align(bottom) + block(height:)` terukur lebih tinggi
-  dari hasil rendernya sehingga elemen berikutnya tumpah ke halaman baru; diganti
-  kolom block berlebar tetap + `align(center)` per elemen, plus `par(spacing: 0pt)`
-  lokal di dalam chart. Label nilai chart bergeser bila stack/`align` mengukur
-  lebar dari teks terpanjang — block berlebar tetap memperbaikinya.
-- Bar segmen horizontal awalnya ter-center di dalam track; perlu `align(left, …)`.
+- `table()` draws black borders by default; `stroke: none` must be explicit.
+- Version 0.15 rejects a `width:` parameter on `table()` — to stretch full width
+  use `1fr` columns (not `columns: 4`, which shrink-wraps to content).
+- `text()` takes no `leading` parameter (that is a `par` property).
+- The `grid + align(bottom) + block(height:)` chart construction measured taller
+  than its rendered height, spilling following elements to new pages; replaced with
+  fixed-width block columns + per-element `align(center)`, plus local
+  `par(spacing: 0pt)` inside the chart. Chart value labels shifted when stack/align
+  measured width from the longest text — fixed-width blocks fix that.
+- Horizontal segment-bar fills were initially centered in their track; needs `align(left, …)`.
 
-### WeasyPrint & Chromium (HTML bersama)
-- Chrome versi baru ternyata mendukung CSS `@page` margin boxes, sehingga footer
-  menjadi ganda bila Playwright `footer_template` juga dipakai. Pilih salah satu
-  mekanisme saja (di studi ini: CSS margin box, template dimatikan).
-- WeasyPrint mendukung penuh `@bottom-center { content: counter(page) … }` —
-  keunggulan paginasi yang tidak dimiliki Chromium versi lama.
+### WeasyPrint & Chromium (shared HTML)
+- Newer Chrome actually supports CSS `@page` margin boxes, so the footer doubled
+  when Playwright's `footer_template` was also used. Use exactly one footer mechanism
+  (in this study: the CSS margin box, template disabled).
+- WeasyPrint fully supports `@bottom-center { content: counter(page) … }` —
+  a pagination advantage older Chromium lacked.
 
 ### LaTeX (Tectonic)
-- Paket `helvet` di bawah XeTeX/Tectonic gagal memetakan font (`TU/phv undefined`)
-  dan diam-diam jatuh ke serif Latin Modern, termasuk bold yang hilang. Obatnya
-  `fontspec` dengan font sistem (Helvetica Neue ada di macOS).
-- Koma desimal Indonesia di dalam `\foreach` TikZ memecah field daftar
-  ("42,5%" menjadi dua item) — harus ditulis `42{,}5%`.
-- `\colorbox{}` + `\parbox{\textwidth-…}` mudah overfull beberapa pt;
-  rule di dalam band bisa melebar melewati kotak bila lebar tabular tidak dihitung
-  termasuk `\tabcolsep`.
-- Cold start: Tectonic mengunduh bundle paket saat pertama kali (ratusan file).
+- The `helvet` package under XeTeX/Tectonic failed to map the font (`TU/phv undefined`)
+  and silently fell back to serif Latin Modern, including losing bold. The fix is
+  `fontspec` with a system font (Helvetica Neue exists on macOS).
+- Indonesian decimal commas inside a TikZ `\foreach` list split fields
+  ("42,5%" became two items) — must be written `42{,}5%`.
+- `\colorbox{}` + `\parbox{\textwidth-…}` easily overflows by a few points;
+  a rule inside the band can extend past the box if tabular widths ignore `\tabcolsep`.
+- Cold start: Tectonic downloads the package bundle on first use (hundreds of files).
 
 ### ReportLab
-- `ParagraphStyle.leading` yang terlalu kecil membuat baris judul besar di band
-  header bertumpuk dengan baris kecil di atasnya — leading harus ≥ ukuran font
-  terbesar dalam paragraf yang sama.
-- Font standar Helvetica adalah WinAnsi: karakter di luar itu (panah, simbol khusus)
-  tidak tersedia; umpan balik memakai teks "+18,6%" bukan segitiga.
-- Nomor halaman "dari total" butuh trik NumberedCanvas dua-pass.
+- Too-small `ParagraphStyle.leading` made the large band-header title overlap the
+  small line above it — leading must be ≥ the largest font size in the paragraph.
+- Standard Helvetica is WinAnsi: characters beyond it (arrows, special symbols) are
+  unavailable; deltas use text like "+18,6%" instead of triangles.
+- "Page X of Y" footers need the two-pass NumberedCanvas trick.
 
 ### PyMuPDF
-- `insert_textbox` **mendiamkan teks yang tidak muat**: bila rect lebih pendek dari
-  ~1.9 × fontsize, `rc` negatif dan teks hilang tanpa error — tabel bisa kosong
-  seluruhnya tanpa kecuali. Selalu periksa nilai baliknya.
-- Tidak ada wrap campuran bold/regular bawaan; paragraf kaya gaya harus di-wrap
-  manual (diatasi dengan helper word-wrap berbasis `get_text_length`).
-- Dokumen baru dari PyMuPDF ber-`Producer` kosong, dan save ulang mempertahankan
-  metadata lama (lihat bagian 6) — penting untuk forensik PDF.
+- `insert_textbox` **silently drops text** when the rect is too short (~1.9 × font
+  size is required); it returns negative and writes nothing — a whole table can
+  vanish without an exception. Always check the return value.
+- No built-in mixed bold/regular wrapping; rich paragraphs must be wrapped manually
+  (solved with a word-wrap helper based on `get_text_length`).
+- New PyMuPDF documents have an empty Producer, and resaving preserves old metadata
+  (see section 6) — important for PDF forensics.
 
-### Lingkungan (macOS arm64 sesi ini)
-- Homebrew ada di `/opt/homebrew/bin` tetapi tidak masuk PATH default sesi agent;
-  di situlah WeasyPrint 68.1, Pandoc, pdftoppm, ImageMagick, dan Python 3.14 berada.
-- Typst 0.15.1 dan Tectonic 0.17.0 diinstal via brew saat studi; venv Python dibuat
-  di `financial-report/.venv` berisi ReportLab, PyMuPDF, Playwright, Pillow.
-  Chrome sistem + cache browser Playwright sudah tersedia.
+### Environment (arm64 macOS, this session)
+- Homebrew lives at `/opt/homebrew/bin` but was not on the agent shell's default PATH;
+  WeasyPrint 68.1, Pandoc, pdftoppm, ImageMagick, and Python 3.14 live there.
+- Typst 0.15.1 and Tectonic 0.17.0 were brew-installed during this study; a Python
+  venv was created at `financial-report/.venv` with ReportLab, PyMuPDF, Playwright,
+  Pillow. System Chrome + Playwright browser cache already existed.
 
-## 8. Rekomendasi stack untuk AI agent
+## 8. Recommended stack for AI agents
 
-- **Default umum:** Typst — source teks kompak, compile tercepat (0,05 dtk), pesan
-  error dengan lokasi baris yang membantu loop self-correct agent, pagination/TOC/
-  referensi bawaan, satu binary tanpa instalasi raksasa.
-- **Laporan branded berbasis HTML/CSS:** WeasyPrint — agent paling mahir menulis
-  HTML/CSS, dan CSS Paged Media-nya memberi nomor halaman, header berjalan, dan
-  kontrol pecah halaman terbaik di kelas open-source.
-- **Fidelitas web persis / chart JS:** Chromium via Playwright — layout identik
-  browser; terima biaya startup ~2 dtk dan ukuran file terbesar. Waspadai hanya
-  satu mekanisme footer (CSS margin box *atau* template).
-- **Kontrol presisi per koordinat:** PyMuPDF atau ReportLab — cocok untuk formulir,
-  stempel, anotasi, dan dokumen yang elemennya digambar prosedural. PyMuPDF unggul
-  sebagai "pisau serbaguna" (baca, gambar, render, ekstrak), ReportLab unggul bila
-  flow layout sederhana berbasis kode diinginkan tanpa html.
-- **Hindari sebagai default:** LaTeX (lambat di cold start, pesan error kriptik), Prince
-  (berbayar). `pypdf`/`PyMuPDF` tetap dipakai untuk post-processing: merge, split,
-  metadata, dan render preview untuk QA visual agent.
+- **General default:** Typst — compact text source, fastest compile (0.05s), error
+  messages with line locations that help agent self-correction loops, built-in
+  pagination/TOC/references, single binary with no giant installation.
+- **Branded HTML/CSS reports:** WeasyPrint — agents write HTML/CSS most fluently,
+  and its CSS Paged Media support gives page numbers, running headers, and break
+  control best-in-class among open source.
+- **Pixel-exact web output / JS charts:** Chromium via Playwright — layout identical
+  to the browser; accept ~2s startup and the largest files. Use exactly one footer
+  mechanism (CSS margin box *or* template).
+- **Precise per-coordinate control:** PyMuPDF or ReportLab — suitable for forms,
+  stamps, annotations, and procedurally drawn documents. PyMuPDF is the better
+  all-rounder (read, draw, render, extract); ReportLab wins when simple
+  code-defined flow layout is wanted without HTML.
+- **Avoid as default:** LaTeX (slow cold start, cryptic errors), Prince (paid).
+  `pypdf`/`PyMuPDF` remain the post-processing layer: merge, split, metadata,
+  and preview rendering for agent visual QA.
 
-## 9. Artefak dan cara reproduksi
+## 9. Artifacts and reproduction
 
-Semua di bawah direktori proyek ini:
+Everything lives under this project directory:
 
-- PDF hasil (masing-masing 3 halaman): `financial-report/output/laporan-keuangan-`
+- Output PDFs (3 pages each): `financial-report/output/laporan-keuangan-`
   `{typst,weasyprint,chromium,latex,reportlab,pymupdf}.pdf`
-- Contact sheet 6 tool: `financial-report/preview/contact-sheet.png`
-  (dibangun `preview/make_contact.py` memakai PyMuPDF untuk render + Pillow)
-- Source per tool: `financial-report/typst/report.typ`, `html/report.html` (+
-  `html/make_chrome.py`), `latex/report.tex`, `reportlab/make_report.py`,
-  `pymupdf/make_report.py`
+- Combined contact sheet: `financial-report/preview/contact-sheet.png`
+  (built by `preview/make_contact.py` using PyMuPDF for rendering + Pillow)
+- Per-tool sources: `financial-report/typst/report.typ`, `html/report.html`,
+  `latex/report.tex`, `reportlab/make_report.py`, `pymupdf/make_report.py`
 
-Perintah reproduksi (PATH perlu memuat `/opt/homebrew/bin`):
+Reproduction commands (PATH must include `/opt/homebrew/bin`):
 
 ```bash
 typst compile typst/report.typ output/laporan-keuangan-typst.pdf
 weasyprint html/report.html output/laporan-keuangan-weasyprint.pdf
 .venv/bin/python html/make_chrome.py
-tectonic latex/report.tex --outdir output   # lalu rename report.pdf -> laporan-keuangan-latex.pdf
+tectonic latex/report.tex --outdir output   # then rename report.pdf -> laporan-keuangan-latex.pdf
 .venv/bin/python reportlab/make_report.py
 .venv/bin/python pymupdf/make_report.py
 .venv/bin/python preview/make_contact.py
 ```
 
-Jejak forensik file teman bisa direproduksi dengan membaca metadata:
-`strings Database-2026-Items-report.pdf | grep -i producer`.
+The forensic trace on the friend's file can be reproduced by reading its metadata:
+`strings Database-2026-Items-report.pdf | grep -i producer`
+(note: that file was later deleted from the working tree at the owner's request;
+it was never tracked by git — see APPROACHES.md).
 
-## 10. Keterbatasan studi
+## 10. Study limitations
 
-- Satu jenis dokumen (laporan keuangan bisnis 3 halaman) dan satu gaya desain;
-  peringkat visual bisa berubah untuk dokumen akademik (LaTeX/Typst math) atau poster.
-- WeasyPrint dan Chromium berbagi satu HTML, jadi perbandingannya soal fidelitas
-  mesin, bukan kemampuan desain terpisah.
-- Benchmark warm 3 run pada satu mesin; angka WeasyPrint berfluktuasi karena cache
-  fontconfig. Ukuran file bergantung strategi font dan opsi kompresi masing-masing.
-- Penilaian "cantik" adalah penilaian visual penulis dari render PNG; tidak ada
-  uji pengguna buta.
+- One document type (3-page business financial report) and one design language;
+  the visual ranking can change for academic documents (LaTeX/Typst math) or posters.
+- WeasyPrint and Chromium share one HTML file, so comparing them is about engine
+  fidelity, not separate design ability.
+- Warm benchmark of 3 runs on one machine; WeasyPrint numbers fluctuated due to
+  fontconfig caching. File sizes depend on each tool's font/compression strategy.
+- "Beautiful" is the author's visual judgment from PNG renders; no blind user test.
