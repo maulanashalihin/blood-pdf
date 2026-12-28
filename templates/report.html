@@ -3,238 +3,148 @@
 <head>
 <meta charset="utf-8">
 <title>{{report.title}} — {{organization.name}}</title>
+<!-- blood-pdf:paper 210mm 297mm -->
+<!-- Editorial management report: Georgia standfirst, ledger metric row (no cards),
+     hairline findings, thin ink progress rules, quiet table. Ink + one oxblood
+     risk accent only. Data: organization.name/unit; report.number/title/subtitle/
+     period/date/prepared_by/prepared_title/status; summary;
+     metrics[]{label,value,note,note_class}; findings[]{title,detail};
+     progress_note; progress[]{name,pct,status,tag_class,bar_class,width_pct,note};
+     next_steps[]{action,owner,due}; closing; footnote -->
 <style>
-  :root {
-    --ink: #1b1215;
-    --body: #43323a;
-    --muted: #7d626a;
-    --faint: #a98b92;
-    --line: #e7d5d9;
-    --line-soft: #f1e4e7;
-    --red: #c8102e;
-    --deep: #7a0c1f;
-    --tint: #fbf2f3;
-    --green: #0e7a5f;
-    --amber: #a85b1e;
-  }
+  :root { --ink: #181512; --body: #2f2a25; --muted: #6b6259; --faint: #9a9187; --line: #d9d1c6; --risk: #8c1f18; }
   @page {
-    margin: 14mm 16mm 16mm 16mm;
-    @bottom-center {
-      content: "{{organization.name}}  ·  {{report.title}}  ·  Page " counter(page) " of " counter(pages);
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 7.5pt;
-      letter-spacing: 0.4px;
-      color: #a98b92;
+    size: A4; margin: 17mm 18mm 16mm 18mm;
+    @bottom-left {
+      content: "{{report.number}}";
+      font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7pt; letter-spacing: 0.8px; color: #9a9187;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; color: #6b6259;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: var(--body);
-    font-size: 10.5pt;
-    line-height: 1.5;
-  }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--body); font-size: 9.6pt; line-height: 1.5; }
 
-  /* ---------- masthead & title ---------- */
-  .mast {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    padding-bottom: 10px; border-bottom: 5px double var(--ink);
-  }
-  .mast .brand { display: flex; align-items: center; }
-  .mast .mark { flex: none; width: 10px; height: 10px; background: var(--red); margin-right: 10px; }
-  .mast .bname {
-    font-size: 11pt; font-weight: 800; letter-spacing: 2.2px;
-    text-transform: uppercase; color: var(--ink);
-  }
-  .mast .doc {
-    font-size: 8pt; font-weight: 700; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--muted); text-align: right;
-  }
-  .mast .doc b { color: var(--red); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 3.5mm; }
+  .top .org { font-size: 9pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ink); }
+  .top .unit { margin-top: 1mm; font-size: 8pt; color: var(--muted); }
+  .top .no { font-size: 8pt; font-weight: 600; letter-spacing: 1px; color: var(--muted); }
 
-  .titleblock { padding: 12px 0 2px; }
-  .kicker {
-    font-size: 8.5pt; font-weight: 800; letter-spacing: 2.6px;
-    text-transform: uppercase; color: var(--red); margin-bottom: 7px;
-  }
-  h1.display {
-    font-size: 33pt; font-weight: 800; color: var(--ink);
-    line-height: 1.08; letter-spacing: -0.4px; max-width: 170mm;
-  }
-  .sub { font-size: 12pt; color: var(--muted); line-height: 1.5; margin-top: 6px; max-width: 156mm; }
+  h1 { margin-top: 7mm; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 30pt; line-height: 1.08; letter-spacing: -0.6px; color: var(--ink); }
+  .sub { margin-top: 2.5mm; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 11.5pt; line-height: 1.45; color: var(--muted); max-width: 160mm; }
 
-  .meta {
-    display: flex; margin-top: 12px; padding: 8px 0 9px;
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  }
-  .meta div { flex: 1; padding-right: 14px; }
-  .meta div:last-child { padding-right: 0; }
-  .meta .mk {
-    display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px;
-    text-transform: uppercase; color: var(--faint); margin-bottom: 3px;
-  }
-  .meta .mv { font-size: 9.8pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
-  .meta .mv.status { color: var(--red); }
+  .meta { display: flex; margin-top: 6mm; padding: 3mm 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .meta div { flex: 1; padding-right: 5mm; }
+  .meta .k { font-size: 6.6pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--faint); }
+  .meta .v { margin-top: 0.8mm; font-size: 8.8pt; font-weight: 600; color: var(--ink); line-height: 1.35; }
 
-  .summary {
-    background: var(--tint); border-left: 3px solid var(--red);
-    padding: 12px 16px; margin-top: 13px;
-    font-size: 10.8pt; line-height: 1.56; color: var(--body);
-  }
+  .lede { display: flex; margin-top: 7mm; }
+  .lede .lab { flex: none; width: 26mm; font-size: 6.8pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); padding-top: 1.2mm; }
+  .lede .txt { flex: 1; font-family: Georgia, "Times New Roman", serif; font-size: 12.2pt; line-height: 1.62; color: var(--ink); }
 
-  /* ---------- sections ---------- */
-  h2 {
-    font-size: 13.5pt; font-weight: 800; color: var(--ink);
-    border-bottom: 1px solid var(--line); padding-bottom: 7px;
-    margin: 18px 0 11px 0; break-after: avoid;
-  }
-  h2 .no { color: var(--red); margin-right: 10px; }
-  h2.break-before { break-before: page; margin-top: 0; }
-  .small { font-size: 9pt; color: var(--muted); line-height: 1.55; margin: -3px 0 11px 0; }
+  .metrics { display: flex; margin-top: 7mm; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); padding: 4.5mm 0; }
+  .metric { flex: 1; padding-right: 6mm; }
+  .metric + .metric { padding-left: 6mm; border-left: 1px solid var(--line); }
+  .metric .ml { font-size: 6.8pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .metric .mv { margin-top: 1.8mm; font-family: Georgia, "Times New Roman", serif; font-size: 23pt; line-height: 1; color: var(--ink); letter-spacing: -0.4px; }
+  .metric .mn { margin-top: 1.8mm; font-size: 7.8pt; color: var(--muted); }
 
-  /* ---------- metrics strip ---------- */
-  .metrics { display: flex; margin-top: 14px; }
-  .metric {
-    flex: 1; border: 1px solid var(--line); border-top: 3px solid var(--red);
-    padding: 10px 12px 10px 12px; margin-right: 10px;
-  }
-  .metric:last-child { margin-right: 0; }
-  .metric .ml {
-    font-size: 7.6pt; font-weight: 800; letter-spacing: 1.5px;
-    text-transform: uppercase; color: var(--muted);
-  }
-  .metric .mv {
-    font-size: 21pt; font-weight: 800; color: var(--ink);
-    line-height: 1.1; margin: 3px 0 2px 0; letter-spacing: -0.3px;
-  }
-  .metric .mn { font-size: 8.6pt; font-weight: 700; color: var(--green); }
-  .metric .mn.neutral { color: var(--muted); font-weight: 600; }
-  .metric .mn.warn { color: var(--amber); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-top: 7mm; padding-bottom: 2mm; border-bottom: 1px solid var(--ink); }
+  .sec-head .t { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 13pt; color: var(--ink); }
+  .sec-head .n { font-size: 7pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 
-  /* ---------- findings ---------- */
-  .find { display: flex; margin-bottom: 10px; break-inside: avoid; }
-  .find-no {
-    flex: none; width: 28px; padding-top: 1px;
-    font-size: 10pt; font-weight: 800; color: var(--red);
-  }
-  .find-body { flex: 1; }
-  .find-title { font-size: 10.5pt; font-weight: 800; color: var(--ink); }
-  .find-detail { font-size: 10pt; color: var(--muted); line-height: 1.5; margin-top: 1px; }
+  .finding { display: flex; padding: 3.4mm 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .finding .fn { flex: none; width: 10mm; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 11pt; color: var(--faint); line-height: 1.35; }
+  .finding .fc { flex: 1; }
+  .finding .ft { font-size: 10pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .finding .fd { margin-top: 1mm; font-size: 9pt; color: var(--muted); line-height: 1.5; max-width: 150mm; }
 
-  /* ---------- progress bars ---------- */
-  .prog { margin-bottom: 13px; break-inside: avoid; }
-  .prog-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
-  .prog-name { font-size: 10pt; font-weight: 700; color: var(--ink); }
-  .prog-right { font-size: 9pt; font-weight: 700; color: var(--muted); }
-  .prog-right .pct { color: var(--ink); font-weight: 800; margin-right: 8px; }
-  .prog-right .tag { font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--green); }
-  .prog-right .tag.risk { color: var(--amber); }
-  .prog-track { height: 10px; background: var(--line-soft); }
-  .prog-fill { height: 10px; background: var(--red); }
-  .prog-fill.b2 { background: var(--deep); }
-  .prog-fill.b3 { background: #c25a6b; }
-  .prog-fill.b4 { background: #e0acb5; }
-  .prog-note { font-size: 9pt; color: var(--faint); margin-top: 4px; }
+  .page-head { margin-top: 9mm; }
 
-  /* ---------- next steps table ---------- */
-  table.steps { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 10pt; }
-  table.steps th {
-    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
-    color: var(--muted); text-align: left; padding: 8px 10px;
-    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
-  }
-  table.steps th:last-child { text-align: right; }
-  table.steps td {
-    padding: 9px 10px; text-align: left; color: var(--body);
-    border-bottom: 1px solid var(--line-soft);
-  }
-  table.steps td:first-child { font-weight: 700; color: var(--ink); }
-  table.steps td:last-child { text-align: right; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  table.steps tbody tr { break-inside: avoid; }
+  .prog-note { margin-top: 3.5mm; font-size: 8.3pt; color: var(--muted); max-width: 160mm; }
+  .prog { margin-top: 4mm; }
+  .prow { padding: 3.4mm 0 3.6mm 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .prow:first-child { border-top: 1px solid var(--ink); }
+  .ptop { display: flex; justify-content: space-between; align-items: baseline; }
+  .pname { font-family: Georgia, "Times New Roman", serif; font-size: 11.2pt; font-weight: 700; color: var(--ink); }
+  .pstat { font-size: 8pt; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--ink); }
+  .pstat.risk { color: var(--risk); }
+  .ppct { font-size: 9pt; font-weight: 700; color: var(--ink); margin-left: 5mm; }
+  .ptrack { margin-top: 2.4mm; height: 1.6mm; background: #e9e3d9; }
+  .pfill { height: 1.6mm; background: var(--ink); }
+  .pfill.risk { background: var(--risk); }
+  .pnote { margin-top: 2mm; font-size: 8.4pt; color: var(--muted); }
 
-  .closing {
-    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
-    font-size: 10pt; line-height: 1.55; color: var(--body); max-width: 158mm;
-  }
-  .prepared {
-    margin-top: 18px; display: flex; align-items: baseline;
-  }
-  .prepared .pl {
-    font-size: 7.5pt; font-weight: 800; letter-spacing: 1.6px;
-    text-transform: uppercase; color: var(--faint); margin-right: 12px;
-  }
-  .prepared .pv { font-size: 11pt; font-weight: 800; color: var(--ink); }
-  .prepared .pr { font-size: 9pt; color: var(--muted); margin-left: 8px; }
-  .footnote {
-    font-size: 8.5pt; line-height: 1.55; color: var(--faint);
-    border-top: 1px solid var(--line); padding-top: 9px; margin-top: 16px;
-  }
-  .avoid-break { break-inside: avoid; }
+  table.steps { width: 100%; border-collapse: collapse; margin-top: 4mm; font-size: 9pt; }
+  table.steps th { font-size: 6.8pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); text-align: left; padding-bottom: 2mm; border-bottom: 1px solid var(--ink); }
+  table.steps th:last-child { text-align: right; width: 26mm; }
+  table.steps th:nth-child(2) { width: 40mm; }
+  table.steps td { padding: 3mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.steps td:first-child { font-weight: 600; color: var(--ink); padding-right: 6mm; }
+  table.steps td:nth-child(2) { color: var(--muted); padding-right: 6mm; }
+  table.steps td:last-child { text-align: right; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  table.steps tr { break-inside: avoid; }
+
+  .closing { margin-top: 6mm; font-family: Georgia, "Times New Roman", serif; font-size: 10.5pt; line-height: 1.6; color: var(--ink); max-width: 162mm; }
+  .prep { display: flex; margin-top: 6mm; padding-top: 3mm; border-top: 1px solid var(--line); }
+  .prep .k { width: 26mm; font-size: 6.6pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--faint); padding-top: 0.8mm; }
+  .prep .v { font-size: 9pt; color: var(--ink); }
+  .prep .v span { color: var(--muted); }
+  .footnote { margin-top: 6mm; font-size: 7.4pt; line-height: 1.5; color: var(--faint); }
 </style>
 </head>
 <body>
 
-<div class="mast">
-  <div class="brand"><span class="mark"></span><span class="bname">{{organization.name}}</span></div>
-  <div class="doc">Report · <b>{{report.number}}</b></div>
-</div>
+<header class="top">
+  <div>
+    <div class="org">{{organization.name}}</div>
+    <div class="unit">{{organization.unit}}</div>
+  </div>
+  <div class="no">{{report.number}}</div>
+</header>
 
-<div class="titleblock">
-  <div class="kicker">{{organization.unit}} · {{report.period}}</div>
-  <h1 class="display">{{report.title}}</h1>
-  <p class="sub">{{report.subtitle}}</p>
-</div>
+<h1>{{report.title}}</h1>
+<div class="sub">{{report.subtitle}}</div>
 
 <div class="meta">
-  <div><span class="mk">Reporting period</span><span class="mv">{{report.period}}</span></div>
-  <div><span class="mk">Date issued</span><span class="mv">{{report.date}}</span></div>
-  <div><span class="mk">Prepared by</span><span class="mv">{{report.prepared_by}}</span></div>
-  <div><span class="mk">Status</span><span class="mv status">{{report.status}}</span></div>
+  <div><div class="k">Period</div><div class="v">{{report.period}}</div></div>
+  <div><div class="k">Issued</div><div class="v">{{report.date}}</div></div>
+  <div><div class="k">Prepared by</div><div class="v">{{report.prepared_by}}</div></div>
+  <div><div class="k">Status</div><div class="v">{{report.status}}</div></div>
 </div>
 
-<div class="summary">{{summary}}</div>
+<div class="lede">
+  <div class="lab">Summary</div>
+  <p class="txt">{{summary}}</p>
+</div>
 
 <div class="metrics">
-  {{#each metrics}}<div class="metric">
-    <div class="ml">{{label}}</div>
-    <div class="mv">{{value}}</div>
-    <div class="mn {{note_class}}">{{note}}</div>
+  {{#each metrics}}<div class="metric"><div class="ml">{{label}}</div><div class="mv">{{value}}</div><div class="mn">{{note}}</div></div>{{/each}}
+</div>
+
+<div class="sec-head"><span class="t">Key findings</span><span class="n">{{report.period}}</span></div>
+{{#each findings}}<div class="finding"><div class="fn">{{@index}}</div><div class="fc"><div class="ft">{{title}}</div><div class="fd">{{detail}}</div></div></div>{{/each}}
+
+<div class="sec-head page-head"><span class="t">Progress by workstream</span><span class="n">Against approved scope</span></div>
+<p class="prog-note">{{progress_note}}</p>
+<div class="prog">
+  {{#each progress}}<div class="prow">
+    <div class="ptop"><div><span class="pname">{{name}}</span></div><div><span class="pstat {{tag_class}}">{{status}}</span><span class="ppct">{{pct}}%</span></div></div>
+    <div class="ptrack"><div class="pfill {{bar_class}}" style="width: {{width_pct}}%"></div></div>
+    <div class="pnote">{{note}}</div>
   </div>{{/each}}
 </div>
 
-<h2><span class="no">01</span>Key Findings</h2>
-{{#each findings}}<div class="find">
-  <div class="find-no">{{@index}}</div>
-  <div class="find-body"><div class="find-title">{{title}}</div><div class="find-detail">{{detail}}</div></div>
-</div>{{/each}}
-
-<h2 class="break-before"><span class="no">02</span>Progress by Workstream</h2>
-<p class="small">{{progress_note}}</p>
-<div class="avoid-break">
-  {{#each progress}}<div class="prog">
-    <div class="prog-head">
-      <span class="prog-name">{{name}}</span>
-      <span class="prog-right"><span class="pct">{{pct}}%</span><span class="tag {{tag_class}}">{{status}}</span></span>
-    </div>
-    <div class="prog-track"><div class="prog-fill {{bar_class}}" style="width:{{width_pct}}%"></div></div>
-    <div class="prog-note">{{note}}</div>
-  </div>{{/each}}
-</div>
-
-<h2><span class="no">03</span>Next Steps</h2>
+<div class="sec-head"><span class="t">Next steps</span><span class="n">Actions &amp; owners</span></div>
 <table class="steps">
   <thead><tr><th>Action</th><th>Owner</th><th>Due</th></tr></thead>
   <tbody>{{#each next_steps}}<tr><td>{{action}}</td><td>{{owner}}</td><td>{{due}}</td></tr>{{/each}}</tbody>
 </table>
 
 <p class="closing">{{closing}}</p>
-
-<div class="prepared">
-  <span class="pl">Prepared by</span>
-  <span class="pv">{{report.prepared_by}}</span>
-  <span class="pr">{{report.prepared_title}}</span>
-</div>
-
+<div class="prep"><div class="k">Prepared by</div><div class="v">{{report.prepared_by}} <span>· {{report.prepared_title}}</span></div></div>
 <div class="footnote">{{footnote}}</div>
 
 </body>

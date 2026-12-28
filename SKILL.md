@@ -191,27 +191,27 @@ When working from the skill folder before setup, read `references/`,
 
    | Template | Paper | For |
    |---|---|---|
-   | `laporan` | A4 / Letter | Annual/periodic financial reports: KPIs, income statement, segments, balance sheet, ratios, cash flow |
-   | `report` | A4 | General business/project/activity reports: summary, metrics, findings, progress, next steps |
-   | `proposal` | A4 | Project or business proposals: objectives, scope, timeline, investment, terms, signatures |
-   | `invoice` | A4 / Letter | Invoices with line items, totals, status stamp, payment instructions |
-   | `quotation` | A4 | Price quotations: banner header, red total panel, terms, two signature lines |
-   | `surat` | A4 / Letter | Formal letters: letterhead, serif body, signature block |
-   | `resume` | A4 | One-page CV/résumé: name masthead, profile, experience, sidebar |
-   | `slides` | 16:9 | Presentation decks: title slide + content slides with one hero stat each |
+   | `laporan` | A4 / Letter | Annual/periodic financial reports: pine editorial layout, KPI ledger, statements, segments, ratios, cash flow |
+   | `report` | A4 | General business/project/activity reports: editorial memo, metric ledger, findings, progress, next steps |
+   | `proposal` | A4 | Project or business proposals: navy hero, objectives, scope, Gantt timeline, investment, terms, signatures |
+   | `invoice` | A4 / Letter | Invoices: quiet accountancy layout, line items, ruled total, plain status, payment instructions |
+   | `quotation` | A4 | Price quotations: matching stationery, scope table, ruled total, numbered terms, two signature blocks |
+   | `surat` | A4 / Letter | Formal letters: classic ink letterhead, reference/date, serif body, signature block |
+   | `resume` | A4 | One-page CV/résumé: Georgia name, editorial two-column hairline layout, experience + sidebar |
+   | `slides` | 16:9 | Narrative 6-slide deck: dark cover, serif statement + metrics, bar chart, comparison table, pull quote, closing priorities |
    | `buku` | A5 | Books/booklets: Title Zone art cover + quiet book interior (epigraphs, indented prose, calm chapter openers) |
-   | `certificate` | A4 landscape | Certificates of completion/achievement: frame, seal, signatures |
-   | `menu` | A4 | Restaurant/café menus: cream sheet, dotted leaders, red prices |
-   | `newsletter` | A4 | Two-page editorial newsletters: masthead, cover story, sidebar, story rows |
-   | `poster` | A3 | Event posters: giant title, ruled info rows, speakers, outline watermark |
+   | `certificate` | A4 landscape | Certificates: letterpress editorial layout, guilloche rosette, monogram seal, signatures |
+   | `menu` | A4 | Restaurant/café menus: bistro serif masthead, hairline section rules, italic descriptions, ink prices |
+   | `newsletter` | A4 | Two-page editorial newsletters: newspaper masthead, cover story, contents rail, page-2 dispatches |
+   | `poster` | A3 | Event posters: editorial data poster, oversized title, bespoke SVG data-bar band, speaker grid |
 
    If none fits, don't force it: follow the "starting points" guidance below.
 
 2. **Read the references when choices matter** (installed copy paths):
    - `references/document-types.md` — which template when, genre expectations,
      pitfalls.
-   - `references/craft.md` — palette shares, type scales, spacing, tables,
-     charts, first-impression rules with numbers.
+   - `references/craft.md` — art direction and anti-slop rules, per-genre
+     expectations, type scales, spacing, tables, charts with numbers.
    - `references/techniques/INDEX.md` (plus `layout.md`, `data-viz.md`,
      `decorative.md`) — copy-ready, engine-tested recipes.
    - `references/book-cover.md` — book-cover playbook: pick one of 6
@@ -256,39 +256,44 @@ When working from the skill folder before setup, read `references/`,
   to A4, poster to A4, book to Letter). Adapt the layout or pick the right
   template.
 
-### Design guidance (what makes output attractive)
+### Design guidance (what makes output look designed)
 
 Full rules live in `references/craft.md`; the essentials:
 
-**First impression is a requirement, not a bonus.** Page 1 must land within
-three seconds: one unmistakable focal point (hero title, oversized key
-number, full-bleed cover), strong contrast, generous scale. Calibrate
-boldness to the document's purpose: financial reports earn trust through
-oversized KPIs and disciplined tables; invoices through one dominant total;
-letters through restrained elegance (a flat, formal page *is* the right
-first impression there); slides, posters, certificates and covers may be
-loud. Check page 1 at thumbnail size before delivering.
+**Each document gets its own art direction.** The 13 templates are 13
+different directions (see `references/document-types.md` and
+`gallery/overview.png`), not one house kit. Choose a palette (two neutrals
++ one accent), a type pairing (Helvetica Neue for data, Georgia for
+editorial voices) and ONE signature gesture for the job. Never reuse a
+previous document's palette just because it is the default.
 
-- **Colour:** ink carries the page, hairlines organise it, blood red
-  (`#c8102e`) is a scalpel — at most ~10% of the page. Tints (`#fbf2f3`) for
-  callouts/sidebars; green/amber only for data status. Never body text in red.
-- **Type:** sans (`Helvetica Neue, Arial`) for data documents, serif
-  (`Georgia`) for reading/formal pieces. Display 26–88pt, section headings
-  13.5pt sans / 20–23pt serif, body 9.5–11.5pt, micro-labels 7.5–8.5pt
-  uppercase with 1.2–3.5px tracking. Never below 7.5pt.
-- **Components:** masthead with double ink rule, KPI strips with sparklines,
-  summary callouts, numbered findings/objectives, accounting tables with
-  ink grand rows, dark or red total panels, gridlined bar charts, segment
-  bars, progress bars, Gantt timeline, book prose with raised initial,
-  circular stamp, framed certificate/seal, dotted-leader menu rows, dark
-  sidebar with quote, outline watermark.
-- **Rhythm:** vary page weight (cover, data, prose, closing band); use
-  hairlines more than boxes; distribute content so pages are neither half
-  empty nor cramped. A page that ends 40% early needs another anchor.
-- **Print craft:** `break-inside: avoid` on rows/cards/callouts/quotes/
-  signatures; `break-after: avoid` on headings; `break-before: page` on
-  deliberate section openers (never an empty page-break div); correct page
-  count; A4 and Letter both clean for document templates.
+**First impression is a requirement, not a bonus.** Page 1 must land within
+three seconds: one unmistakable focal point, strong contrast, generous
+scale. Calibrate boldness to the purpose: annual reports earn trust through
+editorial clarity and precise tables; invoices through clean hierarchy and
+one ruled total; letters through restrained ink; slides through varied
+narrative layouts; posters and covers through scale and art. Check page 1
+at thumbnail size before delivering.
+
+- **Anti-slop (blocking):** no formulaic kicker + headline + bullets + giant
+  stat on every slide; no repeated card grids, tinted callouts, coloured
+  bars/squares, gradients/arcs/outline watermarks, stamps, double frames or
+  dotted-leader red-price menus unless the content genuinely calls for one.
+  Every element must pass the deletion test.
+- **Components with purpose:** hairline ledgers, ruled totals, real charts
+  (not bullets masquerading as data), editorial standfirsts, quiet tables,
+  thin progress rules, varied slide roles, book prose, letterpress
+  certificates, bespoke SVG data art.
+- **Rhythm:** vary page weight by role; use hairlines and whitespace more
+  than boxes; no half-empty accident pages, no cramped cards.
+- **Consistency within a document only:** keep palette, type scale and
+  rules consistent inside ONE document; across documents vary explicitly.
+  Data must agree with itself (statuses, totals, cross-references); never
+  invent copy.
+- **Print craft:** `break-inside: avoid` on rows/quotes/signatures;
+  `break-after: avoid` on headings; `break-before: page` only for real
+  section openers; correct page counts; A4 and Letter both clean where
+  supported.
 
 ### Paper sizes
 
@@ -342,9 +347,9 @@ Choose by document type:
      Python PyMuPDF; on macOS without those, `qlmanage -t` gives page 1).
    - Open the PNGs and **look at them**. Check against `references/review.md`:
      no clipping/overlap, page count matches expectation (invoice, quotation,
-     surat, résumé, certificate, menu = 1; laporan, proposal, slides = 3;
-     buku = 4; report, newsletter = 2), table rows intact, no stranded
-     headings, no `{{` placeholders.
+     surat, résumé, certificate, menu = 1; laporan, proposal = 3;
+     slides = 6; buku = 4; report, newsletter = 2), table rows intact, no
+     stranded headings, no `{{` placeholders.
    - Fix every blocking defect and the two weakest rubric scores, then
      re-render once. If no rasteriser exists, say plainly which pages were
      checked and how.

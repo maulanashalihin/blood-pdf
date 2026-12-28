@@ -1,5 +1,10 @@
 # Decorative recipes
 
+> These are technique recipes, **not a house style**. Read `../craft.md` §0–1
+> (anti-slop + art direction) first; use a recipe only when the content needs
+> it. Some recipes (stamps, watermarks, gradients, frames) are legacy options
+> — do not add them by default.
+
 Decoration is a scalpel: one ornamental moment per page. Everything here is
 CSS or local SVG, no external assets.
 

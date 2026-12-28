@@ -7,19 +7,19 @@ data is fictional; copy a JSON file, replace the values, and render.
 
 | Preview | Template | Paper · pages | Use when | Data | PDF |
 |---|---|---|---|---|---|
-| [laporan](../gallery/laporan.png) | `laporan` | A4 / Letter · 3 | Annual or periodic financial report (KPIs, statements, ratios, cash flow) | [laporan.json](laporan.json) | [laporan.pdf](laporan.pdf) |
-| [report](../gallery/report.png) | `report` | A4 · 2 | General business, project, or activity report with metrics and next steps | [report.json](report.json) | [report.pdf](report.pdf) |
-| [proposal](../gallery/proposal.png) | `proposal` | A4 · 3 | Project or business proposal with scope, timeline, investment, sign-off | [proposal.json](proposal.json) | [proposal.pdf](proposal.pdf) |
-| [invoice](../gallery/invoice.png) | `invoice` | A4 / Letter · 1 | Invoice with line items, totals, status stamp, payment instructions | [invoice.json](invoice.json) | [invoice.pdf](invoice.pdf) |
-| [quotation](../gallery/quotation.png) | `quotation` | A4 · 1 | Price quotation before an order, with terms and acceptance lines | [quotation.json](quotation.json) | [quotation.pdf](quotation.pdf) |
-| [surat](../gallery/surat.png) | `surat` | A4 / Letter · 1 | Formal letter with letterhead, subject, body, signature | [surat.json](surat.json) | [surat.pdf](surat.pdf) |
-| [resume](../gallery/resume.png) | `resume` | A4 · 1 | One-page CV / résumé with profile, experience, sidebar | [resume.json](resume.json) | [resume.pdf](resume.pdf) |
-| [newsletter](../gallery/newsletter.png) | `newsletter` | A4 · 2 | Editorial newsletter with cover story, dark sidebar, more stories | [newsletter.json](newsletter.json) | [newsletter.pdf](newsletter.pdf) |
-| [menu](../gallery/menu.png) | `menu` | A4 · 1 | Restaurant or café menu on a cream sheet with dotted leaders | [menu.json](menu.json) | [menu.pdf](menu.pdf) |
-| [certificate](../gallery/certificate.png) | `certificate` | A4 landscape · 1 | Certificate of completion/achievement with frame and seal | [certificate.json](certificate.json) | [certificate.pdf](certificate.pdf) |
-| [slides](../gallery/slides.png) | `slides` | 16:9 · 3 | Presentation deck: title slide + content slides with hero stats | [slides.json](slides.json) | [slides.pdf](slides.pdf) |
+| [laporan](../gallery/laporan.png) | `laporan` | A4 / Letter · 3 | Pine-green editorial annual financial report (KPI ledger, statements, segments, ratios, cash flow) | [laporan.json](laporan.json) | [laporan.pdf](laporan.pdf) |
+| [report](../gallery/report.png) | `report` | A4 · 2 | Editorial management report: standfirst, metric ledger, findings, progress, next steps | [report.json](report.json) | [report.pdf](report.pdf) |
+| [proposal](../gallery/proposal.png) | `proposal` | A4 · 3 | Consulting proposal: navy hero, objectives, scope, Gantt timeline, investment, signatures | [proposal.json](proposal.json) | [proposal.pdf](proposal.pdf) |
+| [invoice](../gallery/invoice.png) | `invoice` | A4 / Letter · 1 | Quiet accountancy invoice: line items, ruled total, plain status, payment instructions | [invoice.json](invoice.json) | [invoice.pdf](invoice.pdf) |
+| [quotation](../gallery/quotation.png) | `quotation` | A4 · 1 | Price quotation: scope table, ruled total, numbered terms, signature lines | [quotation.json](quotation.json) | [quotation.pdf](quotation.pdf) |
+| [surat](../gallery/surat.png) | `surat` | A4 / Letter · 1 | Ink-only classic letterhead letter: reference/date, serif body, signature, attachment | [surat.json](surat.json) | [surat.pdf](surat.pdf) |
+| [resume](../gallery/resume.png) | `resume` | A4 · 1 | Monochrome editorial CV: Georgia name, profile + experience, hairline sidebar | [resume.json](resume.json) | [resume.pdf](resume.pdf) |
+| [newsletter](../gallery/newsletter.png) | `newsletter` | A4 · 2 | Editorial journal: newspaper masthead, cover story, contents rail, page-2 dispatches | [newsletter.json](newsletter.json) | [newsletter.pdf](newsletter.pdf) |
+| [menu](../gallery/menu.png) | `menu` | A4 · 1 | Bistro editorial menu: serif masthead, hairline sections, italic descriptions, ink prices | [menu.json](menu.json) | [menu.pdf](menu.pdf) |
+| [certificate](../gallery/certificate.png) | `certificate` | A4 landscape · 1 | Letterpress certificate: left-aligned composition, guilloche rosette, monogram seal | [certificate.json](certificate.json) | [certificate.pdf](certificate.pdf) |
+| [slides](../gallery/slides.png) | `slides` | 16:9 · 6 | Narrative deck with six different layouts: cover, statement, bar chart, table, quote, priorities | [slides.json](slides.json) | [slides.pdf](slides.pdf) |
 | [buku](../gallery/buku.png) | `buku` | A5 · 4 | Book with Title Zone art cover, quiet prose chapters (epigraph, raised initial, indented paragraphs) | [buku.json](buku.json) | [buku.pdf](buku.pdf) |
-| [poster](../gallery/poster.png) | `poster` | A3 · 1 | Event poster: giant title, ruled info rows, speakers, watermark | [poster.json](poster.json) | [poster.pdf](poster.pdf) |
+| [poster](../gallery/poster.png) | `poster` | A3 · 1 | Editorial data poster: oversized title, bespoke SVG data-bar band, hairline info, ink footer | [poster.json](poster.json) | [poster.pdf](poster.pdf) |
 
 ## How examples relate to the templates
 

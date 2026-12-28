@@ -1,175 +1,218 @@
 # Craft rules: what makes a blood-pdf document look designed
 
-All templates share one visual system: **warm-black ink carries the page,
-hairlines organise it, and blood red is a scalpel — never a paint bucket.**
-These rules are what separate a designed document from a filled-in form.
+A good document looks like it was made **for its job**, not poured into a
+template. Each built-in template has its own art direction — paper, type
+and accent chosen for the genre — and a bespoke request should get its own
+direction too. There is no house kit: an invoice from one company, a
+letter from another, a conference poster and a book should not look like
+siblings from the same slide library.
 
-## 1. Colour with intent
+Use the built-in templates as worked examples of range, not as a system to
+copy uniformly: their tokens are starting points, not a global palette.
 
-| Role | Token | Hex | Use |
+## 0. Anti-slop rules (blocking)
+
+These patterns are what make AI-designed documents obvious. Never ship them:
+
+- **One house style on every document** — same accent red, same square
+  mark, same masthead rule, same kicker on every template.
+- **The formulaic slide** — every slide the same `kicker + headline +
+  lead + 3 bullets + giant stat` card. A deck needs different layouts for
+  different jobs (cover, statement, chart, table, quote, next steps).
+- **Decorative kitsch** — burgundy gradients, concentric arc clip-art,
+  giant outline year watermarks, double-frame certificates with diamond
+  ornaments, rotated circular stamps, corner squares, dotted-leader menus
+  with red prices, drop shadows, emoji/badges.
+- **Fake components** — KPI cards as a default grid; tinted callout boxes
+  with coloured left borders; candy progress bars; tags as coloured pills;
+  numbered red circles; a callout bar under every heading.
+- **Kicker spam** — an uppercase tracked label above every heading when it
+  adds no information. Keep labels for real metadata (dates, status,
+  categories) and drop the rest.
+- **Decoration without a job** — coloured squares/marks in headers, rules
+  under every title, side bars, ornaments. If it disappeared, nothing would
+  be lost.
+- **Generic copy** — "Elevate your business", "Unlock growth", fake
+  testimonials, invented awards/ISBNs, or the same fictional universe and
+  people across every template in a project.
+- **Data that contradicts itself** — a PAID stamp beside "please transfer
+  before due date", "Page 2" links on page 2, totals that do not add up.
+  Numbers, dates, statuses and references must agree.
+- **Same layout on every page** — real decks and magazines vary rhythm and
+  structure; every page must not be the same card repeated.
+
+## 1. Choose an art direction
+
+Before styling, write one line: *audience → job → mood* and pick a palette,
+type pairing and one signature gesture.
+
+- **Palette:** at most two neutrals (paper + ink) and **one** accent. The
+  accent is a scalpel: a single figure, a rule, a status word, a seal.
+  Warm paper, cool paper, white, tinted sand and ink grounds are all valid
+  — choose what the document's world looks like, not what the last
+  template used.
+- **Type:** pick one pairing for the whole document. System fonts only:
+  `Georgia` (and italic/bold) for editorial/serif voices; `Helvetica Neue` /
+  `Arial` for data, labels, tables. Three families is a costume party.
+- **Signature:** one memorable move per document — e.g. `buku`'s full-bleed
+  painting cover, `poster`'s oversized title + bespoke data-bar band,
+  `certificate`'s left-aligned letterpress composition + guilloche,
+  `slides`' varied narrative layouts, `laporan`'s pine-green editorial
+  annual report, `invoice`'s typographic total rule. Do not stack five
+  signatures into one page.
+- **Built-in directions (for reference, not a law):**
+
+| Template | Direction | Type | Palette |
 |---|---|---|---|
-| Ink | `--ink` | `#1b1215` | Headlines, rule lines, dark panels, table grand rows |
-| Body | `--body` | `#43323a` | Body text |
-| Muted | `--muted` | `#7d626a` | Secondary text, subtitles, table headers |
-| Faint | `--faint` | `#a98b92` | Micro-labels, footers, footnotes |
-| Hairline | `--line` | `#e7d5d9` | Section rules, table borders, dividers |
-| Soft line | `--line-soft` | `#f1e4e7` | Inner row separators |
-| Accent | `--red` | `#c8102e` | Focal accents: kickers, numbers, bars, stamp, one rule |
-| Deep | `--deep` | `#7a0c1f` | Covers, title slides, certificate frames, closing bands |
-| Tint | `--tint` | `#fbf2f3` | Callouts, sidebars, summary boxes, highlight rows |
-| Positive | `--green` | `#0e7a5f` | Positive financial deltas / on-track status only |
-| Warning | `--amber` | `#a85b1e` | Risk, at-risk, negative variance only |
+| `laporan` | Pine-green editorial annual report | Georgia figures + Helvetica | ink, warm paper, pine green |
+| `report` | Editorial management memo | Georgia + Helvetica | ink, oxblood risk only |
+| `proposal` | Consulting proposal, flat navy hero | Georgia + Helvetica | ink, navy, warm paper |
+| `invoice` / `quotation` | Quiet accountancy stationery | Helvetica | ink, hairline grey, oxblood accent |
+| `surat` | Classic corporate letterhead | Georgia + Helvetica | ink only |
+| `resume` | Monochrome editorial CV | Georgia + Helvetica | ink, warm grey |
+| `slides` | Editorial annual-results deck, 6 layouts | Georgia + Helvetica | ink, paper, sand, oxblood |
+| `buku` | Art-led cover + quiet book interior | Georgia + Helvetica | cover art + ink; interior ink |
+| `certificate` | Letterpress certificate, guilloche + monogram | Georgia + Helvetica | warm paper, ink, brick red seal |
+| `menu` | Bistro editorial menu | Georgia + Helvetica | cream, ink, brick accent |
+| `newsletter` | Independent journal / newspaper | Georgia + Helvetica | newsprint, ink, river teal |
+| `poster` | Swiss/editorial data poster | Helvetica + Georgia | paper, ink, signal red |
 
-Area budget on a typical page: **60–70% paper, 20–25% ink/text, ≤10% red.**
-Cream paper (`#fbf6ee`) is allowed for menu/certificate/book interiors only.
+## 2. Colour with intent
 
-- Never set body copy in red. Red text is for short bold labels, numbers,
-  kickers, and single-word emphasis.
-- One accent moment per page: a hero number, a rule, a stamp, or a bar —
-  not all at once competing.
-- Green and amber are semantic, never decorative.
-- On ink or burgundy panels, text is white; secondary text is rose
-  (`#f3c6cc`, `#c99aa2`), never grey.
+- Body text is never the accent colour. Accent carries short labels,
+  one figure, a status, or a small mark — usually ≤10–15% of the page.
+- Semantic colours only: risk/overdue in the accent or oxblood; positive
+  deltas in pine or plain ink; never colour numbers randomly.
+- Text on dark panels must be light (cream/white), secondary text slightly
+  muted — verify contrast by eye at full size.
+- No gradients unless the art is the point (cover artwork). Flat colour
+  fields read as more confident and print reliably.
+- Tints are optional; use them for a table subtotal break or a quiet band
+  only when the structure needs it — never as a default callout box.
 
-## 2. Type with a clear scale
+## 3. Type with a clear scale
 
-Two families only, chosen by document genre:
-
-- **Data/documents** (reports, proposals, invoices, quotations, resumes,
-  slides, posters, newsletters' labels): `"Helvetica Neue", Arial, sans-serif`.
-- **Reading/formal** (books, letters, certificates, menus, newsletter body):
-  `Georgia, "Times New Roman", serif`.
-
-| Level | Sans size | Serif size | Notes |
+| Role | Sans | Serif | Notes |
 |---|---|---|---|
-| Display / hero | 29–88pt | 34–46pt | Tight tracking (-0.3 to -0.6px) on large sans; line-height 1.0–1.12 |
-| Page title (h1) | 26–36pt | 24–34pt | Weight 800 sans / 700 serif |
-| Section heading (h2) | 13.5pt | 20–23pt | Sans: 800, 1px hairline below; serif: 700 |
-| Body | 9.5–11pt | 10.4–11.5pt | Sans line-height 1.5; serif 1.6–1.7 |
-| Secondary | 9–9.5pt | 12–13pt lead/standfirst | Muted colour |
-| Micro / labels | 7.5–8.5pt | 9–10pt | UPPERCASE, letter-spacing 1.2–3.5px; footers may be 7.5pt — never below 7.5pt |
+| Display / hero | 28–52pt | 30–62pt | Tight tracking (−0.3 to −1.2px) at large sizes; line-height 0.95–1.1 |
+| Page title | 24–38pt | 26–38pt | One per page; don't outline every heading |
+| Section heading | 10–14pt | 12–17pt | Bold; a hairline rule or label carries structure |
+| Body | 9–10.5pt | 9.8–11.5pt | Sans line-height 1.45–1.55; serif 1.5–1.65 |
+| Labels / meta | 6.5–8pt | — | UPPERCASE tracked labels only for real metadata (dates, status, axes, folios); never below 7pt |
 
 Rules:
-- Uppercase micro-labels always get letter-spacing (1.2–2.6px). Never track
-  body text.
-- Keep the hierarchy unambiguous: at most 4 visible sizes on one page plus
-  micro-labels. If everything is bold, nothing is.
-- Justify only in books/newsletters (with `hyphens: auto`); ragged-right for
-  letters, reports, and slides.
-- Set dual-tone headlines deliberately: one ink word + one red word/number
-  (e.g. `Annual Financial Report ` + red `2026`) or a red kicker above an
-  ink headline.
-- No faux italic/bold synthesis; only regular/bold/italic Georgia and
-  Helvetica faces.
+- Never track body text. Justify only prose (books, newsletters) with
+  `hyphens: auto`; reports, letters, tables and slides are ragged-right.
+- At most 4 visible sizes per page; hierarchy comes from scale, weight and
+  space — not colour or bars.
+- Drop caps, pull quotes and numbered markers are editorial devices: use
+  one, where it belongs, not on every page.
+- Bullets: a small muted mark or hanging indent; no coloured dashes/squares
+  as decoration. No bullet lists where a table or chart is clearer.
 
-## 3. Layout, space, and rules
+## 4. Layout, space, and rules
 
-- Margins (inside `@page`): A4/Letter documents `14–16mm`; A5 books
-  `17mm 16mm 18mm 19mm` (binding side wider); A4 landscape certificate
-  full-bleed frame; slides `0` with internal padding `24mm 22mm 18mm 22mm`.
-- Rhythm is built from **hairlines, not boxes**. Reach for a border or
-  background only for callouts, metric cards, sidebars, and totals.
-- Standard rule vocabulary: `1px solid var(--line)` section divider;
-  `2px solid var(--ink)` table top rule; `5px double var(--ink)` masthead
-  rule; `3px solid var(--red)` accent bar on a callout or stat heading.
-- Mastheads are rows, not banners: brand mark (red 10px square) + uppercase
-  company name on the left, document type + number on the right, closed by
-  the double rule. Banners (dark fills) are reserved for quotation headers,
-  sidebar panels, CTA bands, covers, and title slides.
-- Vertical rhythm: section heading margin-top 18–24px; heading→content
-  10–12px; list items 5–7px apart for dense docs, 8mm+ for menus.
-- Empty space is intentional only when the page still reads as composed.
-  A first page that ends 40% above the bottom edge needs another anchor
-  (summary band, KPI strip, callout, stat), not stretched margins.
-- Two-column layouts use flex with explicit width/padding on children —
-  never rely on flex `gap` (unsupported, see `engine-limits.md`).
+- Margins: A4/Letter 15–18mm; A5 books mirrored 17mm outer / 19mm inner,
+  17mm top / 19mm bottom; certificates/posters/slides with their own grid.
+- **Hairlines organise; boxes are the exception.** Use 1px rules, alignment
+  and whitespace for structure. Reserve fills/borders for tables, small
+  metadata tags, or a deliberate full-bleed art panel.
+- No card grids by default: metrics can be a ledger row on a rule, a
+  sidebar can be a hairline-divided column, a callout can be a serif
+  standfirst. Reach for a card only when the content is truly modular.
+- Avoid repeating the same composition on every page/slide. Vary density
+  and layout by role (statement, data, comparison, quote, closing).
+- Vertical rhythm: section margin 5–8mm, heading→content 2–4mm. Don't leave
+  a page half-empty without intent; don't cramp a page to fit — edit
+  content or reduce one density first.
+- Two columns use flex with explicit width/padding — never rely on flex
+  `gap` (unsupported; see `engine-limits.md`).
+- Footers: one quiet line (page number and/or doc ref). Letters, invoices,
+  certificates and one-page docs carry no "Page 1 of 1" footer.
 
-## 4. Tables and numbers
+## 5. Tables and numbers
 
-- Right-align numeric columns; left-align text; keep table headers at 8pt
-  uppercase, letter-spaced, muted, sitting on a 2px ink top rule.
-- Row dividers: `1px solid var(--line-soft)`. Subtotals: bold with
-  `background: var(--tint-2)` and a 1px ink top border. Grand totals: an
-  ink row with white text (reports) or a coloured panel (invoice ink /
-  quotation red).
-- Never split a row across pages (`break-inside: avoid` on `tbody tr`).
-- Prefer 4–6 columns maximum on A4; move long descriptions into a second
-  line inside the same cell (bold title + muted detail) as `proposal` does.
-- Negative amounts in parentheses, muted faint; positive deltas green only
-  for explicit `+x%` changes. Never colour every number.
-- Numeric alignment is tabular by eye: keep consistent decimals and symbols
-  in the data itself (the template prints values verbatim).
+- Text left, numbers right; no centred number columns unless short status
+  codes. Tabular alignment by consistent decimal/comma data.
+- Headers: small tracked uppercase muted on a 1px ink rule — not a filled
+  band unless the genre needs one.
+- Row rules 1px hairline (or light alternating none). Subtotals bold;
+  grand total set off by a stronger top rule or weight — not a black box
+  by default.
+- Parentheses for negatives; muted for prior-year columns; colour only for
+  explicit deltas/status. Never colour every number.
+- Keep rows `break-inside: avoid`. Max 5–6 columns on A4; put detail on a
+  second line.
+- Check the arithmetic: subtotals, tax and total must add up.
 
-## 5. Charts and data displays
+## 6. Charts and data displays
 
-- **Vertical bars** (`laporan`): 56px bars, last bar in ink, chart area with
-  a 2px ink baseline and `repeating-linear-gradient` gridlines every 44px,
-  value labels bold above each bar, category labels below. Chart sits in a
-  hairline-bordered box with a title/subtitle header row.
-- **Horizontal segments / progress bars**: track `--line-soft` or tinted;
-  fill in red/deep/rose gradient family; numeric value at the right in bold
-  ink. On `report`, show status tags (green ON TRACK / amber AT RISK) next to
-  the percentage — status text, not colour alone.
-- **KPIs**: label 8pt caps muted, value 24–27pt ink (`laporan`) or 21pt in
-  bordered cards (`report`), note 9pt green/muted; optional sparkline of 5px
-  bars, final bar in ink.
-- **Gantt timelines** (`proposal`): name column 46mm, track flex with 12px
-  height, bar offset/width as inline `margin-left`/`width` percentages,
-  period label 26mm right-aligned. Add scale labels (Week 1 / 6 / 12).
-- **Stamps & seals**: invoice uses a circular double-ring stamp rotated
-  -12° in red; certificate uses a static SVG seal at 27mm. Use one stamp per
-  document, never two.
+- A chart is the argument, not decoration. If numbers are few, a table or
+  typographic statement is often sharper than a chart.
+- Horizontal bars: track light neutral, fill ink/accent (reserve the accent
+  for the highlighted series or risk), label left, value/share right.
+- Vertical bars: one baseline rule, value labels above, category labels
+  below; vary shade only with meaning (last/peak/current).
+- Progress: thin 1.5–2mm track, fill ink; risk in oxblood with a text
+  status — never rely on colour alone.
+- KPI rows: ledger of label + figure + note on shared rules; no floating
+  cards with drop shadows or tinted boxes.
+- Gantt: thin bars on a light track, explicit offsets/widths, scale labels
+  and period column; weekday headings small.
+- Sparklines are optional micro-detail (thin bars or a simple line), not a
+  card's centrepiece.
+- Slides carry real charts/tables; no hero-stat + bullet formula.
 
-## 6. Genre expectations (calibrate boldness to purpose)
+## 7. Genre expectations
 
 | Document | Paper | First-impression anchor | Tone |
 |---|---|---|---|
-| `laporan` | A4 / Letter, 3 pp | Masthead + 29pt single-line title + 4-KPI strip + chart | Disciplined, audited |
-| `report` | A4, 2 pp | Masthead + title + summary callout + 4 metric cards | Clear, factual |
-| `proposal` | A4, 3 pp | Title + summary + numbered objectives + ink “glance” band | Persuasive, structured |
-| `invoice` | A4, 1 p | Right-aligned INVOICE + red number, dark total panel, stamp | Precise, uncompromising |
-| `quotation` | A4, 1 p | Dark header banner + red estimated-total panel + signature lines | Confident, formal offer |
-| `surat` | A4, 1 p | Restrained letterhead, red rule, serif letter body, signature line | Quiet, formal |
-| `resume` | A4, 1 p | 38pt name + red headline + tinted sidebar with red top rule | Personal, crisp |
-| `slides` | 16:9 | Burgundy gradient title slide + one 60pt hero stat per content slide | Bold, sparse |
-| `buku` | A5 | Title Zone art cover (illustration, ink serif title, red rule); quiet prose interior — epigraph, raised initial, indented paragraphs; see `book-cover.md` + `book-interior.md` | Literary, calm |
-| `certificate` | A4 landscape | Burgundy frame, cream paper, 36pt serif title, 40pt recipient, seal | Ceremonial, generous |
-| `menu` | A4 | Cream paper, 42pt serif title, dotted leaders, red prices | Appetising, editorial |
-| `newsletter` | A4, 2 pp | Newspaper masthead, 35pt serif headline, dark sidebar with quote | Journalistic, dense |
-| `poster` | A3 | 88pt uppercase title, ruled info rows, outlined year watermark | Loud, typographic |
+| `laporan` | A4 / Letter, 3 pp | Georgia annual-report title, pine KPI ledger, quarterly chart | Disciplined, audited |
+| `report` | A4, 2 pp | Masthead, serif title, standfirst, metric ledger, findings | Clear, factual |
+| `proposal` | A4, 3 pp | Flat navy hero panel, objectives, scope/timeline, investment | Persuasive, structured |
+| `invoice` | A4 / Letter, 1 p | Large "Invoice", metadata strip, table, ruled total | Precise, quiet |
+| `quotation` | A4, 1 p | Matching stationery, scope lines, ruled total, terms/signatures | Formal offer |
+| `surat` | A4 / Letter, 1 p | Ink letterhead, recipient, subject, serif body, signature | Quiet, formal |
+| `resume` | A4, 1 p | 34pt Georgia name, italic headline, contact row, two-column hairline | Personal, confident |
+| `slides` | 16:9, 6 slides | Six different layouts: dark cover, statement, chart, table, quote, next steps | Narrative, varied |
+| `buku` | A5 | Title Zone art cover; quiet prose interior (`book-interior.md`) | Literary, calm |
+| `certificate` | A4 landscape, 1 p | Left-aligned letterpress title, 52pt Georgia recipient, guilloche + red monogram seal | Ceremonial, modern |
+| `menu` | A4, 1 p | Bistro masthead, hairline section rules, names + italic descriptions, ink prices | Appetising, editorial |
+| `newsletter` | A4, 2 pp | Newspaper masthead + cover story + quiet contents rail; page 2 dispatches | Journalistic, dense |
+| `poster` | A3, 1 p | Oversized two-line title on paper, bespoke SVG data-bar band, flat ink footer | Loud, typographic |
 
 Do not make a letter look like a pitch deck or an invoice look like a
-certificate. Boldness is calibrated per class; restraint in a letter is a
-feature, not a failure of nerve.
+certificate. Restraint in a letter is a feature.
 
-## 7. First impression & print craft
+## 8. First impression & print craft
 
-- **Three-second test:** render page 1, shrink it to thumbnail size. Can you
-  name the focal point instantly? If it reads as a wall of equal-weight
-  text, enlarge the title/hero number or add contrast before anything else.
-- One focal point per page, and page 1 is the strongest.
-- `break-inside: avoid` on: callouts, tables rows, cards, signature blocks,
-  quotes, metric strips, stamps, seals.
-- `break-after: avoid` on section headings so they never strand at a page
-  bottom.
-- Start major numbered sections with `break-before: page` only when they
-  are deliberately full-page sections — never leave a blank page.
-- Every template that claims A4/Letter must render the example in **both**
-  sizes with identical page count and no overflow.
-- Footnotes: 8.5pt faint text behind a hairline; keep them separate from
-  the running footer (`@bottom-center` page numbers).
-- No placeholder text, lorem ipsum, or orphan trailing pages in delivered
-  documents. On the first delivery, tell the user which data is example
-  data if they have not supplied their own.
+- **Three-second test:** rasterise page 1, shrink to thumbnail. Can you
+  name the focal point instantly? Is it free of clip-art, random marks
+  and decoration? If it reads as a house template, redesign before moving.
+- One focal point per page; page 1 is strongest.
+- `break-inside: avoid` on table rows, callouts, quote/signature blocks,
+  progress rows. `break-after: avoid` on headings.
+- Use `break-before: page` only for deliberate section openers; never leave
+  a blank or near-empty page (a page must end naturally or be designed).
+- Verify page counts after any CSS change: 1-page docs (invoice,
+  quotation, surat, résumé, certificate, menu) stay 1; `report` 2,
+  `newsletter` 2, `laporan` 3, `proposal` 3, `slides` 6, `buku` 4.
+- A4/Letter templates must render clean on both sizes; never stretch a
+  template to a paper class it was not designed for.
+- No placeholder text, lorem ipsum or unanswered `{{tokens}}`. Keep
+  fictional example disclaimers only where the example itself is delivered.
+- When copying a template into a project, it is fine to change palette,
+  type scale and layout — keep the content hierarchy semantic and the
+  render verified.
 
-## 8. Assets
+## 9. Assets
 
-- `templates/assets/cover-art.svg` — concentric arcs for title slides,
-  posters, dark covers (rose/red arcs on transparent).
-- `templates/assets/ornament.svg` — hairline + diamond rule ornament (legacy; the `buku` cover no longer uses it).
-- `templates/assets/seal.svg` — circular seal for certificates.
-- Relative `src` paths resolve against the template file: the CLI writes
-  the rendered HTML beside the template. When copying a template elsewhere,
-  copy `assets/` too.
-- No stock photography or external URLs by default; if a user supplies a
-  photo, crop it to a fixed aspect box and keep the ink/red type system.
+- `templates/assets/buku-cover.webp` — bundled Title Zone illustration for
+  the `buku` cover (replace with the book's own art).
+- `templates/assets/cover-art.svg`, `seal.svg`, `ornament.svg` — legacy
+  decorative assets; optional only, not part of the current default
+  directions.
+- Relative `src`/`url()` resolve against the template file. When copying a
+  template elsewhere, copy the asset files beside it.
+- No stock photos or external URLs by default. For book covers, use the
+  art shelf and licensing workflow in `book-cover.md`.

@@ -3,123 +3,66 @@
 <head>
 <meta charset="utf-8">
 <title>{{restaurant.name}} — {{menu.title}}</title>
+<!-- blood-pdf:paper 210mm 297mm -->
+<!-- Editorial bistro menu: left-aligned typographic masthead, hairline section
+     rules, no dotted leaders, prices in ink (accent only on the section labels).
+     Data: restaurant.name, tagline, address, contact;
+           menu.title, subtitle, note; sections[]{name,note,items[]{name,description,price}} -->
 <style>
-  :root {
-    --ink: #1b1215;
-    --body: #3d2b31;
-    --muted: #7d626a;
-    --faint: #a98b92;
-    --line: #d9c3b5;
-    --dots: #c4aa9d;
-    --red: #b00f2a;
-    --paper: #fbf6ee;
-  }
-  @page { margin: 0; }
+  :root { --ink: #1c1815; --muted: #6c6158; --faint: #9a8f84; --accent: #a3231b; --line: #cfc5b8; }
+  @page { size: A4; margin: 18mm 22mm 15mm 22mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: var(--body);
-    line-height: 1.4;
-  }
-  .sheet {
-    width: 210mm; min-height: 297mm;
-    background: var(--paper);
-    padding: 12mm 20mm 10mm 20mm;
-  }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
 
-  /* ---------- header ---------- */
-  .head { text-align: center; }
-  .rname {
-    font-size: 9pt; font-weight: 800; letter-spacing: 3.6px;
-    text-transform: uppercase; color: var(--red);
-  }
-  .title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 42pt; font-weight: 700; color: var(--ink);
-    line-height: 1.05; margin-top: 2.5mm;
-  }
-  .subtitle {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 12.5pt; font-style: italic; color: var(--muted); margin-top: 1.8mm;
-  }
-  .orn { display: flex; align-items: center; justify-content: center; margin: 3.6mm 0 0 0; }
-  .orn .ol { width: 30mm; height: 1px; background: var(--line); }
-  .orn .od { width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); margin: 0 4mm; }
-  .tagline {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 9.5pt; font-style: italic; color: var(--faint); margin-top: 2.2mm;
-  }
+  .mast { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding-bottom: 6mm; }
+  .r-name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 34pt; line-height: 1.02; letter-spacing: -0.6px; }
+  .r-tag { margin-top: 2.5mm; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 11pt; color: var(--muted); }
+  .m-block { text-align: right; }
+  .m-title { font-size: 8.5pt; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: var(--accent); }
+  .m-sub { margin-top: 2mm; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 10.5pt; color: var(--muted); }
 
-  /* ---------- sections ---------- */
-  .sec { margin-top: 5mm; }
-  .sec-head {
-    display: flex; align-items: baseline;
-    border-bottom: 1px solid var(--line); padding-bottom: 2mm; margin-bottom: 3mm;
-  }
-  .sname {
-    font-size: 10pt; font-weight: 800; letter-spacing: 2.6px;
-    text-transform: uppercase; color: var(--ink);
-  }
-  .snote {
-    margin-left: auto; font-family: Georgia, "Times New Roman", serif;
-    font-size: 9pt; font-style: italic; color: var(--faint);
-  }
-  .item { margin-bottom: 2.8mm; break-inside: avoid; }
-  .item:last-child { margin-bottom: 0; }
-  .iline { display: flex; align-items: baseline; }
-  .iname {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 12.5pt; font-weight: 700; color: var(--ink); line-height: 1.25;
-  }
-  .dots {
-    flex: 1; border-bottom: 1px dotted var(--dots); margin: 0 3mm 2px 3mm;
-  }
-  .price {
-    font-size: 11pt; font-weight: 800; color: var(--red); white-space: nowrap;
-  }
-  .idesc {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 9.3pt; font-style: italic; color: var(--muted);
-    line-height: 1.45; margin-top: 0.4mm; max-width: 140mm;
-  }
+  .sections { margin-top: 6.5mm; }
+  .sec { margin-bottom: 5.5mm; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1.8mm; border-bottom: 1px solid var(--line); }
+  .sec-name { font-size: 8.5pt; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; color: var(--accent); }
+  .sec-note { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 9.5pt; color: var(--muted); }
 
-  /* ---------- footer ---------- */
-  .foot {
-    margin-top: 5mm; border-top: 1px solid var(--line);
-    padding-top: 3.5mm; text-align: center;
-  }
-  .fnote {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 8.8pt; font-style: italic; color: var(--muted);
-  }
-  .fmeta {
-    font-size: 7.6pt; font-weight: 700; letter-spacing: 1.1px;
-    text-transform: uppercase; color: var(--ink); margin-top: 2.4mm;
-  }
+  .item { display: flex; align-items: baseline; padding: 2.9mm 0 0 0; }
+  .item .body { flex: 1; padding-right: 10mm; }
+  .item .nm { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 11.8pt; line-height: 1.25; }
+  .item .ds { margin-top: 0.8mm; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 9.4pt; line-height: 1.4; color: var(--muted); max-width: 132mm; }
+  .item .pr { flex: none; width: 16mm; text-align: right; font-size: 10.5pt; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .foot { margin-top: auto; padding-top: 5mm; border-top: 1px solid var(--ink); }
+  .foot .note { font-size: 8.3pt; line-height: 1.5; color: var(--muted); max-width: 150mm; }
+  .foot .contact { margin-top: 2.5mm; font-size: 8pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink); }
 </style>
 </head>
 <body>
-<div class="sheet">
-  <div class="head">
-    <div class="rname">{{restaurant.name}}</div>
-    <div class="title">{{menu.title}}</div>
-    <div class="subtitle">{{menu.subtitle}}</div>
-    <div class="orn"><span class="ol"></span><span class="od"></span><span class="ol"></span></div>
-    <div class="tagline">{{restaurant.tagline}}</div>
+  <header class="mast">
+    <div>
+      <div class="r-name">{{restaurant.name}}</div>
+      <div class="r-tag">{{restaurant.tagline}}</div>
+    </div>
+    <div class="m-block">
+      <div class="m-title">{{menu.title}}</div>
+      <div class="m-sub">{{menu.subtitle}}</div>
+    </div>
+  </header>
+
+  <div class="sections">
+    {{#each sections}}<section class="sec">
+      <div class="sec-head"><span class="sec-name">{{name}}</span><span class="sec-note">{{note}}</span></div>
+      {{#each items}}<div class="item">
+        <div class="body"><div class="nm">{{name}}</div><div class="ds">{{description}}</div></div>
+        <div class="pr">{{price}}</div>
+      </div>{{/each}}
+    </section>{{/each}}
   </div>
 
-  {{#each sections}}<div class="sec">
-    <div class="sec-head"><span class="sname">{{name}}</span><span class="snote">{{note}}</span></div>
-    {{#each items}}<div class="item">
-      <div class="iline"><span class="iname">{{name}}</span><span class="dots"></span><span class="price">{{price}}</span></div>
-      <div class="idesc">{{description}}</div>
-    </div>{{/each}}
-  </div>{{/each}}
-
-  <div class="foot">
-    <div class="fnote">{{menu.note}}</div>
-    <div class="fmeta">{{restaurant.address}} &nbsp;·&nbsp; {{restaurant.contact}}</div>
-  </div>
-</div>
+  <footer class="foot">
+    <div class="note">{{menu.note}}</div>
+    <div class="contact">{{restaurant.address}} · {{restaurant.contact}}</div>
+  </footer>
 </body>
 </html>

@@ -20,51 +20,45 @@
     ]
   },
   "sidebar": {
-    "title": "In this issue",
+    "title": "Also in this issue",
     "items": [
-      {
-        "number": "02",
-        "title": "Five days along the Ciliwung",
-        "page": "p. 2"
-      },
-      {
-        "number": "03",
-        "title": "What a flood map can — and cannot — tell us",
-        "page": "p. 2"
-      },
-      {
-        "number": "04",
-        "title": "The quiet return of the village well",
-        "page": "p. 2"
-      }
+      { "number": "02", "title": "Five days along the Ciliwung", "page": "p. 2" },
+      { "number": "03", "title": "What a flood map can — and cannot — tell us", "page": "p. 2" },
+      { "number": "04", "title": "The quiet return of the village well", "page": "p. 2" },
+      { "number": "05", "title": "The engineer who rebuilt a pump", "page": "p. 2" }
     ],
     "quote": "The most advanced flood technology in the city is a bucket, a rope, and a neighbor who checks on you.",
     "quote_attr": "Field notes, Chapter 2"
   },
+  "stories_label": "Dispatches from the river",
   "stories": [
     {
       "tag": "Field notes",
       "title": "Five days along the Ciliwung",
       "summary": "Before dawn, the riverbank wakes up first. A diary of pumps, sandbags, and the neighbors who keep the water where it belongs.",
-      "meta": "Page 2 · 4 min read"
+      "body": "We walked one stretch of the riverbank with a volunteer team from Monday to Friday, recording the hour of each reading, the places where the water crossed the path, and the small repairs that kept the pumps running.",
+      "meta": "4 min read"
     },
     {
       "tag": "Data",
       "title": "What a flood map can — and cannot — tell us",
       "summary": "A map is a promise about the future. To keep it, we need to be honest about whose measurements are counted and when.",
-      "meta": "Page 2 · 5 min read"
+      "body": "Official models are good at the broad shape of a flood and poor at the last hundred meters. Resident maps fill that gap, but they also carry gaps of their own: a street with no volunteers looks dry on paper.",
+      "meta": "5 min read"
     },
     {
       "tag": "Community",
       "title": "The quiet return of the village well",
       "summary": "Recharge wells dug from old tires are showing up in backyards across the city — and the water table is starting to notice.",
-      "meta": "Page 2 · 3 min read"
+      "body": "In three neighborhoods, residents have turned discarded tires into shallow recharge wells. Early readings suggest the wells are already slowing runoff in the worst-hit alleys, though the data is young.",
+      "meta": "3 min read"
     },
     {
       "tag": "Interview",
       "title": "The engineer who rebuilt a pump",
       "summary": "A conversation about maintenance, spare parts, and why the least glamorous infrastructure is often the one that saves the street.",
-      "meta": "Page 2 · 4 min read"
+      "body": "He has repaired the same neighborhood pump eleven times in six years. We asked him what breaks first, what a proper maintenance budget would look like, and why he keeps a notebook of every repair.",
+      "meta": "4 min read"
     }
   ],
   "closing": {

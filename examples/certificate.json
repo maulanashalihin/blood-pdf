@@ -1,6 +1,7 @@
 {
   "issuer": {
-    "name": "Arus Academy"
+    "name": "Arus Academy",
+    "monogram": "AA"
   },
   "certificate": {
     "title": "Certificate of Completion",

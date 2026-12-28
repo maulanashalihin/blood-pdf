@@ -2,222 +2,134 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Financial Report {{period.year}} — {{company.name}}</title>
+<title>{{company.name}} — Annual Financial Report {{period.year}}</title>
+<!-- blood-pdf:paper 210mm 297mm -->
+<!-- Editorial annual report: Georgia figures + Helvetica labels, pine accent, warm paper.
+     No KPI cards, no tinted/pink table rows, no boxes; ledger rules carry the structure.
+     Data: company.name; period.year,prev_year,label,end_date,basis,currency,unit;
+           kpis[]{label,value,note,spark[]}; bullets[]{lead,rest}; chart.unit_label,total_label;
+           quarters[]{label,value,height_px,bar_class}; callout; income[]{label,y2025,y2026,change,row_class,change_class};
+           ebitda_note; segments[]{name,width_pct,bar_class,value_label}; segment_note;
+           balance[]{label,y2025,y2026,row_class}; ratios[]{label,y2025,y2026};
+           cashflow[]{label,amount,row_class,amount_class}; footnote -->
 <style>
   :root {
-    --ink: #1b1215;
-    --body: #43323a;
-    --muted: #7d626a;
-    --faint: #a98b92;
-    --line: #e7d5d9;
-    --line-soft: #f1e4e7;
-    --red: #c8102e;
-    --deep: #7a0c1f;
-    --tint: #fbf2f3;
-    --tint-2: #f6e3e7;
-    --green: #0e7a5f;
-    --amber: #a85b1e;
+    --ink: #171512;
+    --body: #2b2823;
+    --muted: #6b6259;
+    --faint: #9a9187;
+    --line: #d8d0c4;
+    --paper: #fbf9f3;
+    --pine: #1c4a3a;
+    --pine-2: #3f6f5e;
+    --pine-3: #85a59a;
+    --pine-4: #c2d3cc;
   }
   @page {
-    margin: 14mm 16mm 16mm 16mm;
-    @bottom-center {
-      content: "{{company.name}}  ·  Financial Report {{period.year}}  ·  Page " counter(page) " of " counter(pages);
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 7.5pt;
-      letter-spacing: 0.4px;
-      color: #a98b92;
+    size: A4; margin: 17mm 18mm 16mm 18mm;
+    @bottom-left {
+      content: "{{company.name}} · Annual Financial Report {{period.year}}";
+      font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7pt; letter-spacing: 0.4px; color: #9a9187;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; color: #6b6259;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: var(--body);
-    font-size: 10.5pt;
-    line-height: 1.5;
-  }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--body); font-size: 9pt; line-height: 1.5; }
 
-  /* ---------- masthead & title ---------- */
-  .mast {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    padding-bottom: 11px; border-bottom: 5px double var(--ink);
-  }
-  .mast .brand { display: flex; align-items: center; }
-  .mast .mark { flex: none; width: 10px; height: 10px; background: var(--red); margin-right: 10px; }
-  .mast .bname {
-    font-size: 11pt; font-weight: 800; letter-spacing: 2.2px;
-    text-transform: uppercase; color: var(--ink);
-  }
-  .mast .doc {
-    font-size: 8pt; font-weight: 700; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--muted); text-align: right;
-  }
-  .mast .doc b { color: var(--red); }
+  .mast { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 3.5mm; }
+  .mast .brand { font-size: 9.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ink); }
+  .mast .doc { font-size: 8pt; font-weight: 600; letter-spacing: 0.8px; color: var(--muted); }
+  .mast .doc b { color: var(--ink); }
 
-  .titleblock { padding: 10px 0 2px; }
-  .kicker {
-    font-size: 8.5pt; font-weight: 800; letter-spacing: 2.6px;
-    text-transform: uppercase; color: var(--red); margin-bottom: 7px;
-  }
-  h1.display {
-    font-size: 29pt; font-weight: 800; color: var(--ink);
-    line-height: 1.06; letter-spacing: -0.5px;
-  }
-  h1.display .yr { color: var(--red); }
-  .titleblock .sub {
-    font-size: 12pt; color: var(--muted); line-height: 1.5;
-    margin-top: 6px; max-width: 152mm;
-  }
+  .titleblock { margin-top: 8mm; }
+  .kicker { font-size: 7pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--pine); }
+  h1.display { margin-top: 2.5mm; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 33pt; line-height: 1.06; letter-spacing: -0.6px; color: var(--ink); }
+  h1.display .yr { color: var(--pine); }
+  .sub { margin-top: 2.5mm; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 10.5pt; color: var(--muted); }
 
-  /* ---------- meta strip ---------- */
-  .meta {
-    display: flex; margin-top: 10px; padding: 8px 0 9px;
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  }
-  .meta div { flex: 1; padding-right: 14px; }
-  .meta div:last-child { padding-right: 0; }
-  .meta .mk {
-    display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px;
-    text-transform: uppercase; color: var(--faint); margin-bottom: 4px;
-  }
-  .meta .mv { font-size: 10pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .meta { display: flex; margin-top: 6mm; padding: 3mm 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .meta div { flex: 1; padding-right: 5mm; }
+  .meta .mk { display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--faint); }
+  .meta .mv { display: block; margin-top: 0.8mm; font-size: 8.4pt; font-weight: 600; color: var(--ink); line-height: 1.35; }
 
-  /* ---------- KPI strip ---------- */
-  .kpis { display: flex; padding: 10px 0 11px; border-bottom: 1px solid var(--line); }
-  .kpi { flex: 1; padding-right: 16px; margin-right: 16px; border-right: 1px solid var(--line); }
-  .kpi:last-child { border-right: none; margin-right: 0; padding-right: 0; }
-  .kpi .label {
-    font-size: 8pt; font-weight: 800; letter-spacing: 1.8px;
-    text-transform: uppercase; color: var(--muted);
-  }
-  .kpi .value {
-    font-size: 27pt; font-weight: 800; color: var(--ink);
-    line-height: 1; letter-spacing: -0.3px; margin: 5px 0 4px 0;
-  }
-  .kpi .note { font-size: 9pt; font-weight: 700; color: var(--green); }
-  .kpi .note.neutral { color: var(--muted); font-weight: 600; }
-  .kpi .spark {
-    display: flex; align-items: flex-end; height: 22px;
-    margin-top: 7px; border-bottom: 1px solid var(--line);
-  }
-  .kpi .spark span { display: block; width: 5px; background: var(--red); margin-right: 3px; }
-  .kpi .spark span:last-child { background: var(--ink); margin-right: 0; }
+  .kpis { display: flex; margin-top: 6mm; border-bottom: 1px solid var(--line); padding-bottom: 4.5mm; }
+  .kpi { flex: 1; padding-right: 6mm; }
+  .kpi + .kpi { padding-left: 6mm; border-left: 1px solid var(--line); }
+  .kpi .label { font-size: 6.8pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .kpi .value { margin-top: 1.8mm; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 24pt; line-height: 1; letter-spacing: -0.4px; color: var(--ink); }
+  .kpi .note { margin-top: 1.6mm; font-size: 7.8pt; color: var(--pine); font-weight: 600; }
+  .kpi .note.neutral { color: var(--muted); font-weight: 400; }
+  .kpi .spark { display: flex; align-items: flex-end; height: 24px; margin-top: 2.5mm; }
+  .kpi .spark span { display: block; width: 3px; margin-right: 2px; background: var(--pine-3); }
 
-  /* ---------- sections ---------- */
-  h2 {
-    font-size: 13.5pt; font-weight: 800; color: var(--ink);
-    border-bottom: 1px solid var(--line); padding-bottom: 7px;
-    margin: 14px 0 11px 0; break-after: avoid;
-  }
-  h2 .no { color: var(--red); margin-right: 10px; }
+  h2 { display: flex; align-items: baseline; gap: 3mm; margin-top: 6.5mm; padding-bottom: 1.8mm; border-bottom: 1px solid var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 13pt; font-weight: 700; color: var(--ink); }
+  h2 .no { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.2px; color: var(--faint); }
   h2.break-before { break-before: page; margin-top: 0; }
-  p { margin-bottom: 8px; }
-  .small { font-size: 9pt; color: var(--muted); margin: -2px 0 12px 0; line-height: 1.55; }
 
-  ul.tight { list-style: none; margin: 2px 0 4px 0; }
-  ul.tight li {
-    position: relative; padding-left: 20px; margin-bottom: 6px; line-height: 1.55;
-  }
-  ul.tight li::before {
-    content: "—"; position: absolute; left: 0; top: 0;
-    color: var(--red); font-weight: 800;
-  }
+  ul.tight { list-style: none; margin-top: 3mm; }
+  ul.tight li { position: relative; padding-left: 5mm; margin-bottom: 2mm; font-size: 9pt; line-height: 1.5; }
+  ul.tight li::before { content: ""; position: absolute; left: 0; top: 1.7mm; width: 2mm; height: 2mm; background: var(--pine); }
   ul.tight li b { color: var(--ink); }
 
-  /* ---------- chart ---------- */
-  .chart-box { border: 1px solid var(--line); margin-top: 10px; break-inside: avoid; background: #ffffff; }
-  .chart-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 9px 16px 8px 16px; border-bottom: 1px solid var(--line-soft);
-  }
-  .chart-title { font-size: 10.5pt; font-weight: 800; color: var(--ink); }
-  .chart-sub { font-size: 8.5pt; color: var(--muted); }
-  .qchart {
-    display: flex; align-items: stretch; height: 128px;
-    padding: 14px 28px 0 28px; border-bottom: 2px solid var(--ink);
-    background-image: repeating-linear-gradient(to top, #f1e4e7 0px, #f1e4e7 1px, transparent 1px, transparent 44px);
-  }
-  .qcol { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-  .qval { font-size: 10pt; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
-  .qbar { width: 56px; background: var(--red); border-radius: 2px 2px 0 0; }
-  .qbar.last { background: var(--ink); }
-  .qlabels { display: flex; padding: 7px 28px 8px 28px; }
-  .qlabels div { flex: 1; text-align: center; font-size: 9pt; font-weight: 700; color: var(--muted); }
+  .chart-box { margin-top: 5mm; }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .chart-title { font-size: 8.5pt; font-weight: 700; color: var(--ink); }
+  .chart-sub { font-size: 7.5pt; color: var(--muted); }
+  .qchart { display: flex; align-items: flex-end; justify-content: space-around; height: 122px; margin-top: 3mm; border-bottom: 1px solid var(--ink); padding: 0 4mm; }
+  .qcol { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; flex: 1; }
+  .qval { font-family: Georgia, "Times New Roman", serif; font-size: 9pt; font-weight: 700; color: var(--ink); margin-bottom: 1.5mm; }
+  .qbar { width: 14mm; background: var(--pine-3); }
+  .qbar.last { background: var(--pine); }
+  .qlabels { display: flex; justify-content: space-around; padding: 1.6mm 4mm 0 4mm; }
+  .qlabels div { flex: 1; text-align: center; font-size: 7.5pt; font-weight: 600; color: var(--muted); }
 
-  /* ---------- callout ---------- */
-  .callout {
-    display: flex; gap: 16px; margin-top: 10px;
-    background: var(--tint); border-left: 3px solid var(--red);
-    padding: 10px 16px; break-inside: avoid;
-  }
-  .callout .cl {
-    flex: none; padding-top: 2px; margin-right: 18px;
-    font-size: 8.5pt; font-weight: 800; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--red);
-  }
-  .callout p { margin: 0; font-size: 9.5pt; line-height: 1.5; }
+  .callout { margin-top: 5mm; padding: 3.2mm 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; }
+  .callout .cl { flex: none; width: 24mm; font-size: 6.6pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--pine); padding-top: 0.6mm; }
+  .callout p { flex: 1; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 10pt; line-height: 1.5; color: var(--ink); }
 
-  /* ---------- tables ---------- */
-  table.data { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10pt; }
-  table.data th {
-    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
-    color: var(--muted); text-align: right;
-    padding: 8px 10px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
-  }
+  .small { margin-top: 2mm; font-size: 7.8pt; color: var(--muted); }
+  table.data { width: 100%; border-collapse: collapse; margin-top: 2.5mm; font-size: 8.8pt; }
+  table.data th { font-size: 6.8pt; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); text-align: right; padding: 0 0 2mm 0; border-bottom: 1px solid var(--ink); }
   table.data th:first-child { text-align: left; }
-  table.data td {
-    padding: 7px 10px; text-align: right; color: var(--body);
-    border-bottom: 1px solid var(--line-soft);
-  }
-  table.data td:first-child { text-align: left; color: var(--ink); }
-  table.data tbody tr:nth-child(even) td { background: #fcf6f7; }
-  table.data tbody tr { break-inside: avoid; }
-  table.data tr.subtotal td {
-    font-weight: 700; background: var(--tint-2) !important;
-    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
-  }
-  table.data tr.subtotal td:first-child { color: var(--ink); }
-  table.data tr.grand td {
-    font-weight: 800; color: #ffffff; background: var(--ink) !important;
-    border-top: 2px solid var(--ink); border-bottom: none;
-  }
-  table.data tr.grand td:first-child { color: #ffffff; }
-  table.data tr.grand .up { color: #8fe3c3; }
-  table.data tr.grand .down { color: #ffc48f; }
-  table.data tr.grand .num-neg { color: #d8b9bf; }
-  .num-neg { color: var(--faint); }
-  .up { color: var(--green); font-weight: 700; }
-  .down { color: var(--amber); font-weight: 700; }
+  table.data td { padding: 2.55mm 0; text-align: right; border-bottom: 1px solid var(--line); color: var(--body); }
+  table.data td:first-child { text-align: left; padding-right: 5mm; }
+  table.data tr.subtotal td { font-weight: 700; color: var(--ink); border-top: 1px solid var(--line); }
+  table.data tr.grand td { font-weight: 700; color: var(--ink); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  table.data td.num-neg { color: var(--muted); }
+  table.data td.up { color: var(--pine); font-weight: 600; }
+  table.data td.down { color: var(--ink); }
+  table.data tr { break-inside: avoid; }
 
-  /* ---------- segments ---------- */
-  .seg-row { display: flex; align-items: center; margin-bottom: 13px; }
-  .seg-name { width: 52mm; font-size: 10pt; font-weight: 600; color: var(--ink); }
-  .seg-track { flex: 1; height: 9px; background: var(--line-soft); margin: 0 14px; }
-  .seg-fill { height: 9px; background: var(--red); }
-  .seg-fill.b2 { background: var(--deep); }
-  .seg-fill.b3 { background: #c25a6b; }
-  .seg-fill.b4 { background: #e0acb5; }
-  .seg-val { width: 34mm; text-align: right; font-size: 10pt; font-weight: 800; color: var(--ink); }
+  .segs { margin-top: 3mm; }
+  .seg-row { display: flex; align-items: center; padding: 2.7mm 0; border-bottom: 1px solid var(--line); }
+  .seg-name { flex: none; width: 46mm; font-size: 8.8pt; font-weight: 600; color: var(--ink); }
+  .seg-track { flex: 1; height: 3.2mm; background: #ece6da; margin-right: 6mm; }
+  .seg-fill { height: 3.2mm; background: var(--pine); }
+  .seg-fill.b2 { background: var(--pine-2); }
+  .seg-fill.b3 { background: var(--pine-3); }
+  .seg-fill.b4 { background: var(--pine-4); }
+  .seg-val { flex: none; width: 32mm; text-align: right; font-size: 8.5pt; font-weight: 600; color: var(--ink); }
 
-  .two-col { display: flex; gap: 28px; }
+  .two-col { display: flex; margin-top: 6mm; }
   .two-col .col { flex: 1; }
-  .two-col h2 { margin-top: 18px; }
-
-  .footnote {
-    font-size: 8.5pt; line-height: 1.55; color: var(--faint);
-    border-top: 1px solid var(--line); padding-top: 10px; margin-top: 18px;
-  }
-  .avoid-break { break-inside: avoid; }
+  .two-col .col:first-child { padding-right: 7mm; }
+  .two-col .col:last-child { padding-left: 7mm; border-left: 1px solid var(--line); }
+  .two-col h2 { margin-top: 0; font-size: 11.5pt; }
+  .footnote { margin-top: 6mm; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 7.4pt; line-height: 1.5; color: var(--faint); }
 </style>
 </head>
 <body>
 
 <div class="mast">
-  <div class="brand"><span class="mark"></span><span class="bname">{{company.name}}</span></div>
+  <div class="brand">{{company.name}}</div>
   <div class="doc">Annual Report · <b>FY {{period.year}}</b></div>
 </div>
 
 <div class="titleblock">
-  <div class="kicker">Performance Summary</div>
+  <div class="kicker">Performance summary</div>
   <h1 class="display">Annual Financial Report <span class="yr">{{period.year}}</span></h1>
   <p class="sub">For the fiscal year ending {{period.end_date}}, prepared under {{period.basis}}.</p>
 </div>
@@ -238,14 +150,14 @@
   </div>{{/each}}
 </div>
 
-<h2><span class="no">01</span>Management Highlights</h2>
+<h2><span class="no">01</span>Management highlights</h2>
 <ul class="tight">
   {{#each bullets}}<li><b>{{lead}}</b>{{rest}}</li>{{/each}}
 </ul>
 
-<div class="chart-box avoid-break">
+<div class="chart-box">
   <div class="chart-head">
-    <div class="chart-title">Revenue by Quarter — {{period.year}}</div>
+    <div class="chart-title">Revenue by quarter — {{period.year}}</div>
     <div class="chart-sub">{{chart.unit_label}} · FY {{period.year}} total: {{chart.total_label}}</div>
   </div>
   <div class="qchart">
@@ -256,22 +168,22 @@
 
 <div class="callout"><span class="cl">Summary</span><p>{{callout}}</p></div>
 
-<h2 class="break-before"><span class="no">02</span>Income Statement</h2>
-<p class="small">For the year ended 31 December · in {{period.unit}}, except earnings per share</p>
+<h2 class="break-before"><span class="no">02</span>Income statement</h2>
+<p class="small">For the year ended {{period.end_date}} · in {{period.unit}}, except earnings per share</p>
 <table class="data">
   <thead><tr><th>Description</th><th>{{period.prev_year}}</th><th>{{period.year}}</th><th>Change</th></tr></thead>
-  <tbody>{{#each income}}<tr class="{{row_class}}"><td>{{label}}</td><td class="{{y2025_class}}">{{y2025}}</td><td class="{{y2026_class}}">{{y2026}}</td><td class="{{change_class}}">{{change}}</td></tr>{{/each}}</tbody>
+  <tbody>{{#each income}}<tr class="{{row_class}}"><td>{{label}}</td><td class="num-neg">{{y2025}}</td><td>{{y2026}}</td><td class="{{change_class}}">{{change}}</td></tr>{{/each}}</tbody>
 </table>
 <p class="small">{{ebitda_note}}</p>
 
-<h2><span class="no">03</span>Revenue by Segment</h2>
-<div class="avoid-break">
+<h2><span class="no">03</span>Revenue by segment</h2>
+<div class="segs">
   {{#each segments}}<div class="seg-row"><div class="seg-name">{{name}}</div><div class="seg-track"><div class="seg-fill {{bar_class}}" style="width:{{width_pct}}%"></div></div><div class="seg-val">{{value_label}}</div></div>{{/each}}
 </div>
 <p class="small">{{segment_note}}</p>
 
-<h2 class="break-before"><span class="no">04</span>Summary Balance Sheet</h2>
-<p class="small">As of 31 December · in {{period.unit}}</p>
+<h2 class="break-before"><span class="no">04</span>Summary balance sheet</h2>
+<p class="small">As of {{period.end_date}} · in {{period.unit}}</p>
 <table class="data">
   <thead><tr><th>Description</th><th>{{period.prev_year}}</th><th>{{period.year}}</th></tr></thead>
   <tbody>{{#each balance}}<tr class="{{row_class}}"><td>{{label}}</td><td>{{y2025}}</td><td>{{y2026}}</td></tr>{{/each}}</tbody>
@@ -279,17 +191,17 @@
 
 <div class="two-col">
   <div class="col">
-    <h2><span class="no">05</span>Key Ratios</h2>
+    <h2><span class="no">05</span>Key ratios</h2>
     <table class="data">
       <thead><tr><th>Ratio</th><th>{{period.prev_year}}</th><th>{{period.year}}</th></tr></thead>
       <tbody>{{#each ratios}}<tr><td>{{label}}</td><td>{{y2025}}</td><td>{{y2026}}</td></tr>{{/each}}</tbody>
     </table>
   </div>
   <div class="col">
-    <h2><span class="no">06</span>Cash Flow {{period.year}}</h2>
+    <h2><span class="no">06</span>Cash flow {{period.year}}</h2>
     <table class="data">
       <thead><tr><th>Activity</th><th>{{period.unit}}</th></tr></thead>
-      <tbody>{{#each cashflow}}<tr class="{{row_class}}"><td>{{label}}</td><td class="{{amount_class}}">{{amount}}</td></tr>{{/each}}</tbody>
+      <tbody>{{#each cashflow}}<tr class="{{row_class}}"><td>{{label}}</td><td class="num-neg">{{amount}}</td></tr>{{/each}}</tbody>
     </table>
   </div>
 </div>

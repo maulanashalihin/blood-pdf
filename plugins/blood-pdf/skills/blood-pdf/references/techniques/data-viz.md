@@ -1,5 +1,10 @@
 # Data-display recipes
 
+> These are technique recipes, **not a house style**. Read `../craft.md` §0–1
+> (anti-slop + art direction) first; use a recipe only when the content needs
+> it. Some recipes (stamps, watermarks, gradients, frames) are legacy options
+> — do not add them by default.
+
 All data displays are static CSS/SVG and accept values from JSON. Keep one
 accent colour (red or ink) per chart; reserve green/amber for status text.
 

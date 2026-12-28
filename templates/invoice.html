@@ -3,164 +3,92 @@
 <head>
 <meta charset="utf-8">
 <title>Invoice {{invoice.number}} — {{company.name}}</title>
+<!-- Modern accountancy invoice: Helvetica, hairline structure, ink totals rule.
+     No stamp, no tinted callout, no coloured dashes; status is plain text.
+     Data: company.name,address,contact; customer.name,address,contact;
+           invoice.number,date,due_date,currency,reference,status,subtotal,tax_label,
+           tax_amount,total,payment_note,note; items[]{description,qty,price,amount}; footnote -->
 <style>
-  :root {
-    --ink: #1b1215;
-    --body: #43323a;
-    --muted: #7d626a;
-    --faint: #a98b92;
-    --line: #e7d5d9;
-    --line-soft: #f1e4e7;
-    --red: #c8102e;
-    --tint: #fbf2f3;
-  }
-  @page {
-    margin: 16mm 16mm 18mm 16mm;
-    @bottom-center {
-      content: "{{company.name}}  ·  Invoice {{invoice.number}}  ·  Page " counter(page) " of " counter(pages);
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 7.5pt;
-      letter-spacing: 0.4px;
-      color: #a98b92;
-    }
-  }
+  :root { --ink: #181512; --muted: #6b6259; --faint: #9a9187; --line: #d9d1c6; --accent: #8c1f18; }
+  @page { margin: 17mm 17mm 15mm 17mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    color: var(--body);
-    font-size: 10.5pt;
-    line-height: 1.5;
-  }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; }
 
-  /* ---------- header ---------- */
-  .header {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    padding-bottom: 14px; border-bottom: 5px double var(--ink);
-  }
-  .brand { display: flex; align-items: center; padding-top: 4px; }
-  .brand .mark { flex: none; width: 10px; height: 10px; background: var(--red); margin-right: 10px; }
-  .brand .bname {
-    font-size: 12pt; font-weight: 800; letter-spacing: 1.8px;
-    text-transform: uppercase; color: var(--ink); line-height: 1.3;
-  }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--ink); padding-bottom: 5mm; }
+  .brand { padding-top: 1mm; }
+  .bname { font-size: 11pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+  .bmeta { margin-top: 1.6mm; font-size: 8pt; color: var(--muted); line-height: 1.6; }
   .head-right { text-align: right; }
-  .head-right .kind {
-    font-size: 26pt; font-weight: 800; letter-spacing: 2px;
-    color: var(--ink); line-height: 1;
-  }
-  .head-right .no { font-size: 12pt; font-weight: 800; letter-spacing: 0.5px; color: var(--red); margin-top: 5px; }
-  .head-right .no-lbl {
-    font-size: 7.5pt; font-weight: 700; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--faint); margin-top: 2px;
-  }
+  .kind { font-size: 38pt; font-weight: 300; line-height: 0.95; letter-spacing: -0.8px; }
+  .no { margin-top: 2mm; font-size: 10pt; font-weight: 700; letter-spacing: 0.2px; }
+  .status { margin-top: 1.6mm; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); }
 
-  /* ---------- meta strip ---------- */
-  .meta { display: flex; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .meta div { flex: 1; padding-right: 14px; }
-  .meta .mk {
-    display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px;
-    text-transform: uppercase; color: var(--faint); margin-bottom: 4px;
-  }
-  .meta .mv { font-size: 10pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
-  .meta .mv.due { color: var(--red); }
+  .meta { display: flex; padding: 4mm 0; border-bottom: 1px solid var(--line); }
+  .meta div { flex: 1; padding-right: 5mm; }
+  .meta .mk { display: block; font-size: 6.8pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--faint); margin-bottom: 1.2mm; }
+  .meta .mv { font-size: 9.2pt; font-weight: 600; line-height: 1.35; }
 
-  /* ---------- parties ---------- */
-  .parties { display: flex; gap: 34px; margin: 22px 0 4px 0; }
-  .party { flex: 1; }
-  .party .ph {
-    font-size: 8pt; font-weight: 800; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
-  }
-  .party .ph::before { content: "—  "; color: var(--red); }
-  .party .pname { font-size: 12.5pt; font-weight: 800; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
-  .party .paddr { font-size: 9.5pt; color: var(--muted); line-height: 1.6; }
+  .parties { display: flex; margin-top: 7mm; }
+  .party { flex: 1; padding-right: 10mm; }
+  .ph { font-size: 6.8pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 2mm; }
+  .pname { font-size: 10.5pt; font-weight: 700; line-height: 1.3; }
+  .paddr { margin-top: 1.2mm; font-size: 8.8pt; color: var(--muted); line-height: 1.55; }
 
-  /* ---------- items ---------- */
-  .sec {
-    font-size: 10pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--ink); margin: 28px 0 0 0; break-after: avoid;
-  }
-  table.data { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10.5pt; }
+  table.data { width: 100%; border-collapse: collapse; margin-top: 8mm; font-size: 9.6pt; }
   table.data th {
-    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
-    color: var(--muted); text-align: right; padding: 8px 10px;
-    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+    font-size: 6.8pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--muted); text-align: right; padding: 0 0 2mm 0;
+    border-bottom: 1px solid var(--ink);
   }
-  table.data th:first-child { text-align: center; width: 30px; }
-  table.data th:nth-child(2) { text-align: left; }
-  table.data th:nth-child(3) { text-align: center; width: 44px; }
+  table.data th:first-child { text-align: left; }
+  table.data th:nth-child(2) { text-align: center; width: 16mm; }
+  table.data th:nth-child(3) { width: 32mm; padding-left: 4mm; }
+  table.data th:nth-child(4) { width: 34mm; padding-left: 4mm; }
   table.data td {
-    padding: 11px 10px; text-align: right; color: var(--body);
-    border-bottom: 1px solid var(--line-soft); vertical-align: top;
+    padding: 3.2mm 0; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top;
+    line-height: 1.45;
   }
-  table.data td:first-child { text-align: center; color: var(--faint); font-size: 9.5pt; }
-  table.data td:nth-child(2) { text-align: left; color: var(--ink); line-height: 1.5; }
-  table.data td:nth-child(3) { text-align: center; }
-  table.data td:nth-child(5) { font-weight: 700; color: var(--ink); }
+  table.data td:first-child { text-align: left; padding-right: 8mm; }
+  table.data td:nth-child(2) { text-align: center; }
+  table.data td:nth-child(3) { padding-left: 4mm; color: var(--muted); }
+  table.data td:nth-child(4) { padding-left: 4mm; font-weight: 600; }
   table.data tbody tr { break-inside: avoid; }
 
-  /* ---------- totals & stamp ---------- */
-  .totals-wrap { display: flex; justify-content: flex-end; margin-top: 18px; break-inside: avoid; }
-  .totals { width: 330px; position: relative; }
-  .totals .row {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 6px 2px; font-size: 10.5pt; color: var(--muted);
-  }
-  .totals .row span:last-child { font-weight: 700; color: var(--ink); }
+  .totals-wrap { display: flex; justify-content: flex-end; margin-top: 6mm; break-inside: avoid; }
+  .totals { width: 330px; }
+  .totals .row { display: flex; justify-content: space-between; padding: 1.5mm 0; font-size: 9.3pt; color: var(--muted); }
+  .totals .row span:last-child { font-weight: 600; color: var(--ink); }
   .totals .grand {
-    background: var(--ink); border-radius: 3px;
-    padding: 13px 16px; margin-top: 8px;
-    font-size: 11pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #ffffff;
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 3mm; padding-top: 3.2mm; border-top: 1.5px solid var(--ink);
   }
-  .totals .grand span { color: #ffffff; }
-  .totals .grand span:last-child { color: #ffffff; font-size: 15pt; font-weight: 800; letter-spacing: 0.2px; }
-  .stamp {
-    position: absolute; left: -122px; top: 30px;
-    width: 98px; height: 98px; border-radius: 50%;
-    border: 2.5px solid var(--red); color: var(--red);
-    transform: rotate(-12deg); opacity: 0.92;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .stamp i {
-    font-style: normal; width: 80px; height: 80px; border-radius: 50%;
-    border: 1px solid var(--red);
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    font-weight: 800; font-size: 13pt; letter-spacing: 2.5px; line-height: 1.25; padding: 6px;
-  }
+  .totals .grand span:first-child { font-size: 8pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+  .totals .grand span:last-child { font-size: 16pt; font-weight: 700; letter-spacing: -0.2px; }
 
-  /* ---------- payment & notes ---------- */
-  .pay {
-    margin-top: 24px; background: var(--tint);
-    border: 1px solid var(--line); border-left: 3px solid var(--red);
-    padding: 14px 16px; break-inside: avoid;
-  }
-  .pay .pk {
-    font-size: 8pt; font-weight: 800; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--red); margin-bottom: 6px;
-  }
-  .pay p { font-size: 10pt; line-height: 1.6; margin: 0; }
-  .note { margin-top: 14px; font-size: 9.5pt; color: var(--muted); line-height: 1.65; }
-  .footnote {
-    font-size: 8.5pt; line-height: 1.55; color: var(--faint);
-    border-top: 1px solid var(--line); padding-top: 10px; margin-top: 18px;
-  }
-  .avoid-break { break-inside: avoid; }
+  .pay { margin-top: 9mm; padding-top: 4mm; border-top: 1px solid var(--line); break-inside: avoid; }
+  .pay .pk { font-size: 6.8pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 1.6mm; }
+  .pay p { font-size: 9pt; line-height: 1.6; max-width: 150mm; }
+  .note { margin-top: 3.5mm; font-size: 9pt; color: var(--muted); line-height: 1.6; max-width: 155mm; }
+  .footnote { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 7.6pt; line-height: 1.55; color: var(--faint); }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="brand"><span class="mark"></span><span class="bname">{{company.name}}</span></div>
+  <div class="brand">
+    <div class="bname">{{company.name}}</div>
+    <div class="bmeta">{{company.address}}<br>{{company.contact}}</div>
+  </div>
   <div class="head-right">
-    <div class="kind">INVOICE</div>
+    <div class="kind">Invoice</div>
     <div class="no">{{invoice.number}}</div>
-    <div class="no-lbl">Invoice number</div>
+    <div class="status">{{invoice.status}}</div>
   </div>
 </div>
 
 <div class="meta">
   <div><span class="mk">Issue date</span><span class="mv">{{invoice.date}}</span></div>
-  <div><span class="mk">Due date</span><span class="mv due">{{invoice.due_date}}</span></div>
+  <div><span class="mk">Due date</span><span class="mv">{{invoice.due_date}}</span></div>
   <div><span class="mk">Currency</span><span class="mv">{{invoice.currency}}</span></div>
   <div><span class="mk">Reference</span><span class="mv">{{invoice.reference}}</span></div>
 </div>
@@ -178,28 +106,25 @@
   </div>
 </div>
 
-<div class="sec">Invoice Details</div>
-<table class="data avoid-break">
-  <thead><tr><th>No</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr></thead>
-  <tbody>{{#each items}}<tr><td>{{@index}}</td><td>{{description}}</td><td>{{qty}}</td><td>{{price}}</td><td>{{amount}}</td></tr>{{/each}}</tbody>
+<table class="data">
+  <thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
+  <tbody>{{#each items}}<tr><td>{{description}}</td><td>{{qty}}</td><td>{{price}}</td><td>{{amount}}</td></tr>{{/each}}</tbody>
 </table>
 
 <div class="totals-wrap">
   <div class="totals">
     <div class="row"><span>Subtotal</span><span>{{invoice.subtotal}}</span></div>
     <div class="row"><span>{{invoice.tax_label}}</span><span>{{invoice.tax_amount}}</span></div>
-    <div class="row grand"><span>Total Due</span><span>{{invoice.total}}</span></div>
-    <div class="stamp"><i>{{invoice.status}}</i></div>
+    <div class="grand"><span>Total due</span><span>{{invoice.total}}</span></div>
   </div>
 </div>
 
-<div class="pay avoid-break">
-  <div class="pk">Payment Instructions</div>
+<div class="pay">
+  <div class="pk">Payment</div>
   <p>{{invoice.payment_note}}</p>
 </div>
 
 <p class="note">{{invoice.note}}</p>
-
 <div class="footnote">{{footnote}}</div>
 
 </body>

@@ -1,13 +1,13 @@
 {
   "event": {
-    "eyebrow": "Open Invitation",
+    "eyebrow": "Arus Foundation — Public Data Program",
     "title": "Data Forum 2027",
     "tagline": "Open, verified data platforms that serve the public.",
     "date": "Saturday, 14 February 2027",
     "time": "09:00–16:00 (UTC+7)",
     "venue": "Jakarta Convention Center",
     "contact": "Registration: forum@arus.example · (021) 555-0100",
-    "watermark": "2027"
+    "host": "arusfoundation.example"
   },
   "speakers": [
     {

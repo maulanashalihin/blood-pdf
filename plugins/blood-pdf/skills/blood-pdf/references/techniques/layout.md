@@ -1,5 +1,10 @@
 # Layout recipes
 
+> These are technique recipes, **not a house style**. Read `../craft.md` §0–1
+> (anti-slop + art direction) first; use a recipe only when the content needs
+> it. Some recipes (stamps, watermarks, gradients, frames) are legacy options
+> — do not add them by default.
+
 All snippets assume the shared tokens:
 
 ```css

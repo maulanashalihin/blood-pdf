@@ -16,74 +16,84 @@ PDF pages into images and look at them properly before reporting done.
    # or: pdftoppm -png -r 110 out.pdf /tmp/preview/page
    # or: mutool draw -r 110 -o /tmp/preview/page-%d.png out.pdf
    # or: python3 -c "import fitz; d=fitz.open('out.pdf'); [p.get_pixmap(dpi=110).save(f'/tmp/preview/p{i+1}.png') for i,p in enumerate(d)]"
-   # macOS quick look (first page thumbnail): qlmanage -t -s 1600 -o /tmp/preview out.pdf
    ```
-3. Open the PNGs and inspect **every page**. For long documents, page 1 and
-   every section start at minimum; for one-pagers, always the whole page.
-4. Extract text to cross-check page count and order:
+3. Open the PNGs and inspect **every page** (for a deck, all slides). Also
+   view page 1 reduced to a thumbnail: it must survive the three-second
+   shelf test without looking like a stock template.
+4. Cross-check text and structure:
    ```bash
-   blood-pdf render ... -o out.pdf --keep-html /tmp/out.html   # HTML check
-   # or in Python: pymupdf page.get_text()
+   pdftotext out.pdf - | grep -n "{{\|}}"      # no placeholders
+   pdftotext -f 1 -l 1 out.pdf -              # exact title/subtitle/copy
    ```
-   Verify: expected page count (1-page documents stay 1 page), footer
-   `Page X of Y`, no `{{` placeholders, no missing sections, no empty page.
+   Check page count, section order, references/dates/statuses, and that
+   numbers and totals add up.
 
 If no rasteriser is available in the environment, say so plainly and do not
-claim a visual check. Fall back to inspecting the rendered HTML with
-`blood-browser screenshot` where it reflects layout (it does not show
-pagination).
+claim a visual check.
 
 ## Fix immediately (blocking)
 
 Any of these fails the delivery, whatever else is good:
 
-- Text clipped, overflowing margins, or overlapping another element.
-- A template designed as 1 page spills to 2 (invoice, surat, resume,
-  quotation, certificate, menu) or the expected multi-page rhythm breaks
-  (laporan 3, slides 3, buku 4, proposal 3, report 2, newsletter 2).
-- Blank page or a page holding only a footer/stray character.
-- Placeholder tokens (`{{...}}`), lorem ipsum, or example data when the
-  user gave their own data.
-- A table row, callout, quote, signature block, or stamp split across pages.
-- A section heading stranded at a page bottom with its content on the next.
-- Unreadable contrast: body copy in red, grey on tint, dark text on ink
-  panel. (e.g. a total value invisible on its dark panel.)
+- Text clipped, overflowing margins, overlapping another element, or a
+  page that spills to 2 (invoice, quotation, surat, résumé, certificate,
+  menu) or breaks the expected rhythm (laporan 3, proposal 3, report 2,
+  newsletter 2, slides 6, buku 4).
+- Blank page, near-empty page, or a page holding only a footer.
+- **Template / AI-slop tells:** a house-style kit applied across templates
+  (same red kicker, square mark, masthead rule everywhere); every slide
+  using the same layout; decorative gradients/arcs/outline watermark,
+  double frames, rotated stamp, meaningless coloured bars/squares; card
+  grids or tinted callout boxes used by default; kicker spam; dotted-leader
+  red-price menu; fake badges/awards/testimonials.
+- **Contradictory or fake-looking data:** PAID stamp beside payment
+  instructions, "page 2" references on page 2 itself, totals that do not
+  add up, placeholder names repeated across unrelated documents, invented
+  copy the user did not give (taglines, reviews, awards, ISBNs).
+- Table row, callout, quote, signature block, or stamp split across pages.
+- Section heading stranded at a page bottom with its content on the next.
+- Unreadable contrast: muted grey on tint, dark text on ink panel, body
+  copy in the accent colour.
 - Wrong paper size or orientation (`certificate` landscape, `slides` 16:9,
-  `poster` A3, `buku` A5); footer numbers wrong.
-- Content order wrong or a requested section missing.
+  `poster` A3, `buku` A5) or wrong folios.
+- Content order wrong, or a requested section missing.
 
 ## Score 1–10 on each
 
-Judge as a creative director who sees hundreds of business documents a
+Judge as a creative director who sees hundreds of professional documents a
 year — honestly, against the genre's own standard.
 
 1. **First glance (three-second test).** One unmistakable focal point on
    page 1; you know what the document is and where to look. Not a flat wall
-   of equal-weight text.
+   of equal-weight text and not a recognisable stock template.
 2. **Genre fit.** The document behaves like its class: a letter is quiet,
    an invoice authoritative, a certificate ceremonial, a poster loud, a
    report disciplined. No costume-party mismatches.
 3. **Hierarchy.** Clear scale difference between display, section, body,
-   and micro-labels; no competing accents; consistent heading pattern.
-4. **Typography.** Deliberate family choice (sans for data, serif for
-   reading/formal); confident display size and tracking; calm body measure
-   and leading; nothing below 7.5pt; no orphans or awkward wraps.
+   and real metadata; no competing accents; headings carry structure
+   without needing a coloured bar under each one.
+4. **Typography.** Deliberate pairing; confident display size/tracking;
+   calm body measure and leading; nothing below 7pt; clean wraps; no
+   orphan words in titles or headings.
 5. **Composition & space.** Margins respected; aligned edges; deliberate
-   vertical rhythm; page weight balanced top-to-bottom (no half-empty
-   pages without intent, no cramped collapse).
+   vertical rhythm; no half-empty pages without intent; no cramped cards;
+   nothing decorative that fails the deletion test.
 6. **Data display.** Tables aligned and legible with clear subtotal/grand
-   hierarchy; charts with gridlines/labels/baseline and one accent; KPI
-   strips that scan in one pass.
-7. **Colour & contrast.** Ink carries the page, red is an accent (≤10%);
-   tint/green/amber used semantically; white-on-ink panels readable.
+   hierarchy; charts with labels and a real reason to exist; KPI rows that
+   scan in one pass; arithmetic correct.
+7. **Colour & contrast.** A chosen palette (not a house default) with at
+   most one accent; accent used with purpose; semantic status colours;
+   readable on both light and dark fields.
 8. **Print craft & pagination.** Correct page count; no split rows, no
-   stranded headings, no blank pages; footers consistent; signatures and
-   quotes intact; A4 and Letter both clean for document templates.
-9. **Consistency.** Same palette, type scale, rule weights, header/footer
-   treatment across pages and across the document family.
-10. **Copy & data quality.** Credible, specific, complete; English labels
-    unless the user asked otherwise; realistic numbers that add up;
-    fictional examples marked as examples only when the user needs to know.
+   stranded headings, no blank pages; footers minimal; signatures and
+   quotes intact; A4 and Letter both clean where supported.
+9. **Craft & anti-slop.** Every element earns its place; no template
+   furniture; each slide/page varies with its role; details aligned
+   (baseline, rules, tracking); brand marks/rules not repeated by reflex.
+10. **Copy & data quality.** Exact copy; specific, realistic content;
+    statuses, dates, references and totals agree; English labels unless
+    the user asked otherwise; fictional examples marked as such when
+    delivered as examples.
 
 **Aim for an average of 8 or more with no score under 7.** Page 1 carries
 the most weight: a 6 on first glance cannot be rescued by neat tables.
@@ -92,11 +102,14 @@ the most weight: a 6 on first glance cannot be rescued by neat tables.
 
 1. Fix every **blocking** problem above.
 2. Pick the **two weakest** scores and write one concrete change for each
-   (values, not adjectives):
-   - "Hero title 29pt → 34pt, remove one supporting line" (not "make it pop").
-   - "Chart 128px → 150px; add value labels and gridlines at 44px".
-   - "Bottom 60mm empty on p1 → add a three-cell ink 'at a glance' band".
-   - "Total value is ink-on-ink → set grand value to white".
+   (values, not adjectives).
+   - "Hero title 29pt → 34pt, remove the kicker and one supporting line."
+   - "Replace the four KPI cards with a rule-topped ledger row."
+   - "Slide 2–4 all share one layout → rebuild as statement/chart/table."
+   - "Slide deck is at 3 slides but narrative has 6 beats → implement all
+     six layouts (cover, statement, chart, compare, quote, close)."
+   - "Invoice has PAID stamp and payment instructions → status `Due`,
+     remove stamp; paid variant rewrites the payment block."
 3. Make those changes, re-render, rasterise and look once more. Do a second
    round only if a blocking issue remains. Then deliver.
 4. If something cannot be fixed (missing content, no rasteriser), say so
@@ -106,12 +119,14 @@ the most weight: a 6 on first glance cannot be rescued by neat tables.
 
 | Symptom | Fix |
 |---|---|
-| Feels flat / generic | Enlarge page-1 focal (title or hero number) by 20–30%; remove an element; strengthen the masthead rule; restrict red to one moment |
-| Looks busy / cluttered | Remove decorative shapes; reduce colours to ink/body/muted/line/red; increase section margin-top one step; replace boxes with hairlines |
-| Page 1 ends too high | Add a data-driven anchor (summary band, KPI strip, glance row, callout) — do not stretch margins to fill |
-| Page 1 overflows | Reduce chart height and vertical paddings first, then display size; never shrink body below 9.5pt (footers 7.5pt) |
-| Table looks amateur | Numbers right-aligned; headers 8pt caps muted on 2px ink rule; subtle row lines; bold grand row in ink |
-| Data hard to scan | Add gridlines/value labels; separate one accent series; add status words alongside green/amber |
-| Sidebars/columns uneven | Use flex row with explicit width + padding (no `gap`); give the sidebar a dark or tinted fill so height reads intentional |
-| Section spills to a new page | Compact vertical rhythm by 10–15% on the page, not font size of body text; `break-inside: avoid` on the offending block |
-| Cover/poster looks empty | Enlarge display type, add outline watermark or arc artwork, distribute rows with flex column and `margin-top: auto` footer |
+| Looks like a template / AI slop | Remove decorative marks, kickers, bars, badges, gradients; change palette/type direction; introduce one signature gesture unique to the document |
+| Slides look identical | Give each slide a different role/layout: cover, statement, chart, table, quote, next steps |
+| Feels flat / generic | Enlarge page-1 focal (title or key figure) 20–30%; remove an element; sharpen the hierarchy |
+| Looks busy / cluttered | Remove decoration; reduce to 2 neutrals + 1 accent; replace boxes with hairlines and space |
+| Page 1 ends too high | Add a data-driven anchor (ledger row, standfirst, chart) — never stretch margins |
+| Page spills over | Reduce vertical padding and chart/display sizes first; never shrink body below 9pt |
+| Table looks amateur | Numbers right-aligned; headers small tracked muted on an ink rule; hairline rows; bold subtotal + ruled grand total |
+| Data hard to scan | Add value labels and a single highlighted series; use a text status beside colour; remove gridline noise |
+| Sidebar/columns uneven | Flex row with explicit widths + padding (no `gap`); let rules/space define the column, not a heavy fill |
+| Cover/poster looks empty | Enlarge display type or artwork; use deliberate whitespace (e.g. a bespoke data graphic band); distribute with flex column and bottom footer |
+| Contradictory numbers/status | Fix the data before styling: recompute totals, status labels, dates and cross-references |

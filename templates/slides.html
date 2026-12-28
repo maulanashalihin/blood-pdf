@@ -4,118 +4,222 @@
 <meta charset="utf-8">
 <title>{{deck.title}} — {{company.name}}</title>
 <!-- blood-pdf:paper 338.7mm 190.5mm -->
+<!-- Narrative 6-slide deck: a different layout per slide (cover, statement,
+     bar chart, comparison table, pull quote, closing priorities). No repeated
+     kicker/headline/bullets/stat card template.
+     Data: company.name; deck.title, deck.subtitle, deck.label, deck.footer;
+     statement{label,heading,lead,lead2,metrics[],note};
+     chart{label,heading,lead,bars[],source};
+     compare{label,heading,lead,col_prev,col_curr,col_delta,rows[]};
+     quote{label,text,by,role};
+     close{label,heading,lead,items[],meta}. -->
 <style>
   :root {
-    --ink: #1b1215;
-    --body: #43323a;
-    --muted: #7d626a;
-    --faint: #a98b92;
-    --line: #e7d5d9;
-    --red: #c8102e;
-    --deep: #7a0c1f;
+    --ink: #17130f;
+    --paper: #f4efe5;
+    --sand: #e8e0d0;
+    --oxblood: #6e1220;
+    --red: #d3261c;
+    --muted: #6f665d;
+    --faint: #9a9086;
+    --line-dark: rgba(23, 19, 15, 0.22);
+    --line-light: rgba(244, 239, 229, 0.24);
   }
   @page { size: 338.7mm 190.5mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     font-family: "Helvetica Neue", Arial, sans-serif;
-    color: var(--body);
-    font-size: 14pt;
+    color: var(--ink);
+    font-size: 13pt;
     line-height: 1.45;
   }
   .slide {
-    width: 338.7mm;
-    height: 189mm;
-    padding: 24mm 22mm 18mm 22mm;
-    position: relative;
-    overflow: hidden;
-    background: #ffffff;
+    width: 338.7mm; height: 189mm; position: relative; overflow: hidden;
+    padding: 18mm 20mm 14mm 20mm;
+    background: var(--paper);
+    display: flex; flex-direction: column;
   }
   .slide + .slide { break-before: page; }
 
-  /* ---------- content slide ---------- */
-  .slide .kicker {
-    font-size: 11pt; font-weight: 800; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--red);
-    border-left: 4px solid var(--red); padding-left: 5mm;
+  .label {
+    font-size: 8.5pt; font-weight: 700; letter-spacing: 2.2px;
+    text-transform: uppercase; color: var(--muted);
   }
-  .slide h1 {
-    font-size: 44pt; font-weight: 800; color: var(--ink);
-    line-height: 1.08; letter-spacing: -0.5px;
-    margin: 9mm 0 6mm 0; max-width: 212mm;
-  }
-  .slide .lead { font-size: 18pt; color: var(--muted); line-height: 1.45; max-width: 188mm; margin-bottom: 15mm; }
-  .slide .bl {
-    display: flex; align-items: flex-start; max-width: 182mm;
-    margin-bottom: 8mm; font-size: 17.5pt; line-height: 1.5;
-  }
-  .slide .bl .dot {
-    flex: none; width: 7mm; height: 3px; background: var(--red);
-    margin-top: 5mm; margin-right: 6mm;
-  }
-  .slide .stat {
-    position: absolute; right: 22mm; top: 70mm; width: 84mm;
-    border-top: 3px solid var(--red); padding-top: 9mm;
-  }
-  .slide .stat-v {
-    font-size: 60pt; font-weight: 800; color: var(--ink);
-    line-height: 1; letter-spacing: -1px;
-  }
-  .slide .stat-l { font-size: 13pt; color: var(--muted); line-height: 1.5; margin-top: 4mm; max-width: 76mm; }
-  .slide .cover-art { display: none; }
-  .slide .rule { display: none; }
-  .slide .meta { display: none; }
-  .slide .foot {
-    position: absolute; left: 22mm; right: 22mm; bottom: 10mm;
-    border-top: 1px solid var(--line); padding-top: 4mm;
+  .footline {
+    margin-top: auto; padding-top: 3mm; border-top: 1px solid var(--line-dark);
     display: flex; justify-content: space-between;
-    font-size: 9pt; font-weight: 700; letter-spacing: 1.8px;
+    font-size: 8pt; font-weight: 600; letter-spacing: 1.2px;
     text-transform: uppercase; color: var(--faint);
   }
 
-  /* ---------- title slide ---------- */
-  .slide.title-slide {
-    background: linear-gradient(118deg, #3d060f 0%, #7a0c1f 52%, #9b1029 100%);
-    color: #ffffff;
+  /* ---------- 1 · cover ---------- */
+  .s-cover { background: var(--ink); color: var(--paper); padding: 20mm 22mm 16mm 22mm; }
+  .s-cover .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .s-cover .top .label { color: rgba(244, 239, 229, 0.66); }
+  .s-cover .top .year { font-size: 8.5pt; font-weight: 700; letter-spacing: 2.2px; color: rgba(244, 239, 229, 0.66); text-transform: uppercase; }
+  .s-cover h1 {
+    margin-top: auto; font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400; font-size: 62pt; line-height: 1.04; letter-spacing: -1.2px;
+    max-width: 232mm; color: var(--paper);
   }
-  .slide.title-slide .kicker { display: none; }
-  .slide.title-slide .foot { display: none; }
-  .slide.title-slide .stat { display: none; }
-  .slide.title-slide .bl { display: none; }
-  .slide.title-slide .rule {
-    display: block; width: 28mm; height: 4px; background: #e0112e;
-    margin-top: 11mm;
+  .s-cover .sub {
+    margin-top: 7mm; font-size: 15.5pt; line-height: 1.45;
+    color: rgba(244, 239, 229, 0.74); max-width: 170mm;
   }
-  .slide.title-slide h1 {
-    color: #ffffff; font-size: 66pt; line-height: 1.05; letter-spacing: -1px;
-    margin-top: 32mm; max-width: 245mm;
+  .s-cover .cover-foot {
+    margin-top: 13mm; padding-top: 4mm; border-top: 1px solid var(--line-light);
+    display: flex; justify-content: space-between;
+    font-size: 9pt; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+    color: rgba(244, 239, 229, 0.62);
   }
-  .slide.title-slide .lead {
-    color: #f0c4cb; font-size: 20pt; line-height: 1.5;
-    margin-top: 10mm; margin-bottom: 0; max-width: 175mm;
+
+  /* ---------- 2 · statement ---------- */
+  .s-statement .head { margin-top: 12mm; max-width: 250mm; }
+  .s-statement h2 {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: 47pt; line-height: 1.06; letter-spacing: -0.8px; max-width: 230mm;
   }
-  .slide.title-slide .cover-art {
-    display: block; position: absolute; right: -14mm; bottom: 0;
-    width: 175mm; opacity: 0.85;
+  .s-statement .lead { margin-top: 6mm; font-size: 13.5pt; color: var(--muted); max-width: 175mm; line-height: 1.5; }
+  .s-statement .metrics { display: flex; margin-top: auto; border-top: 1.5px solid var(--ink); padding-top: 6mm; }
+  .s-statement .metric { flex: 1; padding-right: 10mm; }
+  .s-statement .metric + .metric { padding-left: 10mm; border-left: 1px solid var(--line-dark); }
+  .s-statement .mv { font-family: Georgia, "Times New Roman", serif; font-size: 36pt; line-height: 1; letter-spacing: -0.5px; }
+  .s-statement .ml { margin-top: 3mm; font-size: 8.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+  .s-statement .note { margin-top: 5mm; font-size: 8pt; color: var(--faint); letter-spacing: 0.2px; }
+
+  /* ---------- 3 · chart ---------- */
+  .s-chart .head { margin-top: 8mm; max-width: 260mm; }
+  .s-chart h2 {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: 33pt; line-height: 1.1; letter-spacing: -0.5px;
   }
-  .slide.title-slide .meta {
-    display: block; position: absolute; left: 22mm; bottom: 15mm;
-    border-top: 1px solid #b44a5c; padding-top: 5mm; width: 125mm;
-    font-size: 11.5pt; font-weight: 700; letter-spacing: 1.8px;
-    text-transform: uppercase; color: #f3c6cc;
+  .s-chart .lead { margin-top: 3.5mm; font-size: 12pt; color: var(--muted); max-width: 190mm; }
+  .bars { margin-top: auto; margin-bottom: auto; padding-top: 6mm; }
+  .bar-row { display: flex; align-items: center; padding: 4.2mm 0; border-bottom: 1px solid var(--line-dark); }
+  .bar-row:first-child { border-top: 1px solid var(--line-dark); }
+  .bar-name { flex: none; width: 76mm; font-size: 12.5pt; font-weight: 600; }
+  .bar-track { flex: 1; height: 7.5mm; background: rgba(23, 19, 15, 0.08); margin-right: 8mm; }
+  .bar-fill { height: 7.5mm; background: var(--ink); }
+  .bar-fill.bar-accent { background: var(--red); }
+  .bar-value { flex: none; width: 52mm; text-align: right; }
+  .bar-value .bv { font-size: 12.5pt; font-weight: 700; }
+  .bar-value .bs { font-size: 9pt; color: var(--muted); margin-left: 3mm; }
+  .s-chart .source { font-size: 8pt; color: var(--faint); margin-top: 2mm; }
+
+  /* ---------- 4 · comparison table ---------- */
+  .s-compare { background: var(--sand); }
+  .s-compare .head { margin-top: 8mm; max-width: 240mm; }
+  .s-compare h2 {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: 33pt; line-height: 1.1; letter-spacing: -0.5px;
+  }
+  .s-compare .lead { margin-top: 3.5mm; font-size: 12pt; color: var(--muted); }
+  .cmp { margin-top: 8mm; }
+  .cmp-row { display: flex; align-items: baseline; padding: 3.9mm 0; border-bottom: 1px solid var(--line-dark); }
+  .cmp-row.head { border-bottom: 1.5px solid var(--ink); padding: 0 0 2.6mm 0; }
+  .cmp-row.head span { font-size: 8pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+  .cmp .c-label { flex: 1; font-size: 12.5pt; }
+  .cmp .c-prev, .cmp .c-curr, .cmp .c-delta { flex: none; width: 38mm; text-align: right; font-size: 11.5pt; color: var(--muted); }
+  .cmp .c-curr { font-weight: 700; color: var(--ink); font-size: 12.5pt; }
+  .cmp .c-delta { font-weight: 600; color: var(--ink); }
+  .cmp-row.head .c-prev, .cmp-row.head .c-curr, .cmp-row.head .c-delta { color: var(--muted); }
+
+  /* ---------- 5 · pull quote ---------- */
+  .s-quote { background: var(--oxblood); color: var(--paper); padding: 20mm 26mm 16mm 26mm; }
+  .s-quote .label { color: rgba(244, 239, 229, 0.66); }
+  .s-quote blockquote {
+    margin-top: 22mm; font-family: Georgia, "Times New Roman", serif;
+    font-style: italic; font-weight: 400; font-size: 34pt; line-height: 1.34;
+    letter-spacing: -0.3px; max-width: 248mm; color: var(--paper);
+  }
+  .s-quote .attr { margin-top: 15mm; padding-top: 5mm; border-top: 1px solid var(--line-light); }
+  .s-quote .by { font-size: 10pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .s-quote .role { margin-top: 1.5mm; font-size: 9.5pt; color: rgba(244, 239, 229, 0.68); }
+
+  /* ---------- 6 · closing ---------- */
+  .s-close { background: var(--ink); color: var(--paper); }
+  .s-close .label { color: rgba(244, 239, 229, 0.62); }
+  .s-close h2 {
+    margin-top: 6mm; font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: 42pt; line-height: 1.06; letter-spacing: -0.8px; max-width: 220mm;
+  }
+  .s-close .lead { margin-top: 4mm; font-size: 13pt; color: rgba(244, 239, 229, 0.68); }
+  .items { display: flex; margin-top: auto; }
+  .item { flex: 1; padding-right: 10mm; }
+  .item + .item { padding-left: 10mm; border-left: 1px solid var(--line-light); }
+  .item .no { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 21pt; color: var(--red); }
+  .item .it { margin-top: 4mm; font-size: 13pt; font-weight: 700; line-height: 1.3; }
+  .item .ix { margin-top: 2.5mm; font-size: 10.5pt; line-height: 1.45; color: rgba(244, 239, 229, 0.68); }
+  .s-close .close-meta {
+    margin-top: 10mm; padding-top: 4mm; border-top: 1px solid var(--line-light);
+    font-size: 8.5pt; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase;
+    color: rgba(244, 239, 229, 0.58);
   }
 </style>
 </head>
 <body>
-{{#each slides}}<section class="slide {{slide_class}}">
-  <div class="kicker">{{kicker}}</div>
-  <h1>{{heading}}</h1>
-  <p class="lead">{{lead}}</p>
-  <div class="rule"></div>
-  {{#each bullets}}<div class="bl"><span class="dot"></span><span>{{.}}</span></div>{{/each}}
-  <div class="meta">{{meta}}</div>
-  <div class="stat"><div class="stat-v">{{stat_value}}</div><div class="stat-l">{{stat_label}}</div></div>
-  <img class="cover-art" src="assets/cover-art.svg" alt="">
-  <div class="foot"><span>{{company.name}}</span><span>{{deck.title}}</span></div>
-</section>{{/each}}
+
+<section class="slide s-cover">
+  <div class="top"><span class="label">{{company.name}}</span><span class="year">{{deck.label}}</span></div>
+  <h1>{{deck.title}}</h1>
+  <p class="sub">{{deck.subtitle}}</p>
+  <div class="cover-foot"><span>{{deck.footer}}</span><span>{{deck.date}}</span></div>
+</section>
+
+<section class="slide s-statement">
+  <div class="label">{{statement.label}}</div>
+  <div class="head">
+    <h2>{{statement.heading}}</h2>
+    <p class="lead">{{statement.lead}}</p>
+    <p class="lead">{{statement.lead2}}</p>
+  </div>
+  <div class="metrics">
+    {{#each statement.metrics}}<div class="metric"><div class="mv">{{value}}</div><div class="ml">{{label}}</div></div>{{/each}}
+  </div>
+  <div class="note">{{statement.note}}</div>
+</section>
+
+<section class="slide s-chart">
+  <div class="label">{{chart.label}}</div>
+  <div class="head">
+    <h2>{{chart.heading}}</h2>
+    <p class="lead">{{chart.lead}}</p>
+  </div>
+  <div class="bars">
+    {{#each chart.bars}}<div class="bar-row"><div class="bar-name">{{name}}</div><div class="bar-track"><div class="bar-fill {{bar_class}}" style="width: {{pct}}%"></div></div><div class="bar-value"><span class="bv">{{value}}</span><span class="bs">{{share}}</span></div></div>{{/each}}
+  </div>
+  <div class="source">{{chart.source}}</div>
+  <div class="footline"><span>{{deck.footer}}</span><span>{{chart.label}}</span></div>
+</section>
+
+<section class="slide s-compare">
+  <div class="label">{{compare.label}}</div>
+  <div class="head">
+    <h2>{{compare.heading}}</h2>
+    <p class="lead">{{compare.lead}}</p>
+  </div>
+  <div class="cmp">
+    <div class="cmp-row head"><span class="c-label"></span><span class="c-prev">{{compare.col_prev}}</span><span class="c-curr">{{compare.col_curr}}</span><span class="c-delta">{{compare.col_delta}}</span></div>
+    {{#each compare.rows}}<div class="cmp-row"><span class="c-label">{{label}}</span><span class="c-prev">{{prev}}</span><span class="c-curr">{{curr}}</span><span class="c-delta">{{delta}}</span></div>{{/each}}
+  </div>
+  <div class="footline"><span>{{deck.footer}}</span><span>{{compare.label}}</span></div>
+</section>
+
+<section class="slide s-quote">
+  <div class="label">{{quote.label}}</div>
+  <blockquote>{{quote.text}}</blockquote>
+  <div class="attr"><div class="by">{{quote.by}}</div><div class="role">{{quote.role}}</div></div>
+</section>
+
+<section class="slide s-close">
+  <div class="label">{{close.label}}</div>
+  <h2>{{close.heading}}</h2>
+  <p class="lead">{{close.lead}}</p>
+  <div class="items">
+    {{#each close.items}}<div class="item"><div class="no">{{no}}</div><div class="it">{{title}}</div><div class="ix">{{text}}</div></div>{{/each}}
+  </div>
+  <div class="close-meta">{{close.meta}}</div>
+</section>
+
 </body>
 </html>

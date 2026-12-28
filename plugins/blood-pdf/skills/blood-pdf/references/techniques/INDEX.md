@@ -6,51 +6,51 @@ templates; code lives in the named template if you want the full context.
 
 ## How to choose a signature
 
-Pick **one signature idea per document** — the thing the reader remembers:
-a single hero number, a masthead with strong rules, a typographic cover, a dark
-total panel, a drop cap and pull quote, a Gantt timeline, or a poster-scale
-title. Add 1–3 quiet supporting techniques (hairlines, kicker labels, one
-red accent). Never stack every technique on one page.
+Pick **one signature idea per document** — the thing the reader remembers
+— plus 1–3 quiet supporting devices. Never stack every technique on one
+page, and never apply the same signature combination to every document.
+The built-in directions (see `../craft.md` §1 and `../document-types.md`)
+show the current range; older decorative recipes remain in the library as
+options, not defaults.
 
 | Document | Signature | Supporting |
 |---|---|---|
-| laporan / report | Masthead + hero title + KPI strip | Summary callout, chart, ink grand rows |
-| proposal | Numbered objectives + ink “at a glance” band | Gantt timeline, investment table, signature block |
-| invoice / quotation | Dark/red total panel + stamp (invoice) or banner (quotation) | Styled line-item table, payment/terms box |
-| surat | Restrained letterhead with double rule + red segment | Red-bar subject, serif body, signature rule |
-| resume | 38pt name + tinted sidebar | Red square section markers, dash bullets |
-| slides | Contrast title slide with arc artwork | One 60pt hero stat per content slide, kicker bars |
-| buku | Title Zone art cover (ink serif title, red rule) | Quiet prose interior: epigraph, raised initial, indented justified paragraphs |
-| certificate | Burgundy frame + cream paper + seal | Serif hierarchy, signature lines |
-| menu | Cream sheet + serif title + dotted leaders | Section notes, red prices |
-| newsletter | Newspaper masthead + cover headline | Dark sidebar quote, story rows, CTA band |
-| poster | 88pt uppercase title + outline watermark | Ruled info rows, numbered speakers, gradient |
+| laporan | Georgia annual-report title + pine KPI ledger | Ruled quarterly chart, hairline tables, ledger grand rules |
+| report | Serif title + editorial standfirst | Metric ledger, numbered findings, thin ink progress rules |
+| proposal | Flat navy hero panel | Objectives list, navy Gantt, ruled total, signatures |
+| invoice / quotation | Typographic "Invoice"/"Quotation" + ruled total | Metadata strip, line-item table, payment/terms blocks |
+| surat | Classic ink letterhead | Reference/date row, serif body, signature block |
+| resume | 34pt Georgia name + italic headline | Two-column hairline layout, hanging bullets |
+| slides | Six narrative layouts (cover, statement, chart, compare, quote, close) | Serif display + Helvetica data, flat ink/oxblood/paper |
+| buku | Title Zone art cover + quiet prose interior | Epigraph, raised initial, indented justified prose, running heads |
+| certificate | Left-aligned letterpress + guilloche + monogram seal | Hairline rules, signature stacks |
+| menu | Bistro serif masthead + hairline section rules | Italic descriptions, ink prices, quiet footer |
+| newsletter | Newspaper masthead + cover story + quiet rail | Drop cap, page-2 dispatches, read-time metadata |
+| poster | Oversized title + bespoke SVG data-bar band | Hairline info grid, flat ink footer |
 
 ## Recipe index
 
 | Technique | File | Use when |
 |---|---|---|
 | Page setup, runners, footers and page numbers | layout.md | Every multi-page or paged document |
-| Masthead with red mark and double ink rule | layout.md | Reports, proposals, invoices, quotations |
-| Two-column flex body with dark/tinted sidebar | layout.md | Resumes, newsletters, letters with side notes |
+| Masthead with mark and rule | layout.md | Reports, proposals, invoices, quotations |
+| Two-column flex body with sidebar | layout.md | Résumés, newsletters, letters with side notes |
 | Section breaks and keep rules | layout.md | Multi-page documents (avoid stranded headings/rows) |
 | Numbered lists without `<ol>` markers | layout.md | Objectives, terms, findings, story lists |
 | Signature blocks and sign-off lines | layout.md | Letters, quotations, proposals, certificates |
-| Dotted-leader menu rows | layout.md | Menus, price lists, indexes |
+| Menu rows (plain or dotted-leader) | layout.md | Menus, price lists, indexes |
 | Full-bleed frame and fixed-height sheets | layout.md | Certificate, poster, slides, menu |
-| Drop cap and centered pull-quote | layout.md | Books, newsletters, editorial pages |
+| Drop cap and pull-quote | layout.md | Books, newsletters, editorial pages |
 | Sticky footer via flex column | layout.md | Posters, certificates, closing bands |
 | Timeline / Gantt bars | data-viz.md | Project plans, roadmaps |
-| KPI strip with sparklines | data-viz.md | Financial reports, dashboards |
-| Gridlined vertical bar chart | data-viz.md | Quarterly revenue / category comparisons |
-| Horizontal segment bars | data-viz.md | Revenue or share by segment |
-| Progress bars with status tags | data-viz.md | Program / workstream progress |
-| Accounting tables and total panels | data-viz.md | Financial statements, invoices, quotations |
-| Rotated circular stamp | data-viz.md | Invoice status (PAID / DUE / VOID) |
-| CSS ornament (lines + rotated diamond) | decorative.md | Menu, certificate, book, editorial |
-| SVG arc cover art in `templates/assets/` | decorative.md | Title slides, posters, dark covers |
-| Outlined watermark year | decorative.md | Posters, certificates, covers |
-| Gradient panels | decorative.md | Title slides, certificate frames, CTA bands |
+| KPI ledger with micro sparklines | data-viz.md | Financial reports, dashboards |
+| Vertical and horizontal bar charts | data-viz.md | Quarterly revenue / segment comparisons |
+| Progress rules with status text | data-viz.md | Program / workstream progress |
+| Accounting tables and ruled totals | data-viz.md | Financial statements, invoices, quotations |
+| Circular status stamp (optional/legacy) | data-viz.md | Use only if the document really calls for a stamp |
+| Hairline-and-field certificate (current) | certificate.html | Certificates — see the rendered template |
+| Guilloche SVG line art + monogram seal | certificate.html | Certificates, letterpress marks |
+| SVG data-pulse band | poster.html | Posters, editorial graphics |
 | Book cover playbook: 6 reference layouts, art shelf, rubric | [../book-cover.md](../book-cover.md) | Any book cover |
 | Book interior playbook + novel front/body templates | [../book-interior.md](../book-interior.md) | Any book interior |
 
@@ -58,7 +58,8 @@ red accent). Never stack every technique on one page.
 
 - Never use flex `gap`; put `margin-right`/`margin-left` on children.
 - No CSS grid, no JavaScript, no external fonts/images.
-- Use tokens (`--ink`, `--red`, `--line`, `--tint`, etc.) rather than raw
-  hex values inside the page CSS.
+- Use `:root` tokens rather than raw hex values inside the page CSS.
 - Keep page-specific CSS at the top of the file and the markup below it.
-- After adding a technique, render and look at the page (see review.md).
+- A recipe is a tool, not a mandate: if it does not serve the content,
+  leave it out. After adding a technique, render and look at the page
+  (see `../review.md`).

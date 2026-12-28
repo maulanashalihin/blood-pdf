@@ -25,8 +25,9 @@ speed, memory, footprint — is measured under
 
 ![blood-pdf template gallery](gallery/overview.png)
 
-*13 built-in templates across 7 paper classes — editorial ink-and-blood
-design system. Open [`gallery/overview.png`](gallery/overview.png) or
+*13 built-in templates across 7 paper classes — each with its own art
+direction and typographic voice, not one house template. Open
+[`gallery/overview.png`](gallery/overview.png) or
 [`examples/INDEX.md`](examples/INDEX.md) for details.*
 
 ## Installation
@@ -118,19 +119,19 @@ JSON example in [`examples/`](examples/INDEX.md).
 
 | Template | Paper | For |
 |---|---|---|
-| [`laporan`](gallery/laporan.png) | A4 / Letter | Financial report: KPIs, income statement, segments, ratios, cash flow |
-| [`report`](gallery/report.png) | A4 | Project or business report: summary, metrics, findings, next steps |
-| [`proposal`](gallery/proposal.png) | A4 | Proposal: objectives, scope, Gantt timeline, investment, signatures |
-| [`invoice`](gallery/invoice.png) | A4 / Letter | Invoice: line items, dark total panel, status stamp, payment notes |
-| [`quotation`](gallery/quotation.png) | A4 | Quotation: dark banner, red total panel, terms, acceptance lines |
-| [`surat`](gallery/surat.png) | A4 / Letter | Formal letter: letterhead, serif body, signature block |
-| [`resume`](gallery/resume.png) | A4 | One-page CV: profile, experience, tinted sidebar |
-| [`slides`](gallery/slides.png) | 16:9 | Deck: gradient title with arc art, one hero stat per slide |
+| [`laporan`](gallery/laporan.png) | A4 / Letter | Financial report: pine editorial layout, KPI ledger, statements, ratios, cash flow |
+| [`report`](gallery/report.png) | A4 | Management report: editorial standfirst, metric ledger, findings, progress, next steps |
+| [`proposal`](gallery/proposal.png) | A4 | Consulting proposal: navy hero, objectives, scope, Gantt timeline, investment, signatures |
+| [`invoice`](gallery/invoice.png) | A4 / Letter | Invoice: accountancy layout, line items, ruled total, plain status, payment notes |
+| [`quotation`](gallery/quotation.png) | A4 | Quotation: matching stationery, scope lines, ruled total, terms, acceptance lines |
+| [`surat`](gallery/surat.png) | A4 / Letter | Formal letter: ink-only letterhead, reference/date, serif body, signature block |
+| [`resume`](gallery/resume.png) | A4 | Monochrome editorial CV: Georgia name, profile + experience, hairline sidebar |
+| [`slides`](gallery/slides.png) | 16:9 | Narrative deck: six different layouts — cover, statement, chart, table, quote, priorities |
 | [`buku`](gallery/buku.png) | A5 | Book: art-led Title Zone cover, quiet prose interior with epigraphs and indented paragraphs |
-| [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: burgundy frame, cream paper, seal, signature lines |
-| [`menu`](gallery/menu.png) | A4 | Restaurant or café menu: cream sheet, serif title, dotted leaders, red prices |
-| [`newsletter`](gallery/newsletter.png) | A4 | Two-page editorial newsletter: masthead, quote sidebar, stories |
-| [`poster`](gallery/poster.png) | A3 | Event poster: 88pt title, ruled rows, speakers, outline watermark |
+| [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: letterpress composition, guilloche rosette, monogram seal, signatures |
+| [`menu`](gallery/menu.png) | A4 | Bistro menu: serif masthead, hairline sections, italic descriptions, ink prices |
+| [`newsletter`](gallery/newsletter.png) | A4 | Editorial journal: newspaper masthead, cover story, contents rail, page-2 dispatches |
+| [`poster`](gallery/poster.png) | A3 | Editorial data poster: oversized title, bespoke SVG data-bar band, speaker grid, ink footer |
 
 Each template declares its default paper via a `<!-- blood-pdf:paper … -->`
 hint; `--paper` overrides it (a preset or explicit CSS dimensions). Paper
@@ -183,10 +184,10 @@ Chromium when a document genuinely needs the web platform.
 `SKILL.md` is the agent's operating manual; the repository ships the
 references that make its output consistent:
 
-- [`references/craft.md`](references/craft.md) — palette shares, type scale,
-  spacing, tables, charts, first-impression rules, with numbers
-- [`references/review.md`](references/review.md) — blocking defects, 1–10
-  rubric, look-and-fix loop
+- [`references/craft.md`](references/craft.md) — art direction, anti-slop rules,
+  type scale, spacing, tables, charts, genre expectations
+- [`references/review.md`](references/review.md) — blocking defects (including
+  template/AI-slop tells), 1–10 rubric, look-and-fix loop
 - [`references/techniques/`](references/techniques/INDEX.md) — tested
   recipes: layout, data visuals, decorative assets
 - [`references/book-cover.md`](references/book-cover.md) — book-cover

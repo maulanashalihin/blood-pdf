@@ -3,46 +3,66 @@
     "name": "PT Arus Nusantara Tbk"
   },
   "deck": {
-    "title": "2026 Performance Report"
+    "title": "2026 Performance Report",
+    "subtitle": "Growth in revenue, profitability, and cash position throughout the fiscal year.",
+    "label": "Annual results · December 2026",
+    "footer": "PT Arus Nusantara Tbk",
+    "date": "December 2026"
   },
-  "slides": [
-    {
-      "slide_class": "title-slide",
-      "kicker": "",
-      "heading": "2026 Performance Report",
-      "lead": "Growth in revenue, profitability, and cash position throughout the fiscal year.",
-      "bullets": [],
-      "meta": "PT Arus Nusantara Tbk · December 2026",
-      "stat_value": "",
-      "stat_label": ""
-    },
-    {
-      "slide_class": "",
-      "kicker": "Highlights",
-      "heading": "Revenue grew 18.6%",
-      "lead": "Growth was driven by enterprise expansion in the Cloud & Data segment.",
-      "bullets": [
-        "Cloud & Data segment up 24% year over year",
-        "Gross margin improved to 37.0% on infrastructure efficiency",
-        "Cash position of IDR 1,142 billion after IDR 398 billion of capex"
-      ],
-      "meta": "",
-      "stat_value": "+18.6%",
-      "stat_label": "revenue growth yoy"
-    },
-    {
-      "slide_class": "",
-      "kicker": "Segments",
-      "heading": "Cloud & Data Leads",
-      "lead": "Nearly half of revenue comes from the Cloud & Data segment.",
-      "bullets": [
-        "Cloud & Data: IDR 1,820 billion (42.5%)",
-        "Software: IDR 1,310 billion (30.6%)",
-        "Professional services and other: IDR 1,150 billion"
-      ],
-      "meta": "",
-      "stat_value": "42.5%",
-      "stat_label": "Cloud & Data share of revenue"
-    }
-  ]
+  "statement": {
+    "label": "Year in review",
+    "heading": "Revenue grew 18.6% while margins widened",
+    "lead": "Enterprise expansion in Cloud & Data, disciplined infrastructure costs, and a conservative balance sheet carried the year.",
+    "lead2": "Revenue reached IDR 4,280 bn and net profit rose 61.6% to IDR 375 bn.",
+    "metrics": [
+      { "value": "+18.6%", "label": "Revenue growth yoy" },
+      { "value": "37.0%", "label": "Gross margin" },
+      { "value": "IDR 1,142 bn", "label": "Cash position" }
+    ],
+    "note": "FY 2026 results, prepared under Indonesian GAAP (PSAK) / IFRS. All figures in IDR billions unless stated."
+  },
+  "chart": {
+    "label": "Revenue mix",
+    "heading": "Cloud & Data is now 42.5% of revenue",
+    "lead": "Enterprise expansion added IDR 360 bn to the segment in 2026.",
+    "bars": [
+      { "name": "Cloud & Data", "value": "IDR 1,820 bn", "share": "42.5%", "pct": 42.5, "bar_class": "bar-accent" },
+      { "name": "Software", "value": "IDR 1,310 bn", "share": "30.6%", "pct": 30.6, "bar_class": "" },
+      { "name": "Professional services", "value": "IDR 720 bn", "share": "16.8%", "pct": 16.8, "bar_class": "" },
+      { "name": "Other", "value": "IDR 430 bn", "share": "10.1%", "pct": 10.1, "bar_class": "" }
+    ],
+    "source": "FY 2026 audited segment revenue — total IDR 4,280 bn."
+  },
+  "compare": {
+    "label": "Two-year view",
+    "heading": "Margins and returns moved in the right direction",
+    "lead": "Selected FY 2026 figures against FY 2025.",
+    "col_prev": "2025",
+    "col_curr": "2026",
+    "col_delta": "Change",
+    "rows": [
+      { "label": "Revenue (IDR bn)", "prev": "3,610", "curr": "4,280", "delta": "+18.6%" },
+      { "label": "Gross margin", "prev": "35.2%", "curr": "37.0%", "delta": "+1.8 pts" },
+      { "label": "Operating income (IDR bn)", "prev": "360", "curr": "522", "delta": "+45.0%" },
+      { "label": "Net profit (IDR bn)", "prev": "232", "curr": "375", "delta": "+61.6%" },
+      { "label": "Debt / equity", "prev": "1.00x", "curr": "0.86x", "delta": "-0.14x" }
+    ]
+  },
+  "quote": {
+    "label": "From the operating review",
+    "text": "We closed the year with a stronger balance sheet and a clearer product focus. The next twelve months are about compounding both.",
+    "by": "Ratna Prameswari",
+    "role": "Chief Operating Officer"
+  },
+  "close": {
+    "label": "Next",
+    "heading": "Priorities for 2027",
+    "lead": "Three moves carry the plan into next year.",
+    "items": [
+      { "no": "01", "title": "Finish the platform migration", "text": "Move the remaining two priority data sources live by the end of Q1." },
+      { "no": "02", "title": "Scale enterprise adoption", "text": "Expand onboarding for enterprise customers in manufacturing and logistics." },
+      { "no": "03", "title": "Keep the balance sheet conservative", "text": "Fund capex from operating cash flow and hold debt / equity below 1.0x." }
+    ],
+    "meta": "PT Arus Nusantara Tbk · Investor relations · arus.example"
+  }
 }
