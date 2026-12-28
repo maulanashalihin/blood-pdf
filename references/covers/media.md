@@ -39,6 +39,34 @@ Do this instead of waiting for a photo to appear on the shelf.
    | Pixabay | `https://pixabay.com/images/search/<query>/` | `?orientation=vertical` |
    | Openverse | `https://openverse.org/search/image?q=<query>` | filter "Tall" |
 
+**Search with `blood-browser` (already installed with blood-pdf):** you do
+not need a separate browser. `blood-browser` opens the stock search page
+and returns its links as JSON — photo pages include their alt description:
+
+```bash
+# 1) photo-page links + descriptions for a portrait query (Pexels works well)
+blood-browser links "https://www.pexels.com/search/<query>/?orientation=portrait" --json
+
+# keep entries whose "url" contains /photo/; the trailing number is the photo id,
+# the "text" field is the photo description (useful for the shortlist)
+
+# 2) optional: see the results page as a full-page screenshot
+blood-browser screenshot "https://www.pexels.com/search/<query>/?orientation=portrait" \
+  -o /tmp/search.png --full-page
+
+# 3) inspect the chosen photo page (licence line, dimensions)
+blood-browser text "https://www.pexels.com/photo/<slug>-<id>/"
+
+# 4) download full size into assets/
+curl -fsSL -o assets/photo.jpg \
+  "https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2400"
+```
+
+Use the same `links` / `screenshot` / `text` commands on other stock sites;
+on Unsplash and Pixabay the grid is drawn by script, so `links` may return
+mostly search links — use `screenshot --full-page` to look or open the
+chosen photo page with `text`.
+
 4. **Scan candidates and shortlist 3–5** by eye. Judge each against the
    shot list: is the subject clear, is there a calm zone where the layout
    puts type, is the mood right? Open the photo page to check.
@@ -90,6 +118,12 @@ photos on Pexels are free to use; no attribution required.
 | 8 | 5392095 | Misty lake at dawn with forest reflection | stillness, retreat | https://www.pexels.com/photo/silhouette-of-trees-near-a-lake-5392095/ |
 | 9 | 40011581 | Open book on a wooden desk in warm light (portrait) | craft, reading, warm | https://www.pexels.com/photo/sunlit-open-book-on-wooden-desk-in-warm-light-40011581/ |
 | 10 | 41762784 | Study desk with books and warm lamp light | study, ideas, evening | https://www.pexels.com/photo/cozy-study-desk-with-books-and-warm-lighting-41762784/ |
+| 11 | 30182768 | White chess knight on a minimalist board | calm, strategy, minimal | https://www.pexels.com/photo/elegant-white-chess-knight-on-minimalist-board-30182768/ |
+| 12 | 41580825 | Black chess king and pawns in moody studio light | power, strategy, dramatic | https://www.pexels.com/photo/black-chess-king-and-pawns-in-moody-studio-setup-41580825/ |
+| 13 | 39079120 | Red wooden door on a white wall with a lantern | bold, choice, conceptual | https://www.pexels.com/photo/red-wooden-door-on-white-wall-with-lantern-39079120/ |
+| 14 | 19249005 | Silhouette of a man in a suit on a city street | solitude, city, urban | https://www.pexels.com/photo/back-view-of-a-man-standing-on-the-street-in-city-19249005/ |
+| 15 | 36424093 | City skyline at dusk reflected in calm water | calm, city, dusk | https://www.pexels.com/photo/city-skyline-at-dusk-reflected-in-calm-water-36424093/ |
+| 16 | 32531984 | Red door on a minimalist urban wall | minimal, vivid, doorway | https://www.pexels.com/photo/red-door-on-minimalist-urban-wall-32531984/ |
 
 Download URL pattern (use the id from the table):
 `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2400`

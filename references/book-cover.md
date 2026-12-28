@@ -49,8 +49,10 @@ Every layout is image-led. In order of preference:
 1. **The user's own image** (author photo, brand art, archival shot).
 2. **Search a free stock photo** — follow `covers/media.md` §1: write a
    shot list from the layout's calm zone, search 3–5 concrete queries with
-   the portrait filter, shortlist by eye (`covers/media-sheet.jpg`), check
-   licence + resolution, download full size into `assets/`.
+   the portrait filter — `blood-browser links "<search URL>" --json` lists
+   photo pages with descriptions (it ships with blood-pdf) — shortlist by
+   eye (`covers/media-sheet.jpg`), check licence + resolution, download
+   full size into `assets/`.
 3. **Generate it** — use the image-generation tool if you have one, with
    the prompts in `covers/media.md` §3. Ask for 2:3 portrait, no text, one
    calm negative zone for the title, limited palette.
