@@ -17,7 +17,9 @@ Templates and data are plain text; the engine and CLI stay fixed. Every
 substitution is HTML-escaped, missing keys fail loudly with the full list,
 and 13 tested templates plus a craft reference let an agent go from
 description to print-ready pages without inventing a design system each
-time.
+time. How this stacks up against the Python-based generators it replaces —
+speed, memory, footprint — is measured under
+[Benchmarks](#benchmarks) below.
 
 ![blood-pdf — 13 templates, 7 paper classes, one design system](video/blood-pdf-intro-poster.png)
 
@@ -133,6 +135,37 @@ Templates are starting points, not locked forms: agents may copy and adapt
 them per document, or render freeform HTML of their own. Rendered examples
 of every template are committed as `examples/<name>.pdf`.
 
+## Benchmarks
+
+The same 3-page report (the `financial-report/` design: header band, KPI
+cards, quarterly chart, statements, balances), rebuilt with each generator
+and judged from PNG renders. Warm median of 5 runs including process
+startup, Apple silicon, December 2026:
+
+| Generator | Compose (warm) | Memory | PDF size |
+|---|---|---|---|
+| **blood-pdf** (blood-browser) | **0.05s** | **31 MB** | 49 KB |
+| ReportLab (Python, imperative) | 0.09s | 35 MB | 8.5 KB |
+| PyMuPDF (Python, imperative) | 0.17s | 58 MB | 54 KB |
+| WeasyPrint (Python, HTML/CSS) | 0.38s | 103 MB | 26 KB |
+| Chromium via Playwright (Python driver) | 1.15s | 195 MB | 124 KB |
+
+(Typst, a non-Python baseline, ties blood-pdf on time at 0.05s.)
+
+On the shipped templates — same substituted HTML through both engines —
+`invoice` renders in 0.05s (blood-pdf) vs 0.33s (WeasyPrint) and `laporan`
+in 0.05s vs 0.43s, with page-1 output visually indistinguishable. The
+practical differences are footprint and loop speed: one checksum-verified
+24 MB binary plus a stdlib-only CLI, versus pip environments (Playwright's
+browser alone is ~380 MB), and about 5 seconds per 100 documents against
+~38 for WeasyPrint and ~115 for Chromium. The trade-offs are equally
+concrete: blood-browser files run larger than WeasyPrint's (font
+subsetting), and its CSS subset has no JavaScript or Grid — see
+[Known limitations](#known-limitations). Each Python tool keeps its niche:
+WeasyPrint for advanced paged media, ReportLab for the smallest files,
+PyMuPDF for post-processing (mind its AGPL/commercial dual license), and
+Chromium when a document genuinely needs the web platform.
+
 ## Skill reference library
 
 `SKILL.md` is the agent's operating manual; the repository ships the
@@ -180,9 +213,11 @@ identically everywhere. The README banner is drawn with
 
 ## Research
 
-v1 is the HTML-rendering path. The research behind that choice — six
-renderers benchmarked, three approaches prototyped as branches — lives in
-[`RESEARCH.md`](RESEARCH.md) and [`APPROACHES.md`](APPROACHES.md).
+v1 is the HTML-rendering path. The full study behind that choice — the
+six-renderer comparison this benchmark re-runs, plus the three prototyped
+approaches — lives in [`RESEARCH.md`](RESEARCH.md) and
+[`APPROACHES.md`](APPROACHES.md); the generator implementations behind the
+numbers are under [`financial-report/`](financial-report/).
 
 ## License
 
