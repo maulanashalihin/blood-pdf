@@ -1,55 +1,55 @@
-# Eksperimen: PDF writer murni Blood (`exp/blood-writer`)
+# Experiment: pure-Blood PDF writer (`exp/blood-writer`)
 
-Pendekatan: menulis generator PDF dari nol dalam Blood — content stream PDF
-dibangun sebagai byte string (rect `re/f`, teks `Tj` Helvetica Base-14,
-garis `m/l/S`), objek ditumpuk dengan xref table yang offset-nya dihitung
-dari panjang byte. Tanpa dependensi grafis apa pun; output ditulis dengan
-`std.sys.Fs.write`. Binary hasil build adalah satu file executable statis
-kecil khas Blood (pola fondasi-blood).
+Approach: write a PDF generator from scratch in Blood — PDF content streams
+built as byte strings (rects `re/f`, text `Tj` in Base-14 Helvetica, lines
+`m/l/S`), objects stacked with an xref table whose offsets are computed from
+byte lengths. No graphics dependency whatsoever; output is written with
+`std.sys.Fs.write`. The built binary is one small static executable,
+the Blood way (the fondasi-blood pattern).
 
-## Cara menjalankan
+## How to run
 
 ```bash
 cd prototype
 blood check
 blood build blood_pdf_writer.main -o blood-writer
-./blood-writer        # menulis output/laporan-keuangan-blood.pdf
+./blood-writer        # writes output/laporan-keuangan-blood.pdf
 ```
 
-## Hasil terukur (mesin ini)
+## Measured results (this machine)
 
-- 3 halaman A4, PDF 1.7, 18.055 byte (±18 KB) — **terkecil dari semua jalur**:
-  font Base-14 tidak di-embed dan stream sengaja tidak dikompresi di spike ini
-- Binary: 286 KB. Build pertama ±3,5 dtk (toolchain 0.0.25); runtime:
-  peluncuran pertama 0,45–1,11 dtk, run hangat ±0,01 dtk — composing tercepat
-  bersama Typst, tanpa proses interpreter sama sekali
-- Metadata terisi penuh dari generator: Title, Author, dan
+- 3 A4 pages, PDF 1.7, 18,055 bytes (±18 KB) — **the smallest of all paths**:
+  Base-14 fonts are not embedded and streams are deliberately uncompressed in this spike
+- Binary: 286 KB. First build ±3.5s (toolchain 0.0.25); runtime:
+  first launches 0.45–1.11s, warm runs ±0.01s — composing tied for fastest
+  with Typst, with no interpreter process at all
+- Metadata fully set by the generator: Title, Author, and
   `Producer: blood-pdf exp/blood-writer`
 
-## Temuan selama pembuatan
+## Findings during construction
 
-1. **Model kepemilikan Blood 0.0.25 mendikte gaya builder.** Sintaks `let mut`
-   sudah dihapus (lokal selalu mutable); buffer yang dimutasi adalah parameter
-   `move buf: Vec<u8>` yang dikembalikan lagi ke caller — pola ini yang
-   membuat 170+ call site harus ditulis `rect(b, …)` berantai. Checker-nya
-   komunikatif: setiap penolakan menyebut konvensi yang benar.
-2. **Estimasi lebar adalah titik lemah spike ini.** Wrap paragraf dilakukan
-   manual per baris di source, dan posisi lanjutan setelah teks bold memakai
-   estimasi lebar karakter (0,52–0,55 × size) — hasilnya gap antar-segmen
-   terlihat sedikit lebih lebar dari mesin lain. Produksi nyata butuh
-   metrik lebar glyph asli (dari Bediz `measureText` atau tabel AFM), bukan estimasi.
-3. **ASCII-only adalah batas nyata writer dari nol.** Teks dibatasi WinAnsi
-   (·/— diganti "-", bullet digambar sebagai persegi). Bahasa/script non-Latin
-   butuh font embedding + encoding UTF-16BE/ToUnicode yang belum ada di spike.
-4. **Kualitas visual dasar sudah setara tier atas** untuk laporan ini: tabel
-   accounting, kartu KPI, dan chart semuanya tajam sebagai vektor asli —
-   bukti PDF-from-scratch di Blood bukan ide gila, hanya belum punya layout engine.
+1. **Blood 0.0.25 ownership dictates the builder style.** `let mut` syntax was
+   removed (plain `let` is mutable until borrowed); a mutated buffer is a
+   `move buf: Vec<u8>` parameter returned to the caller — the pattern that made
+   170+ call sites read `rect(b, …)` in chains. The checker is communicative:
+   every rejection names the correct convention.
+2. **Estimated text width is this spike's weak point.** Paragraph wrapping is
+   manual per line in the source, and continuation offsets after bold leads use
+   estimated character widths (0.52–0.55 × size) — resulting in slightly wider
+   gaps than other engines. A production version needs real glyph-width metrics
+   (from Bediz `measureText` or AFM tables), not estimates.
+3. **ASCII-only is a real limit of writing from scratch.** Text is confined to
+   WinAnsi (·/— become "-", bullets drawn as squares). Non-Latin scripts need
+   font embedding + UTF-16BE/ToUnicode encoding that this spike does not have.
+4. **Baseline visual quality already rivals the top tier** for this report:
+   accounting tables, KPI cards, and charts are all sharp native vectors —
+   proof that a from-scratch PDF path in Blood is not crazy, just unfinished.
 
-## Penilaian singkat
+## Short assessment
 
-Jalur murni-Blood terbukti viable dan paling "Blood": binary 286 KB, runtime
-10 ms, file 18 KB. Utang utamanya adalah pekerjaan yang di jalur Bediz sudah
-selesai (text shaping, font embedding, measure teks) — jadi keputusan
-arsitekturalnya bukan "Blood atau bukan", melainkan "Blood di atas Bediz atau
-Blood menggambar sendiri". Spike ini membuktikan opsi kedua mungkin, bukan
-bahwa ia gratis.
+The pure-Blood path proves viable and is the most "Blood" of all: a 286 KB
+binary, 10 ms runtime, 18 KB output. Its main debt is the work other paths
+already finished (text shaping, font embedding, text measurement) — so the
+architectural decision is not "Blood or not", but "Blood on top of Bediz or
+Blood drawing alone". This spike proves the second option is possible,
+not that it is free.
