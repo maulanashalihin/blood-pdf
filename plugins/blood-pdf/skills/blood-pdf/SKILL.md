@@ -16,11 +16,11 @@ You execute setup yourself, non-interactively, and report the result.
 
 1. Download a release tarball and its checksum, and verify before extracting:
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.2
-   curl -fsSL -O $REL/blood-pdf-0.6.2.tar.gz -O $REL/blood-pdf-0.6.2.tar.gz.sha256
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.3
+   curl -fsSL -O $REL/blood-pdf-0.6.3.tar.gz -O $REL/blood-pdf-0.6.3.tar.gz.sha256
    # verify: recomputed sha256 must equal the first field of the .sha256 file;
    # on mismatch STOP and report — never install unverified bytes.
-   tar -xzf blood-pdf-0.6.2.tar.gz
+   tar -xzf blood-pdf-0.6.3.tar.gz
    ```
    (A pre-existing checkout of the repo is equivalent — use its `install.sh`.)
 2. Run the installer from the extracted directory: `./install.sh`.

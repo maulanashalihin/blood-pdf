@@ -6,16 +6,18 @@
   </picture>
 </p>
 
-Beautiful, fast, deterministic PDFs from HTML templates + JSON data — drawn
-by [`blood-browser`](https://github.com/context-dot-dev/blood-browser) 0.1.12,
-the Blood ecosystem's own headless browser (a single ±24 MB binary, no
+**The user describes the document; the AI agent does the rest.** blood-pdf
+renders HTML templates filled with plain JSON data into beautiful, fast,
+deterministic PDFs — drawn by
+[`blood-browser`](https://github.com/context-dot-dev/blood-browser) 0.1.12,
+the Blood ecosystem's own headless browser (a single ±24 MB binary; no
 Chrome, no Node, no Python graph).
 
-**The user describes the document; the AI agent does the rest.** Templates
-and data are plain text; the engine and CLI stay fixed. The research behind
-this choice — six renderers benchmarked, three approaches prototyped as
-branches — lives in `RESEARCH.md` and `APPROACHES.md`; v1 is the HTML path
-promoted to `main`.
+Templates and data are plain text; the engine and CLI stay fixed. Every
+substitution is HTML-escaped, missing keys fail loudly with the full list,
+and 13 tested templates plus a craft reference let an agent go from
+description to print-ready pages without inventing a design system each
+time.
 
 ![blood-pdf template gallery](gallery/overview.png)
 
@@ -35,11 +37,18 @@ graphics by Arteria; source and rebuild notes in [`video/`](video/README.md).*
 
 ## Installation
 
+Requirements: Python ≥3.9 (standard library only) on macOS, Linux, or
+Windows. `install.sh` downloads and verifies the rendering engine for you.
+
 Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any
 terminal agent):
 
 ```
-Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.2/SKILL.md and follow its Setup section exactly: download the v0.6.2 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
+Set up blood-pdf on this machine.
+Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.3/SKILL.md
+and follow its Setup section exactly: download the v0.6.3 release tarball,
+verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`.
+Report back only when the doctor checks pass.
 ```
 
 The agent executes every step itself — download, checksum verification,
@@ -53,8 +62,8 @@ blood-pdf again (the engine binary is kept).
 For developers working from a checkout, setup is one script:
 
 ```bash
-./install.sh            # installs CLI + templates + examples + gallery + references, ensures engine
-blood-pdf doctor        # verify any time
+./install.sh      # install CLI, templates, examples, gallery, references + engine
+blood-pdf doctor  # verify any time
 ```
 
 ### As an agent skill (Claude plugin / zip)
@@ -64,7 +73,7 @@ This repository is also packaged as an agent skill:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.2.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.3.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into
@@ -107,27 +116,31 @@ JSON and render again. Values are printed verbatim, so formatting
 
 ## Built-in templates
 
-| Template | Paper | For | Preview |
-|---|---|---|---|
-| `laporan` | A4 / Letter | Annual/periodic financial report: KPIs, income statement, segments, balance sheet, ratios, cash flow | [png](gallery/laporan.png) |
-| `report` | A4 | General business/project report: summary, metrics, findings, progress bars, next steps | [png](gallery/report.png) |
-| `proposal` | A4 | Project proposal: objectives, scope, Gantt timeline, investment, terms, signatures | [png](gallery/proposal.png) |
-| `invoice` | A4 / Letter | Invoice with line items, dark total panel, circular status stamp, payment instructions | [png](gallery/invoice.png) |
-| `quotation` | A4 | Price quotation: dark banner, red estimated-total panel, terms, acceptance lines | [png](gallery/quotation.png) |
-| `surat` | A4 / Letter | Formal letter with letterhead, serif body, signature block | [png](gallery/surat.png) |
-| `resume` | A4 | One-page CV/résumé with profile, experience, tinted sidebar | [png](gallery/resume.png) |
-| `slides` | 16:9 (338.7×190.5 mm) | Presentation deck: gradient title slide with arc art, one hero stat per slide | [png](gallery/slides.png) |
-| `buku` | A5 (148×210 mm) | Book: framed burgundy cover, chapters with drop caps and pull-quotes | [png](gallery/buku.png) |
-| `certificate` | A4 landscape | Certificate: burgundy frame, cream paper, seal, signature lines | [png](gallery/certificate.png) |
-| `menu` | A4 | Restaurant/café menu: cream sheet, serif title, dotted leaders, red prices | [png](gallery/menu.png) |
-| `newsletter` | A4 | Two-page editorial newsletter: newspaper masthead, dark quote sidebar, stories | [png](gallery/newsletter.png) |
-| `poster` | A3 (297×420 mm) | Event poster: 88pt title, ruled info rows, speakers, outline watermark | [png](gallery/poster.png) |
+Template names link to their rendered preview; every template also ships a
+JSON example in [`examples/`](examples/INDEX.md).
+
+| Template | Paper | For |
+|---|---|---|
+| [`laporan`](gallery/laporan.png) | A4 / Letter | Financial report: KPIs, income statement, segments, ratios, cash flow |
+| [`report`](gallery/report.png) | A4 | Project or business report: summary, metrics, findings, next steps |
+| [`proposal`](gallery/proposal.png) | A4 | Proposal: objectives, scope, Gantt timeline, investment, signatures |
+| [`invoice`](gallery/invoice.png) | A4 / Letter | Invoice: line items, dark total panel, status stamp, payment notes |
+| [`quotation`](gallery/quotation.png) | A4 | Quotation: dark banner, red total panel, terms, acceptance lines |
+| [`surat`](gallery/surat.png) | A4 / Letter | Formal letter: letterhead, serif body, signature block |
+| [`resume`](gallery/resume.png) | A4 | One-page CV: profile, experience, tinted sidebar |
+| [`slides`](gallery/slides.png) | 16:9 | Deck: gradient title with arc art, one hero stat per slide |
+| [`buku`](gallery/buku.png) | A5 | Book: framed burgundy cover, drop caps, pull-quotes |
+| [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: burgundy frame, cream paper, seal, signature lines |
+| [`menu`](gallery/menu.png) | A4 | Restaurant or café menu: cream sheet, serif title, dotted leaders, red prices |
+| [`newsletter`](gallery/newsletter.png) | A4 | Two-page editorial newsletter: masthead, quote sidebar, stories |
+| [`poster`](gallery/poster.png) | A3 | Event poster: 88pt title, ruled rows, speakers, outline watermark |
 
 Each template declares its default paper via a `<!-- blood-pdf:paper … -->`
-hint; `--paper` overrides it. Paper sizes follow the standards in
-`AGENTS.md`: document templates render on A4 by default (Letter verified on
-`laporan`, `invoice`, `surat`), `slides` on 16:9, `buku` on A5,
-`certificate` on A4 landscape, and `poster` on A3.
+hint; `--paper` overrides it (a preset or explicit CSS dimensions). Paper
+sizes follow the standards in `AGENTS.md`: document templates render on A4 by
+default (Letter verified on `laporan`, `invoice`, `surat`), `slides` on
+16:9 (338.7×190.5 mm), `buku` on A5 (148×210 mm), `certificate` on A4
+landscape, and `poster` on A3 (297×420 mm).
 
 Templates are starting points, not locked forms: agents may copy and adapt
 them per document, or render freeform HTML of their own. Rendered examples
@@ -177,6 +190,12 @@ identically everywhere. The README banner is drawn with
 - **v2:** the Bediz Canvas engine (`exp/canvas-bediz`) as the precision
   backend (native vectors, annotations, PDF/A), sharing the same layout core.
 - More templates and richer data binding, driven by real usage.
+
+## Research
+
+v1 is the HTML-rendering path. The research behind that choice — six
+renderers benchmarked, three approaches prototyped as branches — lives in
+[`RESEARCH.md`](RESEARCH.md) and [`APPROACHES.md`](APPROACHES.md).
 
 ## License
 

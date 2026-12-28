@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.2 — 2026-12-28
+## 0.6.3 — 2026-12-28
 
 - **Intro video:** 44.9-second 1080p30 English film at
   `video/blood-pdf-intro.mp4` (+ poster). Shows the logo, 13-template wall,
