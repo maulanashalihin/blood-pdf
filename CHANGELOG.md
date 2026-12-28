@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.7.0 — 2026-12-29
+
+- **All 13 templates redesigned with distinct art directions — no house
+  template.** Each document now looks made for its genre instead of sharing
+  one ink + blood-red kit:
+  - `poster` rebuilt as an editorial/Swiss data poster (paper ground,
+    oversized Helvetica title, bespoke SVG data-bar band, hairline info
+    grid, flat ink footer).
+  - `slides` rebuilt as a narrative 6-slide deck with six different
+    layouts: dark cover, serif statement + metric ledger, horizontal bar
+    chart, comparison table, full-bleed quote, closing priorities.
+  - `certificate` letterpress composition with guilloche rosette + monogram
+    seal; `resume` monochrome editorial CV; `menu` bistro typographic menu
+    (no dotted leaders/red prices); `surat` ink-only classic letterhead.
+  - `invoice` and `quotation` quiet accountancy stationery (ruled totals,
+    plain status — no PAID stamp/payment contradiction, no banner/panel);
+    `report` editorial management memo; `laporan` pine-green editorial
+    annual report; `proposal` consulting proposal with navy hero panel;
+    `newsletter` journal with cover story + real page-2 dispatches.
+- **Book interior skill** (from `464f960`): `references/book-interior.md`
+  playbook + `references/interiors/01-novel-front.html` /
+  `01-novel-body.html` (front matter, flowing prose, quiet chapter openers,
+  running heads/folios, TOC two-pass); `buku` interior rebuilt as book
+  prose (no slide-card chapters).
+- **Skill guidance rewritten against template/AI slop:** `references/craft.md`
+  (art directions, anti-slop blocking rules, updated tables/charts/genre
+  expectations), `references/review.md` (slop blocking + updated rubric),
+  `SKILL.md`, `document-types.md`, `techniques/INDEX.md`, `examples/INDEX.md`,
+  README, gallery overview and `scripts/build_gallery.py`.
+- Example schemas updated for `slides` (6 narrative sections), `newsletter`
+  (`stories_label`, `stories[].body`), `certificate` (`issuer.monogram`) and
+  `poster` (`event.host`, no watermark). Engine stays pinned at
+  `blood-browser 0.1.12`; Blood toolchain `0.0.25`.
 ## 0.6.9 — 2026-12-29
 
 - **Book-cover studio in the skill.** New `references/book-cover.md`
