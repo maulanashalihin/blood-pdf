@@ -1,73 +1,82 @@
 # Cover art shelf
 
 Artwork is what separates an industry-standard cover from a typographic
-exercise. Get it from one of these three places, in this order:
+exercise. Get it from one of these places, in this order:
 
 1. **The user's own image** (author photo, brand art, archival shot).
-2. **Generate it** if you have an image-generation tool.
-3. **Free stock photo** from the shelf below.
+2. **Search a free stock photo** — workflow and shelf below.
+3. **Generate it** if you have an image-generation tool.
+4. **Procedural art** (CSS/SVG/script) as the last resort.
 
 Never use watermarked previews, brand logos, celebrities, or invented
-URLs. Record the source (prompt or Pexels photo id + URL) in the
+URLs. Record the source (prompt, or stock site + photo id/URL) in the
 delivery message.
 
-## 1. Generate the art
+## 1. Find a photo (search workflow)
 
-Ask for **2:3 portrait artwork, no text, no letters, no watermark, one
-calm negative zone for a title** (top third, left half, or bottom band),
-and a limited palette that matches the cover layout. Save to
-`assets/art.jpg` and inspect it: faces, hands, and lettering artifacts
-are the usual giveaways — regenerate or pick another direction if it
-fails.
+Do this instead of waiting for a photo to appear on the shelf.
 
-Five proven directions (swap the subject, keep the structure):
+1. **Write the shot list from the cover brief.** One line: subject +
+   setting + light/mood + where the title will sit. Decide the layout
+   first, because it dictates the calm zone:
+   - top zone → 01 Title Zone, 04 Top Art Band, 05 Gallery Plate;
+   - bottom zone → 02 Scrim, 03 Ink Band;
+   - centered → 06 Arch.
+   Example: *"person in a dark suit, seen from behind, floor-to-ceiling
+   window, city skyline at dusk, calm cream space at the top."*
+2. **Turn it into 3–5 concrete queries.** Nouns first, mood second, no
+   punctuation: `businessman window city night`, `man suit looking at
+   skyline`, `executive silhouette office window`, `quiet confidence
+   portrait`, `red door cream wall`. Vary the nouns (job title vs. object
+   vs. place) when a query returns nothing good.
+3. **Search portrait-first.** Use the site's own search or your web-search
+   tool, with a portrait filter:
 
-**Editorial illustration (the "Title Zone" / 05 look)**
-> Vertical book cover artwork, no text, no letters, no watermark. Modern
-> editorial illustration with flat shapes and subtle paper grain: a
-> confident figure in an impeccably tailored dark suit seen from behind,
-> standing at a floor-to-ceiling office window overlooking a city skyline
-> at dusk. Deep ink and warm cream palette with one blood-red accent.
-> Large quiet cream negative space in the upper half reserved for a
-> book title. Restrained, New Yorker / Penguin editorial style.
+   | Site | Search URL pattern | Portrait filter |
+   |---|---|---|
+   | Pexels | `https://www.pexels.com/search/<query>/` | `?orientation=portrait` |
+   | Unsplash | `https://unsplash.com/s/photos/<query>` | `?orientation=portrait` |
+   | Pixabay | `https://pixabay.com/images/search/<query>/` | `?orientation=vertical` |
+   | Openverse | `https://openverse.org/search/image?q=<query>` | filter "Tall" |
 
-**Still life (business / ideas / 07–08 look)**
-> Vertical book cover photography artwork, no text, no letters, no
-> watermark. High-end minimalist still life: a polished brass chess king
-> beside a folded cream silk pocket square on deep oxblood leather,
-> dramatic soft side light, rich shadows, warm film grain. Large empty
-> burgundy negative space at the top for a book title. Luxury business
-> book aesthetic, medium format look.
+4. **Scan candidates and shortlist 3–5** by eye. Judge each against the
+   shot list: is the subject clear, is there a calm zone where the layout
+   puts type, is the mood right? Open the photo page to check.
+5. **Check before download:**
+   - **Licence** on the photo page: free for commercial use, and whether
+     attribution is required (CC BY needs a credit; skip if you cannot
+     print one unless the user agrees).
+   - **No** brand logos, watermarks, signatures, celebrities, or a
+     recognisable person who is not the author.
+   - **Resolution:** at least 1200×1800 px for an A5 PDF; 1748×2480 px
+     (300 dpi) when the cover will be printed. Check the page's stated
+     dimensions, not the preview thumbnail.
+6. **Download full size into `assets/`**, never hotlink:
 
-**Conceptual space (literary / 06 / 10 look)**
-> Vertical conceptual book cover artwork, no text, no letters, no
-> watermark. Surreal minimalist photograph: a single tall vermilion red
-> doorway standing alone in a warm cream space, soft long shadow, a dark
-> tailored coat on a hook inside the doorway. Generous negative space on
-> the left side for a book title, subtle film grain. Quiet, confident,
-> contemporary literary cover art.
+   ```bash
+   # Pexels — the <id> is the number in the photo page URL
+   curl -fsSL -o assets/photo.jpg \
+     "https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2400"
+   ```
 
-**Duotone portrait (memoir / 05 / 06 look)**
-> Vertical book cover portrait, no text, no watermark. Editorial
-> low-key photograph of a person in a tailored suit looking slightly
-> away, rendered as a two-colour duotone (deep ink shadows, warm cream
-> highlights), strong rim light, clean dark background, calm space at
-> the top for a title. Magazine cover quality, 85 mm lens feel.
+   On Unsplash/Pixabay use their download button (or the download URL on
+   the photo page). Verify the file is an image of the expected size
+   (`file assets/photo.jpg` or open it).
+7. **Record the source** — site, photo page URL, photo id, licence — for
+   your delivery message. Never present a stock person as the author.
+8. **If nothing fits after two sites:** change queries (mood/object, not
+   job title), then generate the art (§3), then ask the user for their
+   photo. Do not settle for a weak photo just to finish.
 
-**Atmospheric landscape / architecture (08 / 10 look)**
-> Vertical book cover photograph, no text, no watermark. A quiet river
-> bending through a stone city at dawn, mist over the water, muted ink
-> and cream palette with a single warm red light reflecting on the
-> surface; generous empty sky at the top for a title. Calm, cinematic,
-> medium format quality.
+Video footage is for motion pieces, not print covers. If footage is the
+only asset, pause on a clean frame, save it as a still (at least 1080p),
+and treat it like any other photo.
 
-## 2. Stock photo shelf (Pexels — free to use)
+## 2. Stock photo shelf (Pexels — ready to use)
 
-Look at [media-sheet.jpg](media-sheet.jpg) and pick by eye. Download the
-full-size file with `curl -o assets/photo.jpg "<download URL>"` (replace
-`w=900` with `w=2400`), keep the source URL in your notes. All photos on
-Pexels are free to use; no attribution required, but never present a
-stock person as the author.
+Look at [media-sheet.jpg](media-sheet.jpg) and pick by eye. Download with
+the command above (`w=2400`), keep the source URL in your notes. All
+photos on Pexels are free to use; no attribution required.
 
 | # | Photo | Shows | Mood | Source |
 |---|---|---|---|---|
@@ -87,8 +96,8 @@ Download URL pattern (use the id from the table):
 
 ## Other free stock sources
 
-When the Pexels shelf has nothing that fits, these are worth a look. Always
-check the licence on the photo's page before use; record the source URL.
+When Pexels has nothing that fits, these are worth a look. Always check
+the licence on the photo's page before use; record the source URL.
 
 | Source | Licence | Good for | Notes |
 |---|---|---|---|
@@ -106,7 +115,57 @@ unless the user agrees to print the credit, and never use watermarked
 previews from any stock site. For an author portrait, use the author's
 own photograph — never a stock face.
 
-## 3. Procedural art (no photo or generator)
+## 3. Generate the art
+
+Ask for **2:3 portrait artwork, no text, no letters, no watermark, one
+calm negative zone for a title** (top third, left half, or bottom band),
+and a limited palette that matches the cover layout. Save to
+`assets/art.jpg` and inspect it: faces, hands, and lettering artifacts
+are the usual giveaways — regenerate or pick another direction if it
+fails.
+
+Five proven directions (swap the subject, keep the structure):
+
+**Editorial illustration (the "Title Zone" / layout 01 look)**
+> Vertical book cover artwork, no text, no letters, no watermark. Modern
+> editorial illustration with flat shapes and subtle paper grain: a
+> confident figure in an impeccably tailored dark suit seen from behind,
+> standing at a floor-to-ceiling office window overlooking a city skyline
+> at dusk. Deep ink and warm cream palette with one blood-red accent.
+> Large quiet cream negative space in the upper half reserved for a
+> book title. Restrained, New Yorker / Penguin editorial style.
+
+**Still life (business / ideas / layouts 03–04)**
+> Vertical book cover photography artwork, no text, no letters, no
+> watermark. High-end minimalist still life: a polished brass chess king
+> beside a folded cream silk pocket square on deep oxblood leather,
+> dramatic soft side light, rich shadows, warm film grain. Large empty
+> burgundy negative space at the top for a book title. Luxury business
+> book aesthetic, medium format look.
+
+**Conceptual space (literary / layouts 02, 06)**
+> Vertical conceptual book cover artwork, no text, no letters, no
+> watermark. Surreal minimalist photograph: a single tall vermilion red
+> doorway standing alone in a warm cream space, soft long shadow, a dark
+> tailored coat on a hook inside the doorway. Generous negative space on
+> the left side for a book title, subtle film grain. Quiet, confident,
+> contemporary literary cover art.
+
+**Duotone portrait (memoir / layouts 01, 02)**
+> Vertical book cover portrait, no text, no watermark. Editorial
+> low-key photograph of a person in a tailored suit looking slightly
+> away, rendered as a two-colour duotone (deep ink shadows, warm cream
+> highlights), strong rim light, clean dark background, calm space at
+> the top for a title. Magazine cover quality, 85 mm lens feel.
+
+**Atmospheric landscape / architecture (layouts 04, 06)**
+> Vertical book cover photograph, no text, no watermark. A quiet river
+> bending through a stone city at dawn, mist over the water, muted ink
+> and cream palette with a single warm red light reflecting on the
+> surface; generous empty sky at the top for a title. Calm, cinematic,
+> medium format quality.
+
+## 4. Procedural art (no photo, no generator)
 
 If neither a photo nor an image generator is available, draw an abstract
 artwork in CSS/SVG (discs, arcs, bands, a giant numeral, grain) and use
@@ -116,11 +175,13 @@ too; save the result in `assets/` like any other art.
 
 ## Art rules (all sources)
 
-- 2:3 portrait (e.g. 832×1248 or 1664×2496); never a small or heavily
-  compressed file.
+- 2:3 portrait. At least **1200×1800 px** for an A5 PDF; **1748×2480 px**
+  (300 dpi at A5) for print. Never a small or heavily compressed file.
+  (The sample art in `assets/` is 832×1248 — screen proof only; replace
+  or upscale it for print.)
 - One clear subject and **one calm zone** where the layout puts type.
 - No text in the art — typography is HTML.
 - No busy detail under a title; no low-contrast text on a busy photo.
 - Palette: at most 2 dominant colours + 1 accent, matching the layout.
-- Use the art at proper aspect: `background-size: cover` plus a chosen
-  `background-position`; verify nothing important is cropped.
+- Use the art at the proper aspect: `background-size: cover` plus a
+  chosen `background-position`; verify nothing important is cropped.

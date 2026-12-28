@@ -47,16 +47,18 @@ blend three.
 Every layout is image-led. In order of preference:
 
 1. **The user's own image** (author photo, brand art, archival shot).
-2. **Generate it** — use the image-generation tool if you have one, with
-   the prompts in `covers/media.md`. Ask for 2:3 portrait, no text, one
+2. **Search a free stock photo** — follow `covers/media.md` §1: write a
+   shot list from the layout's calm zone, search 3–5 concrete queries with
+   the portrait filter, shortlist by eye (`covers/media-sheet.jpg`), check
+   licence + resolution, download full size into `assets/`.
+3. **Generate it** — use the image-generation tool if you have one, with
+   the prompts in `covers/media.md` §3. Ask for 2:3 portrait, no text, one
    calm negative zone for the title, limited palette.
-3. **Stock photo** — pick by eye on `covers/media-sheet.jpg`, download at
-   `w=2400` into `assets/` (URLs in `covers/media.md`).
 4. No image generator, no suitable stock, and the user has no art: say so
    and ask for their image. Do not ship a bare typographic box or a fake
    image placeholder — that is not an industry-grade cover.
 
-Save the art in `assets/`. Inspect it before building: faces/hands/lettering
+Resolution: at least 1200×1800 px for an A5 PDF, 1748×2480 px (300 dpi) for print. Save the art in `assets/`. Inspect it before building: faces/hands/lettering
 artifacts (if generated), busy detail under the text zone, and whether a
 crop keeps the subject and the calm zone.
 

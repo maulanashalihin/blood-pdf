@@ -31,7 +31,8 @@ busy at the top. The built-in `buku` cover is layout 01.
 3. Put the book's art in `assets/` and change the CSS
    `url("assets/…")` to that file; tune `background-position` so the
    subject sits where the layout expects and the title zone stays calm.
-   The art should be 2:3 portrait, ≥ 832×1248 px (2K is better).
+   The art must be 2:3 portrait, at least 1200×1800 px for A5 (1748×2480
+   px, 300 dpi, for print).
 4. Fill the placeholders (`blood-pdf render cover.html --data data.json
    -o cover.pdf`).
 5. Adjust palette and title size to the book: see `../book-cover.md`,
