@@ -41,8 +41,8 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    macOS/Linux (bash):
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.7.0
-   ASSET=blood-pdf-0.7.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.8.0
+   ASSET=blood-pdf-0.8.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
    WORK="$(mktemp -d)"
    curl -fsSL -o "$WORK/$ASSET" "$REL/$ASSET"
    curl -fsSL -o "$WORK/$ASSET.sha256" "$REL/$ASSET.sha256"
@@ -68,9 +68,9 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    Windows (PowerShell):
    ```powershell
-   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.7.0"
+   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.8.0"
    $work = Join-Path $env:TEMP "blood-pdf-setup"; New-Item -ItemType Directory -Force $work | Out-Null
-   $asset = "blood-pdf-0.7.0-windows-x64.tar.gz"
+   $asset = "blood-pdf-0.8.0-windows-x64.tar.gz"
    Invoke-WebRequest "$rel/$asset" -OutFile "$work\$asset"
    Invoke-WebRequest "$rel/$asset.sha256" -OutFile "$work\$asset.sha256"
    $want = ((Get-Content "$work\$asset.sha256") -split '\s+')[0]

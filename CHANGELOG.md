@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.8.0 — 2026-12-29
+
+- **Template names are now English** (breaking rename, no aliases):
+  `laporan` → `financial-report`, `surat` → `letter`, `buku` → `book`;
+  asset `templates/assets/buku-cover.webp` → `book-cover.webp`. Template
+  files, examples, gallery previews, CLI descriptions, CI workflows,
+  scripts and documentation updated together. Use `blood-pdf templates`
+  for the current list.
+- **Template resolver fix:** bare template names now resolve only in the
+  template directories, so `blood-pdf render financial-report` can no
+  longer collide with a local `financial-report/` folder in the current
+  working directory; explicit paths (`*.html` or paths with a separator)
+  still resolve from the working directory.
+- **Interior sample/docs localized:** the English novella sample in
+  `references/interiors/` now uses `Chapter 1` / `Chapter 2` labels
+  (was `Bab 01/02`); sheet regenerated. Engine stays pinned at
+  `blood-browser 0.1.12`; Blood toolchain `0.0.25`.
 ## 0.7.0 — 2026-12-29
 
 - **All 13 templates redesigned with distinct art directions — no house
