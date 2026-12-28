@@ -1,26 +1,27 @@
 {
   "company": {
     "name": "PT Arus Nusantara Tbk",
-    "address": "Jl. Sudirman Kav. 52-53, Jakarta Selatan 12190",
+    "address": "Jl. Sudirman Kav. 52-53, South Jakarta 12190",
     "contact": "(021) 555-0100 · hello@arus.example"
   },
-  "to_name": "Pimpinan PT Cakra Logistik Indonesia",
+  "to_name": "Chief Executive, PT Cakra Logistik Indonesia",
   "to_address": "Jl. MT Haryono No. 88, Bekasi 17141",
   "letter": {
     "number": "014/DIR/XII/2026",
-    "date": "Jakarta, 28 Desember 2026",
-    "subject": "Konfirmasi Penyelesaian Proyek Integrasi API",
-    "attachment": "Berita Acara Serah Terima (1 berkas)"
+    "date": "Jakarta, 28 December 2026",
+    "subject": "Confirmation of API Integration Project Completion",
+    "attachment": "Handover Report (1 attachment)"
   },
   "body": [
-    "Dengan hormat, kami menginformasikan bahwa proyek integrasi API antara sistem PT Arus Nusantara Tbk dan PT Cakra Logistik Indonesia telah selesai dilaksanakan sesuai dengan ruang lingkup yang disepakati dalam Perjanjian No. 088/PKS/X/2026.",
-    "Berdasarkan hasil uji penerimaan yang dilakukan bersama pada 18–20 Desember 2026, seluruh modul yang diserahkan berfungsi sesuai spesifikasi. Berita acara serah terima kami lampirkan bersama surat ini untuk dapat ditandatangani dan dikembalikan kepada kami.",
-    "Kami menyampaikan apresiasi atas kerja sama yang terjalin selama proses pengerjaan. Apabila terdapat hal yang perlu didiskusikan lebih lanjut, tim kami siap mengadakan pertemuan pada minggu pertama Januari 2027.",
-    "Demikian surat ini kami sampaikan. Atas perhatian dan kerja samanya, kami mengucapkan terima kasih."
+    "Dear Sir/Madam,",
+    "We are pleased to inform you that the API integration project between PT Arus Nusantara Tbk and PT Cakra Logistik Indonesia has been completed in accordance with the scope agreed in Agreement No. 088/PKS/X/2026.",
+    "Based on the joint acceptance testing conducted on 18–20 December 2026, all delivered modules function according to specification. The handover report is attached to this letter for your signature and return to us at your convenience.",
+    "We appreciate the cooperation throughout the project. Should you wish to discuss further steps, our team is available for a meeting in the first week of January 2027.",
+    "Thank you for your kind attention and cooperation."
   ],
   "closing": {
-    "text": "Hormat kami,",
+    "text": "Sincerely,",
     "signer_name": "Ratna Prameswari",
-    "signer_title": "Direktur Operasi"
+    "signer_title": "Chief Operating Officer"
   }
 }

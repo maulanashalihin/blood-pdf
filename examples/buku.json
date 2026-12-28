@@ -1,36 +1,36 @@
 {
   "book": {
-    "title": "Jejak Arus",
-    "subtitle": "Catatan tentang data, sungai, dan kota yang tumbuh",
+    "title": "Traces of the Current",
+    "subtitle": "Notes on data, rivers, and a growing city",
     "author": "Ratna Prameswari",
-    "publisher": "Penerbit Nusantara"
+    "publisher": "Nusantara Publishers"
   },
   "chapters": [
     {
-      "number": "Bab 1",
-      "title": "Sungai di Bawah Kota",
+      "number": "Chapter 1",
+      "title": "The River Beneath the City",
       "paragraphs": [
-        "Setiap kota memiliki sungai yang tidak dituliskan dalam peta resminya. Di Jakarta, aliran itu mengalir di bawah jalan layang dan gedung-gedung perkantoran, membawa serta ingatan tentang kampung-kampung yang pernah berdiri di bantaran kali. Airnya keruh, tetapi arusnya tidak pernah berbohong: ia selalu menuju tempat yang paling rendah, tempat yang paling terlupakan.",
-        "Para pemeta menyebutnya data yang hilang. Padahal justru di sanalah kehidupan kota yang sesungguhnya berlangsung — warung yang dibuka sebelum subuh, anak-anak yang berangkat sekolah dengan sepatu digantung di leher, dan para pedagang yang membaca cuaca dari warna langit lebih cepat daripada layar mana pun.",
-        "Buku ini adalah upaya mencatat aliran tersebut sebelum ia benar-benar tertutup beton. Ia bukan laporan teknis, melainkan kumpulan pengamatan dari perjalanan menyusuri bantaran kali selama satu musim hujan, dari hulu di pegunungan hingga muara yang bertemu laut."
+        "Every city has a river that its official maps do not record. In Jakarta, that current flows beneath flyovers and office towers, carrying memories of the villages that once stood on the riverbanks. Its water is murky, but its current never lies: it always runs toward the lowest place, the most forgotten place.",
+        "Cartographers call it missing data. Yet it is precisely there that the city's real life takes place — food stalls opening before dawn, children cycling to school with their shoes hung around their necks, and traders who read the weather from the color of the sky faster than any screen.",
+        "This book attempts to record that current before it is sealed under concrete. It is not a technical report, but a collection of observations from a journey along the riverbank through one rainy season, from the upstream hills to the estuary where the river meets the sea."
       ]
     },
     {
-      "number": "Bab 2",
-      "title": "Musim Hujan Pertama",
+      "number": "Chapter 2",
+      "title": "The First Rainy Season",
       "paragraphs": [
-        "Hujan pertama selalu datang dengan cara yang sama: angin yang berubah arah, bau tanah basah yang naik dari selokan, dan langit yang menggantung lebih rendah dari biasanya. Bagi warga bantaran, isyarat itu cukup. Mereka tahu persis barang mana yang harus dipindahkan ke para-para, dan anak mana yang harus dijemput lebih awal dari sekolah.",
-        "Di musim itulah kota memperlihatkan wataknya yang asli. Gotong royong bukan lagi slogan di spanduk kelurahan, melainkan jadwal yang hidup: siapa membawa pompa, siapa menjaga pintu air, siapa memasak untuk pos pengungsian. Teknologi tercanggih di musim hujan adalah ember dan tali rafia.",
-        "Kami mencatat semuanya dalam buku catatan yang selalu basah di tepinya. Halaman-halamannya kini menjadi arsip yang tidak resmi, tetapi justru karena itu ia jujur — tidak ada angka yang dibulatkan, tidak ada sungai yang diluruskan paksa di atas kertas."
+        "The first rain always arrives the same way: a shifting wind, the smell of wet earth rising from the drains, and a sky hanging lower than usual. For riverbank residents, that signal is enough. They know exactly which belongings to move onto shelves, and which children to pick up from school earlier than usual.",
+        "It is in that season that the city shows its true character. Mutual aid stops being a slogan on a village banner and becomes a living schedule: who brings the pump, who guards the sluice gate, who cooks for the evacuation post. The most advanced flood-season technology is a bucket and a length of raffia rope.",
+        "We recorded everything in a notebook whose edges were always damp. Its pages are now an unofficial archive, and precisely for that reason honest — no figure rounded, no river forcibly straightened on paper."
       ]
     },
     {
-      "number": "Bab 3",
-      "title": "Apa yang Ditinggalkan Air",
+      "number": "Chapter 3",
+      "title": "What the Water Leaves Behind",
       "paragraphs": [
-        "Setelah banjir surut, kota selalu menyisakan dua hal: lumpur dan pelajaran. Lumpur dibersihkan dalam hitungan hari, sedangkan pelajaran sering tertunda bertahun-tahun. Jalan yang sama tergenang dengan cara yang sama, dan kami semua berpura-pura terkejut untuk kesekian kalinya.",
-        "Namun ada juga yang berubah. Di beberapa titik, warga mulai menanam vetiver di tepi kali, membuat sumur resapan dari ban bekas, dan memetakan sendiri titik-titik genangan dengan penanda cat sederhana. Perubahan kecil itu tidak masuk berita, tetapi ia bertahan lebih lama daripada proyek-proyek besar yang diresmikan dengan gunting pita.",
-        "Air pada akhirnya selalu menemukan jalannya pulang. Tugas kita hanya memutuskan apakah ia pulang sebagai musibah yang berulang, atau sebagai guru yang akhirnya didengarkan."
+        "After the flood recedes, a city always leaves two things: mud and lessons. Mud is cleaned within days; lessons are often postponed for years. The same road floods the same way, and we all pretend to be surprised once again.",
+        "Yet some things do change. In a few places, residents have begun planting vetiver along the banks, building recharge wells from old tires, and mapping flood points themselves with simple paint markers. Those small changes never make the news, but they outlast the ribbon-cutting megaprojects.",
+        "In the end, water always finds its way home. Our only choice is whether it returns as a recurring disaster, or as a teacher finally listened to."
       ]
     }
   ]

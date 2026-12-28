@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>{{letter.subject}} — {{company.name}}</title>
@@ -7,7 +7,7 @@
   @page {
     margin: 18mm 20mm 18mm 20mm;
     @bottom-center {
-      content: "{{company.name}} · {{letter.number}} · Halaman " counter(page) " dari " counter(pages);
+      content: "{{company.name}} · {{letter.number}} · Page " counter(page) " of " counter(pages);
       font-family: "Helvetica Neue", Arial, sans-serif;
       font-size: 8pt;
       color: #8a6a6f;
@@ -60,17 +60,16 @@
 </div>
 
 <div class="head-meta">
-  <div class="left num">Nomor: <b>{{letter.number}}</b></div>
+  <div class="left num">Ref.: <b>{{letter.number}}</b></div>
   <div class="right">{{letter.date}}</div>
 </div>
 
 <div class="to-block">
-  Kepada Yth.<br>
   <span class="who">{{to_name}}</span><br>
   {{to_address}}
 </div>
 
-<div class="subject">Perihal: {{letter.subject}}</div>
+<div class="subject">Re: {{letter.subject}}</div>
 
 {{#each body}}<p class="body">{{.}}</p>{{/each}}
 
@@ -80,7 +79,7 @@
   <div class="title">{{closing.signer_title}}</div>
 </div>
 
-<div class="attachment">Lampiran: {{letter.attachment}}</div>
+<div class="attachment">Attachment: {{letter.attachment}}</div>
 
 </body>
 </html>

@@ -1,44 +1,44 @@
 {
   "company": { "name": "PT Arus Nusantara Tbk" },
-  "deck": { "title": "Laporan Kinerja 2026" },
+  "deck": { "title": "2026 Performance Report" },
   "slides": [
     {
       "slide_class": "title-slide",
       "kicker": "",
-      "heading": "Laporan Kinerja 2026",
-      "lead": "Pertumbuhan pendapatan, profitabilitas, dan posisi kas yang menguat sepanjang tahun buku.",
+      "heading": "2026 Performance Report",
+      "lead": "Growth in revenue, profitability, and cash position throughout the fiscal year.",
       "bullets": [],
-      "meta": "PT Arus Nusantara Tbk · Desember 2026",
+      "meta": "PT Arus Nusantara Tbk · December 2026",
       "stat_value": "",
       "stat_label": ""
     },
     {
       "slide_class": "",
-      "kicker": "Sorotan",
-      "heading": "Pendapatan tumbuh 18,6%",
-      "lead": "Pertumbuhan ditopang ekspansi pelanggan enterprise di segmen Cloud & Data.",
+      "kicker": "Highlights",
+      "heading": "Revenue grew 18.6%",
+      "lead": "Growth was driven by enterprise expansion in the Cloud & Data segment.",
       "bullets": [
-        "Segmen Cloud & Data naik 24% secara tahunan",
-        "Margin kotor membaik ke 37,0% berkat efisiensi infrastruktur",
-        "Posisi kas Rp1.142 miliar setelah belanja modal Rp398 miliar"
+        "Cloud & Data segment up 24% year over year",
+        "Gross margin improved to 37.0% on infrastructure efficiency",
+        "Cash position of IDR 1,142 billion after IDR 398 billion of capex"
       ],
       "meta": "",
-      "stat_value": "+18,6%",
-      "stat_label": "pertumbuhan pendapatan yoy"
+      "stat_value": "+18.6%",
+      "stat_label": "revenue growth yoy"
     },
     {
       "slide_class": "",
-      "kicker": "Segmen",
-      "heading": "Cloud & Data Mendominasi",
-      "lead": "Hampir separuh pendapatan berasal dari segmen Cloud & Data.",
+      "kicker": "Segments",
+      "heading": "Cloud & Data Leads",
+      "lead": "Nearly half of revenue comes from the Cloud & Data segment.",
       "bullets": [
-        "Cloud & Data: Rp1.820 miliar (42,5%)",
-        "Perangkat Lunak: Rp1.310 miliar (30,6%)",
-        "Jasa Profesional dan lainnya: Rp1.150 miliar"
+        "Cloud & Data: IDR 1,820 billion (42.5%)",
+        "Software: IDR 1,310 billion (30.6%)",
+        "Professional services and other: IDR 1,150 billion"
       ],
       "meta": "",
-      "stat_value": "42,5%",
-      "stat_label": "kontribusi segmen Cloud & Data"
+      "stat_value": "42.5%",
+      "stat_label": "Cloud & Data share of revenue"
     }
   ]
 }

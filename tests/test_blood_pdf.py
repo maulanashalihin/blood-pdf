@@ -108,7 +108,7 @@ class StubEngineTests(unittest.TestCase):
         self.assertTrue(out.read_bytes().startswith(b"%PDF"))
         rendered = capture.read_text(encoding="utf-8")
         self.assertIn("INV/2026/0128", rendered)
-        self.assertIn("Langganan Cloud &amp; Data", rendered)  # & ter-escape, bukan raw
+        self.assertIn("Cloud &amp; Data subscription", rendered)  # & is escaped, not raw
         self.assertNotIn("{{", rendered)
 
     def test_missing_data_key_fails_cleanly(self):

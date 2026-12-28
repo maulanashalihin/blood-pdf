@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Invoice {{invoice.number}} — {{company.name}}</title>
@@ -7,7 +7,7 @@
   @page {
     margin: 16mm 16mm 18mm 16mm;
     @bottom-center {
-      content: "{{company.name}} · Invoice {{invoice.number}} · Halaman " counter(page) " dari " counter(pages);
+      content: "{{company.name}} · Invoice {{invoice.number}} · Page " counter(page) " of " counter(pages);
       font-family: "Helvetica Neue", Arial, sans-serif;
       font-size: 8pt;
       color: #8a6a6f;
@@ -85,42 +85,42 @@
 <div class="band">
   <div class="company">{{company.name}}</div>
   <h1>INVOICE</h1>
-  <div class="invno">Nomor<b>{{invoice.number}}</b></div>
+  <div class="invno">Number<b>{{invoice.number}}</b></div>
   <div class="meta">
-    <div>Tanggal terbit<b>{{invoice.date}}</b></div>
-    <div>Jatuh tempo<b>{{invoice.due_date}}</b></div>
-    <div>Mata uang<b>{{invoice.currency}}</b></div>
-    <div>Referensi<b>{{invoice.reference}}</b></div>
+    <div>Issue date<b>{{invoice.date}}</b></div>
+    <div>Due date<b>{{invoice.due_date}}</b></div>
+    <div>Currency<b>{{invoice.currency}}</b></div>
+    <div>Reference<b>{{invoice.reference}}</b></div>
   </div>
 </div>
 
 <div class="parties">
   <div class="party">
-    <div class="ph">Dari</div>
+    <div class="ph">From</div>
     <div class="pname">{{company.name}}</div>
     <div class="paddr">{{company.address}}<br>{{company.contact}}</div>
   </div>
   <div class="party">
-    <div class="ph">Ditagihkan kepada</div>
+    <div class="ph">Bill to</div>
     <div class="pname">{{customer.name}}</div>
     <div class="paddr">{{customer.address}}<br>{{customer.contact}}</div>
   </div>
 </div>
 
-<h2>Detail Tagihan</h2>
+<h2>Invoice Details</h2>
 <table class="data avoid-break">
-  <tr><th style="width:6%">No</th><th>Deskripsi</th><th>Qty</th><th>Harga Satuan</th><th>Jumlah</th></tr>
+  <tr><th style="width:6%">No</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr>
   {{#each items}}<tr><td>{{@index}}</td><td>{{description}}</td><td>{{qty}}</td><td>{{price}}</td><td>{{amount}}</td></tr>{{/each}}
 </table>
 
 <div class="totals avoid-break">
   <div class="row"><span>Subtotal</span><span>{{invoice.subtotal}}</span></div>
   <div class="row"><span>{{invoice.tax_label}}</span><span>{{invoice.tax_amount}}</span></div>
-  <div class="row grand"><span>Total Tagihan</span><span>{{invoice.total}}</span></div>
+  <div class="row grand"><span>Total Due</span><span>{{invoice.total}}</span></div>
 </div>
 
 <div class="note-box avoid-break">
-  <b>Pembayaran:</b> {{invoice.payment_note}}
+  <b>Payment:</b> {{invoice.payment_note}}
 </div>
 
 <p class="small">{{invoice.note}}</p>

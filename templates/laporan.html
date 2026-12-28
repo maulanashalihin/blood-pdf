@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Laporan Keuangan {{period.year}} — {{company.name}}</title>
+<title>Financial Report {{period.year}} — {{company.name}}</title>
 <style>
   @page {
     margin: 16mm 16mm 18mm 16mm;
     @bottom-center {
-      content: "{{company.name}} · Laporan Keuangan {{period.year}} · Halaman " counter(page) " dari " counter(pages);
+      content: "{{company.name}} · Financial Report {{period.year}} · Page " counter(page) " of " counter(pages);
       font-family: "Helvetica Neue", Arial, sans-serif;
       font-size: 8pt;
       color: #8a6a6f;
@@ -105,13 +105,13 @@
 
 <div class="band">
   <div class="company">{{company.name}}</div>
-  <h1>Laporan Keuangan Tahunan {{period.year}}</h1>
-  <div class="sub">Ringkasan kinerja untuk tahun buku yang berakhir {{period.end_date}}</div>
+  <h1>Annual Financial Report {{period.year}}</h1>
+  <div class="sub">Performance summary for the fiscal year ending {{period.end_date}}</div>
   <div class="meta">
-    <div>Periode laporan<b>{{period.label}}</b></div>
-    <div>Basis penyajian<b>{{period.basis}}</b></div>
-    <div>Mata uang<b>{{period.currency}}</b></div>
-    <div>Satuan angka<b>{{period.unit}}</b></div>
+    <div>Reporting period<b>{{period.label}}</b></div>
+    <div>Basis of preparation<b>{{period.basis}}</b></div>
+    <div>Currency<b>{{period.currency}}</b></div>
+    <div>Units<b>{{period.unit}}</b></div>
   </div>
 </div>
 
@@ -123,57 +123,57 @@
   </div>{{/each}}
 </div>
 
-<h2><span class="no">01</span> · Sorotan Manajemen</h2>
+<h2><span class="no">01</span> · Management Highlights</h2>
 <ul class="tight">
   {{#each bullets}}<li><b>{{lead}}</b>{{rest}}</li>{{/each}}
 </ul>
 
 <div class="chart-box avoid-break">
-  <div class="chart-title">Pendapatan per Kuartal — {{period.year}}</div>
-  <div class="chart-sub">{{chart.unit_label}} · total tahun buku {{period.year}}: {{chart.total_label}}</div>
+  <div class="chart-title">Revenue by Quarter — {{period.year}}</div>
+  <div class="chart-sub">{{chart.unit_label}} · FY {{period.year}} total: {{chart.total_label}}</div>
   <div class="qchart">
     {{#each quarters}}<div class="qcol"><div class="qval">{{value}}</div><div class="qbar {{bar_class}}" style="height:{{height_px}}px"></div></div>{{/each}}
   </div>
   <div class="qlabels">{{#each quarters}}<div>{{label}}</div>{{/each}}</div>
 </div>
 
-<div class="callout"><b>Intisari:</b> {{callout}}</div>
+<div class="callout"><b>Summary:</b> {{callout}}</div>
 
 <div class="page-break"></div>
-<h2><span class="no">02</span> · Laporan Laba Rugi</h2>
-<p class="small">Untuk tahun yang berakhir 31 Desember · dalam {{period.unit}}, kecuali laba per saham</p>
+<h2><span class="no">02</span> · Income Statement</h2>
+<p class="small">For the year ended 31 December · in {{period.unit}}, except earnings per share</p>
 <table class="data">
-  <tr><th>Keterangan</th><th>{{period.prev_year}}</th><th>{{period.year}}</th><th>Perubahan</th></tr>
+  <tr><th>Description</th><th>{{period.prev_year}}</th><th>{{period.year}}</th><th>Perubahan</th></tr>
   {{#each income}}<tr class="{{row_class}}"><td>{{label}}</td><td class="{{y2025_class}}">{{y2025}}</td><td class="{{y2026_class}}">{{y2026}}</td><td class="{{change_class}}">{{change}}</td></tr>{{/each}}
 </table>
 <p class="small">{{ebitda_note}}</p>
 
-<h2><span class="no">03</span> · Pendapatan per Segmen</h2>
+<h2><span class="no">03</span> · Revenue by Segment</h2>
 <div class="avoid-break">
   {{#each segments}}<div class="seg-row"><div class="seg-name">{{name}}</div><div class="seg-track"><div class="seg-fill {{bar_class}}" style="width:{{width_pct}}%"></div></div><div class="seg-val">{{value_label}}</div></div>{{/each}}
 </div>
 <p class="small">{{segment_note}}</p>
 
 <div class="page-break"></div>
-<h2><span class="no">04</span> · Neraca Ringkas</h2>
-<p class="small">Per 31 Desember · dalam {{period.unit}}</p>
+<h2><span class="no">04</span> · Summary Balance Sheet</h2>
+<p class="small">As of 31 December · in {{period.unit}}</p>
 <table class="data">
-  <tr><th>Keterangan</th><th>{{period.prev_year}}</th><th>{{period.year}}</th></tr>
+  <tr><th>Description</th><th>{{period.prev_year}}</th><th>{{period.year}}</th></tr>
   {{#each balance}}<tr class="{{row_class}}"><td>{{label}}</td><td>{{y2025}}</td><td>{{y2026}}</td></tr>{{/each}}
 </table>
 
 <div class="two-col">
   <div class="col">
-    <h2><span class="no">05</span> · Rasio Kunci</h2>
+    <h2><span class="no">05</span> · Key Ratios</h2>
     <table class="data">
-      <tr><th>Rasio</th><th>{{period.prev_year}}</th><th>{{period.year}}</th></tr>
+      <tr><th>Ratio</th><th>{{period.prev_year}}</th><th>{{period.year}}</th></tr>
       {{#each ratios}}<tr><td>{{label}}</td><td>{{y2025}}</td><td>{{y2026}}</td></tr>{{/each}}
     </table>
   </div>
   <div class="col">
-    <h2><span class="no">06</span> · Arus Kas {{period.year}}</h2>
+    <h2><span class="no">06</span> · Cash Flow {{period.year}}</h2>
     <table class="data">
-      <tr><th>Aktivitas</th><th>{{period.unit}}</th></tr>
+      <tr><th>Activity</th><th>{{period.unit}}</th></tr>
       {{#each cashflow}}<tr class="{{row_class}}"><td>{{label}}</td><td class="{{amount_class}}">{{amount}}</td></tr>{{/each}}
     </table>
   </div>

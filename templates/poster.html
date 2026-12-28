@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>{{event.title}} — {{event.date}}</title>
@@ -64,12 +64,12 @@
   <p class="tagline">{{event.tagline}}</p>
 
   <div class="info-row">
-    <div class="info-card"><div class="k">Tanggal</div><div class="v">{{event.date}}</div></div>
-    <div class="info-card"><div class="k">Waktu</div><div class="v">{{event.time}}</div></div>
-    <div class="info-card"><div class="k">Tempat</div><div class="v">{{event.venue}}</div></div>
+    <div class="info-card"><div class="k">Date</div><div class="v">{{event.date}}</div></div>
+    <div class="info-card"><div class="k">Time</div><div class="v">{{event.time}}</div></div>
+    <div class="info-card"><div class="k">Venue</div><div class="v">{{event.venue}}</div></div>
   </div>
 
-  <div class="speakers-h">Pembicara</div>
+  <div class="speakers-h">Speakers</div>
   {{#each speakers}}<div class="speaker"><div class="nm">{{name}}</div><div class="rl">{{role}}</div></div>{{/each}}
 
   <div class="foot">{{event.contact}}</div>

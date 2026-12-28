@@ -1,7 +1,7 @@
 {
   "company": {
     "name": "PT Arus Nusantara Tbk",
-    "address": "Jl. Sudirman Kav. 52-53, Jakarta Selatan 12190",
+    "address": "Jl. Sudirman Kav. 52-53, South Jakarta 12190",
     "contact": "billing@arus.example · (021) 555-0100"
   },
   "customer": {
@@ -11,21 +11,21 @@
   },
   "invoice": {
     "number": "INV/2026/0128",
-    "date": "28 Desember 2026",
-    "due_date": "27 Januari 2027",
+    "date": "28 December 2026",
+    "due_date": "27 January 2027",
     "currency": "IDR (Rp)",
     "reference": "PO-CL-2026-114",
-    "subtotal": "Rp147.500.000",
-    "tax_label": "PPN 11%",
-    "tax_amount": "Rp16.225.000",
-    "total": "Rp163.725.000",
-    "payment_note": "Transfer ke BCA 123-456-7890 a.n. PT Arus Nusantara Tbk sebelum jatuh tempo. Cantumkan nomor invoice pada berita transfer.",
-    "note": "Terima kasih atas kepercayaan Anda. Barang/jasa telah diserahkan sesuai berita acara serah terima tertanggal 20 Desember 2026."
+    "subtotal": "Rp147,500,000",
+    "tax_label": "VAT 11%",
+    "tax_amount": "Rp16,225,000",
+    "total": "Rp163,725,000",
+    "payment_note": "Bank transfer to BCA 123-456-7890 in the name of PT Arus Nusantara Tbk before the due date. Please include the invoice number in the transfer reference.",
+    "note": "Thank you for your business. Goods/services were delivered per the handover report dated 20 December 2026."
   },
   "items": [
-    { "description": "Langganan Cloud & Data — paket Enterprise, Desember 2026", "qty": "1", "price": "Rp85.000.000", "amount": "Rp85.000.000" },
-    { "description": "Jasa integrasi API dan migrasi data", "qty": "2", "price": "Rp22.500.000", "amount": "Rp45.000.000" },
-    { "description": "Dukungan prioritas (SLA 4 jam) — Desember 2026", "qty": "1", "price": "Rp17.500.000", "amount": "Rp17.500.000" }
+    { "description": "Cloud & Data subscription — Enterprise plan, December 2026", "qty": "1", "price": "Rp85,000,000", "amount": "Rp85,000,000" },
+    { "description": "API integration and data migration services", "qty": "2", "price": "Rp22,500,000", "amount": "Rp45,000,000" },
+    { "description": "Priority support (4-hour SLA) — December 2026", "qty": "1", "price": "Rp17,500,000", "amount": "Rp17,500,000" }
   ],
-  "footnote": "Invoice ini diterbitkan secara elektronik dan sah tanpa tanda tangan basah. Apabila ada selisih, hubungi kami maksimal 7 hari kerja sejak tanggal terbit."
+  "footnote": "This invoice is issued electronically and is valid without a wet signature. If there is any discrepancy, contact us within 7 business days of the issue date."
 }
