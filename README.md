@@ -39,7 +39,7 @@ terminal agent):
 
 ```
 Set up blood-pdf on this machine.
-https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.3/SKILL.md
+https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.4/SKILL.md
 Follow its Setup section and report back only when `blood-pdf doctor` passes.
 ```
 
@@ -57,12 +57,16 @@ blood-pdf doctor  # verify any time
 
 ### As an agent skill (Claude plugin / zip)
 
-This repository is also packaged as an agent skill:
+The setup prompt above already registers blood-pdf as a skill with every
+detected agent on the machine (Claude Code, OpenCode, Codex — wherever
+their config directory already exists), so future sessions load it
+automatically. This repository is also packaged as an agent skill for
+manual and plugin installs:
 
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.3.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.4.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into

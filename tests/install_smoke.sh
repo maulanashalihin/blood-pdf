@@ -46,11 +46,23 @@ assert_installed() { # fake_home
   echo "ok: fake HOME $home installed and rendering"
 }
 
-echo "== mode 1: checkout install (stub engine)"
-FAKE1="$WORK/home1"; mkdir -p "$FAKE1"
+echo "== mode 1: checkout install (stub engine, detected agent config)"
+FAKE1="$WORK/home1"; mkdir -p "$FAKE1/.claude"
 HOME="$FAKE1" BLOOD_BROWSER_BIN="$STUB" bash "$ROOT/install.sh" >"$WORK/install1.log" 2>&1 \
   || { cat "$WORK/install1.log" >&2; exit 1; }
 assert_installed "$FAKE1"
+SKILL1="$FAKE1/.claude/skills/blood-pdf"
+[ -f "$SKILL1/SKILL.md" ] || { echo "FAIL: skill not registered in detected agent dir" >&2; exit 1; }
+[ -f "$SKILL1/references/craft.md" ] || { echo "FAIL: skill references not registered" >&2; exit 1; }
+[ -f "$SKILL1/gallery/overview.png" ] || { echo "FAIL: skill gallery not registered" >&2; exit 1; }
+[ -f "$SKILL1/examples/INDEX.md" ] || { echo "FAIL: skill examples index not registered" >&2; exit 1; }
+cmp -s "$SKILL1/SKILL.md" "$ROOT/SKILL.md" || { echo "FAIL: registered SKILL.md differs from repo SKILL.md" >&2; exit 1; }
+echo "ok: skill registered at $SKILL1"
+HOME="$FAKE1" bash "$ROOT/install.sh" --uninstall >"$WORK/uninstall1.log" 2>&1 \
+  || { cat "$WORK/uninstall1.log" >&2; exit 1; }
+[ ! -e "$SKILL1" ] || { echo "FAIL: --uninstall left the registered skill behind" >&2; exit 1; }
+[ ! -e "$FAKE1/.local/share/blood-pdf" ] || { echo "FAIL: --uninstall left the share dir behind" >&2; exit 1; }
+echo "ok: --uninstall removed the registered skill and the share dir"
 
 echo "== mode 2: standalone install from local release tarball"
 bash "$ROOT/scripts/package-release.sh" >"$WORK/pkg.log" 2>&1 || { cat "$WORK/pkg.log" >&2; exit 1; }
@@ -61,5 +73,7 @@ FAKE2="$WORK/home2"; mkdir -p "$FAKE2"
   BLOOD_PDF_RELEASE_BASE="file://$ROOT/dist" bash ./install.sh >"$WORK/install2.log" 2>&1 ) \
   || { cat "$WORK/install2.log" >&2; exit 1; }
 assert_installed "$FAKE2"
+[ ! -e "$FAKE2/.claude" ] || { echo "FAIL: installer created an agent dir that was never detected" >&2; exit 1; }
+echo "ok: no agent dir created when none was detected"
 
 echo "INSTALL SMOKE OK"

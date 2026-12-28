@@ -16,11 +16,11 @@ You execute setup yourself, non-interactively, and report the result.
 
 1. Download a release tarball and its checksum, and verify before extracting:
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.3
-   curl -fsSL -O $REL/blood-pdf-0.6.3.tar.gz -O $REL/blood-pdf-0.6.3.tar.gz.sha256
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.4
+   curl -fsSL -O $REL/blood-pdf-0.6.4.tar.gz -O $REL/blood-pdf-0.6.4.tar.gz.sha256
    # verify: recomputed sha256 must equal the first field of the .sha256 file;
    # on mismatch STOP and report — never install unverified bytes.
-   tar -xzf blood-pdf-0.6.3.tar.gz
+   tar -xzf blood-pdf-0.6.4.tar.gz
    ```
    (A pre-existing checkout of the repo is equivalent — use its `install.sh`.)
 2. Run the installer from the extracted directory: `./install.sh`.
@@ -28,7 +28,13 @@ You execute setup yourself, non-interactively, and report the result.
    downloading the pinned public release for this platform and verifying its
    SHA-256 — then installs the CLI to `~/.local/bin/blood-pdf` and templates,
    examples, gallery, references, and this guide to
-   `~/.local/share/blood-pdf/`. It is idempotent and safe to re-run. Never
+   `~/.local/share/blood-pdf/`. It also registers blood-pdf as a skill in
+   every detected agent skills directory (`~/.claude/skills`,
+   `~/.config/opencode/skills`, `${CODEX_HOME:-~/.codex}/skills`,
+   `~/.agents/skills` — only where that agent's config directory already
+   exists), assembling `SKILL.md` + `references/` + `gallery/` +
+   `examples/INDEX.md` there so future sessions load the skill
+   automatically. It is idempotent and safe to re-run. Never
    invent your own download/install commands outside this script; for
    platforms without a prebuilt engine, pass `BLOOD_BROWSER_BIN=/path` or
    `BLOOD_BROWSER_URL=… BLOOD_BROWSER_SHA256=…`.
@@ -47,9 +53,12 @@ After setup, paths on disk:
 ~/.local/share/blood-pdf/gallery/            page previews + overview.png
 ~/.local/share/blood-pdf/references/         craft, review, engine limits, recipes
 ~/.local/share/blood-pdf/SKILL.md            this guide
+<agent skills dir>/blood-pdf/                registered skill (where detected; installer prints the paths)
 ```
 
-This repo is also packaged as an agent skill (Claude plugin manifest under
+When no agent skills directory was detected, the installer says so — then
+fall back to the plugin/zip/manual registration below. This repo is also
+packaged as an agent skill (Claude plugin manifest under
 `.claude-plugin/` + `plugins/blood-pdf/`, and a zip release asset
 `blood-pdf-skill-<version>.zip`). When working from the skill folder before
 setup, read `references/`, `gallery/`, and `examples/INDEX.md` relative to

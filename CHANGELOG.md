@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.4 — 2026-12-28
+
+- **Setup now registers the skill:** the agent setup prompt (and any
+  `./install.sh` run) registers blood-pdf as a skill in every detected
+  agent skills directory (`~/.claude/skills`,
+  `~/.config/opencode/skills`, `${CODEX_HOME:-~/.codex}/skills`,
+  `~/.agents/skills` — only where that agent's config already exists),
+  assembling `SKILL.md` + `references/` + `gallery/` +
+  `examples/INDEX.md` from the installed share dir, so future agent
+  sessions load it automatically. `--uninstall` removes the registrations
+  too. Previously setup only copied docs to `~/.local/share/blood-pdf/`.
+- README gains a Benchmarks section (re-run of the six-renderer study plus
+  blood-pdf vs WeasyPrint on the shipped templates) and a shorter setup
+  prompt: `SKILL.md` Setup is the single source of truth.
+- Installer smoke test covers skill registration in a detected agent dir,
+  the no-agent-dir case, and `--uninstall` cleanup.
+
 ## 0.6.3 — 2026-12-28
 
 - **Intro video:** 44.9-second 1080p30 English film at

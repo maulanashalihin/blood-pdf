@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # blood-pdf installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.3/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.4/install.sh | sh
 #
 # or, from a checkout / extracted release tarball:
 #
@@ -13,7 +13,12 @@
 #      this platform from context-dot-dev/blood-browser and verifies its
 #      SHA-256 before installing.
 #   2. Installs the `blood-pdf` CLI to ~/.local/bin and templates, examples,
-#      gallery, references, and SKILL.md to ~/.local/share/blood-pdf.
+#      gallery, references, and SKILL.md to ~/.local/share/blood-pdf; then
+#      registers blood-pdf as a skill in every detected agent skills
+#      directory (~/.claude/skills, ~/.config/opencode/skills,
+#      ${CODEX_HOME:-~/.codex}/skills, ~/.agents/skills) whose agent config
+#      already exists on this machine, so future agent sessions load it
+#      automatically.
 #   3. Runs `blood-pdf doctor` as a smoke test.
 #
 # Options:
@@ -22,7 +27,7 @@
 #   -h, --help     show this help
 #
 # Environment overrides:
-#   BLOOD_PDF_VERSION       release version to install (default 0.6.3)
+#   BLOOD_PDF_VERSION       release version to install (default 0.6.4)
 #   BLOOD_PDF_RELEASE_BASE  base URL of release assets
 #                           (default: github releases of maulanashalihin/blood-pdf)
 #   BLOOD_BROWSER_BIN       path to an existing blood-browser binary to install from
@@ -31,7 +36,7 @@
 #                           a built-in pin exists for supported platforms)
 set -euo pipefail
 
-VERSION="${BLOOD_PDF_VERSION:-0.6.3}"
+VERSION="${BLOOD_PDF_VERSION:-0.6.4}"
 ENGINE_PINNED="0.1.12"
 ENGINE_RELEASE_BASE="https://github.com/context-dot-dev/blood-browser/releases/download/v${ENGINE_PINNED}"
 RELEASE_BASE="${BLOOD_PDF_RELEASE_BASE:-https://github.com/maulanashalihin/blood-pdf/releases/download/v${VERSION}}"
@@ -92,11 +97,40 @@ detect_platform() {
 }
 detect_platform
 
+# --- agent skill registration -----------------------------------------------
+# Candidate skills roots; a root counts as detected when the agent's config
+# directory (its parent) already exists on this machine.
+skill_dirs() {
+  for root in "$HOME/.claude/skills" "$HOME/.config/opencode/skills" \
+              "${CODEX_HOME:-$HOME/.codex}/skills" "$HOME/.agents/skills"; do
+    if [ -d "$root" ] || [ -d "$(dirname "$root")" ]; then
+      echo "$root"
+    fi
+  done
+}
+
+register_skill() { # skills_root — assemble the plugin bundle layout from $SHARE_DIR
+  local dest="$1/blood-pdf"
+  mkdir -p "$dest/examples"
+  rm -rf "$dest/references" "$dest/gallery"
+  cp "$SHARE_DIR/SKILL.md" "$dest/SKILL.md"
+  cp -R "$SHARE_DIR/references" "$dest/references"
+  cp -R "$SHARE_DIR/gallery" "$dest/gallery"
+  cp "$SHARE_DIR/examples/INDEX.md" "$dest/examples/INDEX.md"
+  ok "skill registered for your agent at $dest"
+}
+
 # --- uninstall -------------------------------------------------------------
 if [ "$UNINSTALL" = 1 ]; then
   step "Removing blood-pdf"
   rm -f "$BIN_DIR/blood-pdf"
   rm -rf "$SHARE_DIR"
+  skill_roots="$(skill_dirs)"
+  if [ -n "$skill_roots" ]; then
+    printf '%s\n' "$skill_roots" | while IFS= read -r root; do
+      rm -rf "$root/blood-pdf"
+    done
+  fi
   ok "blood-pdf removed from $BIN_DIR and $SHARE_DIR (blood-browser was kept)"
   exit 0
 fi
@@ -201,6 +235,17 @@ done
 ok "CLI installed at $BIN_DIR/blood-pdf"
 ok "templates installed at $SHARE_DIR/templates"
 [ -d "$SHARE_DIR/examples" ] && ok "examples installed at $SHARE_DIR/examples"
+
+# --- 2b. register the skill with detected agents ----------------------------
+skill_roots="$(skill_dirs)"
+if [ -n "$skill_roots" ] && [ -f "$SHARE_DIR/SKILL.md" ] && [ -d "$SHARE_DIR/references" ] && [ -d "$SHARE_DIR/gallery" ]; then
+  step "Registering the blood-pdf skill"
+  printf '%s\n' "$skill_roots" | while IFS= read -r root; do
+    register_skill "$root"
+  done
+else
+  warn "no agent skills directory detected (~/.claude, ~/.config/opencode, ~/.codex, ~/.agents) — the skill was not registered; see README (As an agent skill) to register it manually"
+fi
 
 # --- 3. PATH ----------------------------------------------------------------
 case ":$PATH:" in
