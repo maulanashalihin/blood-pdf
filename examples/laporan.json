@@ -1,0 +1,81 @@
+{
+  "company": { "name": "PT Arus Nusantara Tbk" },
+  "period": {
+    "year": "2026",
+    "prev_year": "2025",
+    "label": "Tahun buku 2026",
+    "end_date": "31 Desember 2026",
+    "basis": "PSAK / IFRS",
+    "currency": "Rupiah (Rp)",
+    "unit": "Rp miliar"
+  },
+  "kpis": [
+    { "label": "Pendapatan", "value": "4.280", "note": "+18,6% yoy", "note_class": "" },
+    { "label": "EBITDA", "value": "732", "note": "+35,6% yoy", "note_class": "" },
+    { "label": "Laba Bersih", "value": "375", "note": "+61,6% yoy", "note_class": "" },
+    { "label": "Margin EBITDA", "value": "17,1%", "note": "dari pendapatan", "note_class": "neutral" }
+  ],
+  "bullets": [
+    { "lead": "Pendapatan tumbuh double-digit", "rest": " sebesar 18,6% yoy, didorong segmen Cloud & Data yang naik 24% seiring ekspansi pelanggan enterprise." },
+    { "lead": "Margin kotor membaik ke 37,0%", "rest": " (2025: 35,2%) berkat efisiensi infrastruktur cloud dan otomatisasi operasional." },
+    { "lead": "Laba bersih melonjak 61,6%", "rest": " menjadi Rp375 miliar, ditopang kenaikan laba usaha 45,0% dan penurunan beban keuangan." },
+    { "lead": "Posisi kas tetap kuat", "rest": " di Rp1.142 miliar setelah belanja modal Rp398 miliar untuk pembangunan pusat data tahap kedua." }
+  ],
+  "chart": { "unit_label": "Rp miliar", "total_label": "Rp4.280 miliar" },
+  "quarters": [
+    { "label": "Q1", "value": "980", "height_px": "128", "bar_class": "" },
+    { "label": "Q2", "value": "1.045", "height_px": "137", "bar_class": "" },
+    { "label": "Q3", "value": "1.102", "height_px": "144", "bar_class": "" },
+    { "label": "Q4", "value": "1.153", "height_px": "151", "bar_class": "last" }
+  ],
+  "callout": "Perseroan menutup 2026 dengan pertumbuhan pendapatan, profitabilitas, dan arus kas operasi yang melampaui tahun sebelumnya, sambil tetap menjaga struktur permodalan yang konservatif (rasio utang terhadap ekuitas 0,86x).",
+  "income": [
+    { "label": "Pendapatan", "y2025": "3.610", "y2026": "4.280", "change": "+18,6%", "row_class": "", "y2025_class": "", "y2026_class": "", "change_class": "up" },
+    { "label": "Beban pokok pendapatan", "y2025": "(2.340)", "y2026": "(2.695)", "change": "+15,2%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
+    { "label": "Laba kotor", "y2025": "1.270", "y2026": "1.585", "change": "+24,8%", "row_class": "subtotal", "y2025_class": "", "y2026_class": "", "change_class": "up" },
+    { "label": "Beban penjualan & pemasaran", "y2025": "(420)", "y2026": "(498)", "change": "+18,6%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
+    { "label": "Beban umum & administrasi", "y2025": "(310)", "y2026": "(355)", "change": "+14,5%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
+    { "label": "Penyusutan & amortisasi", "y2025": "(180)", "y2026": "(210)", "change": "+16,7%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
+    { "label": "Laba usaha (EBIT)", "y2025": "360", "y2026": "522", "change": "+45,0%", "row_class": "subtotal", "y2025_class": "", "y2026_class": "", "change_class": "up" },
+    { "label": "Pendapatan keuangan", "y2025": "45", "y2026": "62", "change": "+37,8%", "row_class": "", "y2025_class": "", "y2026_class": "", "change_class": "up" },
+    { "label": "Beban keuangan", "y2025": "(95)", "y2026": "(88)", "change": "-7,4%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "down" },
+    { "label": "Laba sebelum pajak", "y2025": "310", "y2026": "496", "change": "+60,0%", "row_class": "subtotal", "y2025_class": "", "y2026_class": "", "change_class": "up" },
+    { "label": "Beban pajak penghasilan", "y2025": "(78)", "y2026": "(121)", "change": "+55,1%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
+    { "label": "Laba tahun berjalan", "y2025": "232", "y2026": "375", "change": "+61,6%", "row_class": "grand", "y2025_class": "", "y2026_class": "", "change_class": "" },
+    { "label": "Laba per saham dasar (Rp penuh)", "y2025": "27,3", "y2026": "44,1", "change": "+61,6%", "row_class": "", "y2025_class": "", "y2026_class": "", "change_class": "up" }
+  ],
+  "ebitda_note": "EBITDA 2026 sebesar Rp732 miliar (EBIT Rp522 miliar + penyusutan & amortisasi Rp210 miliar), setara margin 17,1%.",
+  "segments": [
+    { "name": "Cloud & Data", "width_pct": "100", "bar_class": "", "value_label": "1.820 · 42,5%" },
+    { "name": "Perangkat Lunak", "width_pct": "72", "bar_class": "b2", "value_label": "1.310 · 30,6%" },
+    { "name": "Jasa Profesional", "width_pct": "40", "bar_class": "b3", "value_label": "720 · 16,8%" },
+    { "name": "Lainnya", "width_pct": "24", "bar_class": "b4", "value_label": "430 · 10,1%" }
+  ],
+  "segment_note": "Segmen Cloud & Data menjadi kontributor terbesar dengan pertumbuhan 24% yoy dan menyumbang hampir separuh pendapatan Perseroan.",
+  "balance": [
+    { "label": "Kas & setara kas", "y2025": "890", "y2026": "1.142", "row_class": "" },
+    { "label": "Piutang usaha", "y2025": "640", "y2026": "728", "row_class": "" },
+    { "label": "Persediaan & aset lancar lain", "y2025": "310", "y2026": "356", "row_class": "" },
+    { "label": "Total aset lancar", "y2025": "1.840", "y2026": "2.226", "row_class": "subtotal" },
+    { "label": "Aset tidak lancar", "y2025": "2.000", "y2026": "2.334", "row_class": "" },
+    { "label": "Total aset", "y2025": "3.840", "y2026": "4.560", "row_class": "grand" },
+    { "label": "Total liabilitas", "y2025": "1.920", "y2026": "2.105", "row_class": "" },
+    { "label": "Total ekuitas", "y2025": "1.920", "y2026": "2.455", "row_class": "" },
+    { "label": "Total liabilitas & ekuitas", "y2025": "3.840", "y2026": "4.560", "row_class": "subtotal" }
+  ],
+  "ratios": [
+    { "label": "Utang / Ekuitas", "y2025": "1,00x", "y2026": "0,86x" },
+    { "label": "ROE", "y2025": "12,1%", "y2026": "15,3%" },
+    { "label": "ROA", "y2025": "6,0%", "y2026": "8,2%" },
+    { "label": "Margin laba bersih", "y2025": "6,4%", "y2026": "8,8%" }
+  ],
+  "cashflow": [
+    { "label": "Operasi", "amount": "812", "row_class": "", "amount_class": "" },
+    { "label": "Investasi", "amount": "(398)", "row_class": "", "amount_class": "num-neg" },
+    { "label": "Pendanaan", "amount": "(162)", "row_class": "", "amount_class": "num-neg" },
+    { "label": "Kenaikan kas bersih", "amount": "252", "row_class": "subtotal", "amount_class": "" },
+    { "label": "Kas awal tahun", "amount": "890", "row_class": "", "amount_class": "" },
+    { "label": "Kas akhir tahun", "amount": "1.142", "row_class": "grand", "amount_class": "" }
+  ],
+  "footnote": "Catatan: Angka dalam Rp miliar dibulatkan ke satuan terdekat; persentase dihitung dari angka yang tidak dibulatkan. Berbasis PSAK (Standar Akuntansi Keuangan Indonesia) yang konvergen dengan IFRS. Dokumen ini bersifat ilustrasi — seluruh data merupakan contoh fiktif dan bukan merupakan laporan keuangan sungguhan dari emiten mana pun."
+}

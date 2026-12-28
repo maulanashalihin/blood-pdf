@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Invoice {{invoice.number}} — {{company.name}}</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm 16mm;
+    @bottom-center {
+      content: "{{company.name}} · Invoice {{invoice.number}} · Halaman " counter(page) " dari " counter(pages);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #6b7a8d;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #1c2b3a;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .band {
+    background: #0f2a44; color: #ffffff;
+    padding: 20px 26px 16px 26px;
+    border-bottom: 5px solid #139487;
+    margin-bottom: 20px;
+  }
+  .band .company {
+    font-size: 9pt; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #8fd8cf; font-weight: 700; margin-bottom: 4px;
+  }
+  .band h1 { font-size: 26pt; font-weight: 800; line-height: 1.05; display: inline-block; }
+  .band .invno { float: right; text-align: right; font-size: 10pt; color: #c6d4e4; }
+  .band .invno b { display: block; color: #ffffff; font-size: 13pt; margin-top: 2px; }
+  .band .meta { display: table; width: 100%; margin-top: 14px; border-top: 1px solid #2b4a68; padding-top: 10px; }
+  .band .meta div { display: table-cell; font-size: 8.5pt; color: #a9bccd; }
+  .band .meta b { display: block; color: #ffffff; font-size: 9.5pt; margin-top: 2px; }
+  .parties { display: flex; margin-bottom: 6px; }
+  .party { flex: 1; }
+  .party:first-child { margin-right: 22px; }
+  .party .ph {
+    font-size: 8pt; letter-spacing: 1.4px; text-transform: uppercase;
+    color: #5b6f84; font-weight: 700; margin-bottom: 5px;
+  }
+  .party .pname { font-size: 12pt; font-weight: 800; color: #0f2a44; margin-bottom: 3px; }
+  .party .paddr { font-size: 9.5pt; color: #54687d; line-height: 1.5; }
+  h2 {
+    font-size: 13pt; font-weight: 800; color: #0f2a44;
+    border-bottom: 2px solid #139487; padding-bottom: 4px; margin: 20px 0 10px 0;
+  }
+  table.data { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+  table.data th {
+    background: #0f2a44; color: #ffffff; text-align: right;
+    padding: 8px 10px; font-weight: 700;
+  }
+  table.data th:first-child, table.data th:nth-child(2) { text-align: left; }
+  table.data th:nth-child(3) { text-align: right; }
+  table.data td { padding: 7px 10px; text-align: right; border-bottom: 1px solid #dbe4ee; }
+  table.data td:first-child, table.data td:nth-child(2) { text-align: left; }
+  table.data tr:nth-child(even) td { background: #f6f9fb; }
+  table.data tr.grand td {
+    font-weight: 800; color: #0f2a44; background: #d9e8e2 !important;
+    border-top: 2px solid #139487;
+  }
+  .totals { width: 300px; margin-left: auto; margin-bottom: 16px; }
+  .totals .row { display: flex; justify-content: space-between; padding: 5px 2px; font-size: 10pt; }
+  .totals .row span:last-child { font-weight: 600; }
+  .totals .row.grand {
+    border-top: 2px solid #139487; background: #d9e8e2;
+    font-weight: 800; color: #0f2a44; font-size: 11.5pt; padding: 8px 10px;
+  }
+  .note-box {
+    background: #eef6f4; border-left: 5px solid #139487;
+    padding: 12px 16px; margin: 14px 0 6px 0; font-size: 9.5pt;
+  }
+  .note-box b { color: #0f2a44; }
+  .small { font-size: 9pt; color: #54687d; }
+  .footnote { font-size: 8.5pt; color: #6b7a8d; border-top: 1px solid #dbe4ee; padding-top: 8px; margin-top: 16px; }
+  .avoid-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="company">{{company.name}}</div>
+  <h1>INVOICE</h1>
+  <div class="invno">Nomor<b>{{invoice.number}}</b></div>
+  <div class="meta">
+    <div>Tanggal terbit<b>{{invoice.date}}</b></div>
+    <div>Jatuh tempo<b>{{invoice.due_date}}</b></div>
+    <div>Mata uang<b>{{invoice.currency}}</b></div>
+    <div>Referensi<b>{{invoice.reference}}</b></div>
+  </div>
+</div>
+
+<div class="parties">
+  <div class="party">
+    <div class="ph">Dari</div>
+    <div class="pname">{{company.name}}</div>
+    <div class="paddr">{{company.address}}<br>{{company.contact}}</div>
+  </div>
+  <div class="party">
+    <div class="ph">Ditagihkan kepada</div>
+    <div class="pname">{{customer.name}}</div>
+    <div class="paddr">{{customer.address}}<br>{{customer.contact}}</div>
+  </div>
+</div>
+
+<h2>Detail Tagihan</h2>
+<table class="data avoid-break">
+  <tr><th style="width:6%">No</th><th>Deskripsi</th><th>Qty</th><th>Harga Satuan</th><th>Jumlah</th></tr>
+  {{#each items}}<tr><td>{{@index}}</td><td>{{description}}</td><td>{{qty}}</td><td>{{price}}</td><td>{{amount}}</td></tr>{{/each}}
+</table>
+
+<div class="totals avoid-break">
+  <div class="row"><span>Subtotal</span><span>{{invoice.subtotal}}</span></div>
+  <div class="row"><span>{{invoice.tax_label}}</span><span>{{invoice.tax_amount}}</span></div>
+  <div class="row grand"><span>Total Tagihan</span><span>{{invoice.total}}</span></div>
+</div>
+
+<div class="note-box avoid-break">
+  <b>Pembayaran:</b> {{invoice.payment_note}}
+</div>
+
+<p class="small">{{invoice.note}}</p>
+
+<div class="footnote">{{footnote}}</div>
+
+</body>
+</html>

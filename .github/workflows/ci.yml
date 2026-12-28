@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: unittest (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Unit + stub-engine integration tests always run.
+      # The real-engine smoke render runs automatically when a
+      # blood-browser binary is present on the runner (skipped otherwise).
+      - name: run tests
+        run: python -m unittest discover -s tests -v
+      - name: report engine presence
+        run: |
+          if command -v blood-browser >/dev/null 2>&1; then
+            blood-browser version
+          else
+            echo "blood-browser tidak ada di runner ini; smoke render engine asli dilewati"
+          fi

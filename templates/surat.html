@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>{{letter.subject}} — {{company.name}}</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 20mm 18mm 20mm;
+    @bottom-center {
+      content: "{{company.name}} · {{letter.number}} · Halaman " counter(page) " dari " counter(pages);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      color: #6b7a8d;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #1c2b3a;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+  .letterhead {
+    text-align: center;
+    border-bottom: 3px solid #139487;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+  .letterhead .name {
+    font-size: 17pt; font-weight: 800; color: #0f2a44;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .letterhead .addr { font-size: 9pt; color: #54687d; margin-top: 4px; }
+  .head-meta { display: flex; margin-bottom: 16px; font-size: 10pt; }
+  .head-meta .left { flex: 1; }
+  .head-meta .right { text-align: right; color: #54687d; }
+  .head-meta .num { color: #1c2b3a; }
+  .head-meta .num b { color: #0f2a44; }
+  .subject {
+    font-size: 12pt; font-weight: 800; color: #0f2a44;
+    margin-bottom: 16px;
+  }
+  .to-block { margin-bottom: 18px; font-size: 10.5pt; line-height: 1.55; }
+  .to-block .who { font-weight: 700; }
+  p.body { margin-bottom: 11px; text-align: justify; }
+  .closing { margin-top: 26px; }
+  .closing .signoff { margin-bottom: 70px; }
+  .closing .signer { font-weight: 800; color: #0f2a44; font-size: 11pt;
+    text-decoration: underline; text-underline-offset: 3px; }
+  .closing .title { font-size: 9.5pt; color: #54687d; margin-top: 3px; }
+  .attachment { margin-top: 22px; font-size: 9.5pt; color: #54687d; }
+  .avoid-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="letterhead">
+  <div class="name">{{company.name}}</div>
+  <div class="addr">{{company.address}} · {{company.contact}}</div>
+</div>
+
+<div class="head-meta">
+  <div class="left num">Nomor: <b>{{letter.number}}</b></div>
+  <div class="right">{{letter.date}}</div>
+</div>
+
+<div class="to-block">
+  Kepada Yth.<br>
+  <span class="who">{{to_name}}</span><br>
+  {{to_address}}
+</div>
+
+<div class="subject">Perihal: {{letter.subject}}</div>
+
+{{#each body}}<p class="body">{{.}}</p>{{/each}}
+
+<div class="closing avoid-break">
+  <div class="signoff">{{closing.text}}</div>
+  <div class="signer">{{closing.signer_name}}</div>
+  <div class="title">{{closing.signer_title}}</div>
+</div>
+
+<div class="attachment">Lampiran: {{letter.attachment}}</div>
+
+</body>
+</html>

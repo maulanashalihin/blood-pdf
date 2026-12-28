@@ -1,0 +1,26 @@
+{
+  "company": {
+    "name": "PT Arus Nusantara Tbk",
+    "address": "Jl. Sudirman Kav. 52-53, Jakarta Selatan 12190",
+    "contact": "(021) 555-0100 · hello@arus.example"
+  },
+  "to_name": "Pimpinan PT Cakra Logistik Indonesia",
+  "to_address": "Jl. MT Haryono No. 88, Bekasi 17141",
+  "letter": {
+    "number": "014/DIR/XII/2026",
+    "date": "Jakarta, 28 Desember 2026",
+    "subject": "Konfirmasi Penyelesaian Proyek Integrasi API",
+    "attachment": "Berita Acara Serah Terima (1 berkas)"
+  },
+  "body": [
+    "Dengan hormat, kami menginformasikan bahwa proyek integrasi API antara sistem PT Arus Nusantara Tbk dan PT Cakra Logistik Indonesia telah selesai dilaksanakan sesuai dengan ruang lingkup yang disepakati dalam Perjanjian No. 088/PKS/X/2026.",
+    "Berdasarkan hasil uji penerimaan yang dilakukan bersama pada 18–20 Desember 2026, seluruh modul yang diserahkan berfungsi sesuai spesifikasi. Berita acara serah terima kami lampirkan bersama surat ini untuk dapat ditandatangani dan dikembalikan kepada kami.",
+    "Kami menyampaikan apresiasi atas kerja sama yang terjalin selama proses pengerjaan. Apabila terdapat hal yang perlu didiskusikan lebih lanjut, tim kami siap mengadakan pertemuan pada minggu pertama Januari 2027.",
+    "Demikian surat ini kami sampaikan. Atas perhatian dan kerja samanya, kami mengucapkan terima kasih."
+  ],
+  "closing": {
+    "text": "Hormat kami,",
+    "signer_name": "Ratna Prameswari",
+    "signer_title": "Direktur Operasi"
+  }
+}

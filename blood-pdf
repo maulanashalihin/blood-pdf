@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""blood-pdf 0.1.0 — render HTML templates to PDF via blood-browser.
+
+Product layer over the blood-browser binary (the Blood ecosystem's own
+headless browser, >= 0.1.1, `blood-browser pdf` command). This CLI adds:
+  * data binding (JSON -> {{placeholders}} and {{#each}} loops, HTML-escaped)
+  * template discovery (bundled templates/ directory)
+  * doctor: engine presence, version, and a smoke render
+Exit codes: 0 ok, 2 usage/template/data, 3 engine missing, 4 render failed.
+Python >= 3.9, standard library only.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+VERSION = "0.1.0"  # keep in sync with the VERSION file
+PINNED_ENGINE = "0.1.1"
+
+TOKEN_RE = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
+EACH_RE = re.compile(r"\{\{#each\s+([^}]+?)\s*\}\}(.*?)\{\{/each\}\}", re.DOTALL)
+
+
+class UserError(Exception):
+    def __init__(self, message, code=2):
+        super().__init__(message)
+        self.code = code
+
+
+# --------------------------------------------------------------------------
+# template engine (escaping by construction, like html.Buffer in fondasi)
+# --------------------------------------------------------------------------
+def _lookup(data, path, missing):
+    cur = data
+    for part in path.split("."):
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        else:
+            missing.append(path)
+            return ""
+    return cur
+
+
+def render_template(text, data):
+    """Substitute {{dotted.path}} (HTML-escaped) and {{#each list}} blocks.
+
+    Inside #each, {{field}} resolves against the item first, then the root;
+    {{@index}} is the 1-based index. Missing keys raise UserError listing
+    every missing path — agents can then fix the data file in one pass.
+    """
+    missing = []
+
+    def substitute(segment, item=None, index=None):
+        def rep(m):
+            key = m.group(1).strip()
+            if key == "@index" and index is not None:
+                return str(index)
+            if key in (".", "@value") and item is not None:
+                return html.escape(str(item))
+            if key.startswith("#") or key.startswith("/"):
+                missing.append("sintaks tidak didukung: {{" + key + "}} (loop bersarang tidak didukung)")
+                return ""
+            if isinstance(item, dict) and key.split(".")[0] in item:
+                val = _lookup(item, key, missing)
+            else:
+                val = _lookup(data, key, missing)
+            return html.escape(str(val))
+        return TOKEN_RE.sub(rep, segment)
+
+    parts = []
+    pos = 0
+    for m in EACH_RE.finditer(text):
+        parts.append(substitute(text[pos:m.start()]))
+        path = m.group(1).strip()
+        items = _lookup(data, path, missing)
+        if not isinstance(items, list):
+            if path not in missing:
+                missing.append(path + " (bukan list untuk #each)")
+            items = []
+        for idx, item in enumerate(items):
+            parts.append(substitute(m.group(2), item=item, index=idx + 1))
+        pos = m.end()
+    parts.append(substitute(text[pos:]))
+    if missing:
+        uniq = sorted(set(missing))
+        raise UserError("data hilang untuk placeholder: " + ", ".join(uniq))
+    return "".join(parts)
+
+
+# --------------------------------------------------------------------------
+# engine + template discovery
+# --------------------------------------------------------------------------
+def find_engine(explicit=None):
+    if explicit:
+        p = Path(explicit).expanduser()
+        if p.exists():
+            return p
+        raise UserError("blood-browser tidak ditemukan di: %s" % p, code=3)
+    env = os.environ.get("BLOOD_BROWSER_BIN")
+    if env:
+        p = Path(env).expanduser()
+        if p.exists():
+            return p
+        raise UserError("BLOOD_BROWSER_BIN menunjuk file yang tidak ada: %s" % p, code=3)
+    found = shutil.which("blood-browser")
+    if found:
+        return Path(found)
+    raise UserError(
+        "blood-browser tidak ditemukan. Pasang sekali (binary tunggal %s):\n"
+        "  lihat SKILL.md, atau jalankan ./install.sh dari checkout blood-pdf" % PINNED_ENGINE,
+        code=3,
+    )
+
+
+def engine_version(engine):
+    try:
+        r = subprocess.run([str(engine), "version"], capture_output=True, text=True, timeout=15)
+        out = (r.stdout or r.stderr).strip().splitlines()
+        return out[0].strip() if out else "?"
+    except Exception as e:  # noqa: BLE001 - doctor must report, not crash
+        return "tidak terbaca (%s)" % e
+
+
+def template_dirs():
+    dirs = []
+    env = os.environ.get("BLOOD_PDF_TEMPLATES")
+    if env:
+        dirs.append(Path(env).expanduser())
+    script_dir = Path(__file__).resolve().parent
+    dirs.append(script_dir / "templates")
+    dirs.append(Path.home() / ".local/share/blood-pdf/templates")
+    dirs.append(Path.cwd() / "templates")
+    seen = []
+    for d in dirs:
+        if d not in seen:
+            seen.append(d)
+    return seen
+
+
+def resolve_template(name):
+    p = Path(name)
+    if p.exists():
+        return p
+    fname = name if name.endswith(".html") else name + ".html"
+    for d in template_dirs():
+        cand = d / fname
+        if cand.exists():
+            return cand
+    searched = ", ".join(str(d / fname) for d in template_dirs())
+    raise UserError("template tidak ditemukan: %s\ndicari di:\n  %s" % (name, searched))
+
+
+def list_templates():
+    names = {}
+    for d in template_dirs():
+        if d.is_dir():
+            for f in sorted(d.glob("*.html")):
+                names.setdefault(f.stem, f)
+    return names
+
+
+# --------------------------------------------------------------------------
+# commands
+# --------------------------------------------------------------------------
+def cmd_render(args):
+    engine = find_engine(args.engine)
+    template_path = resolve_template(args.template)
+    text = template_path.read_text(encoding="utf-8")
+    data = {}
+    if args.data:
+        try:
+            data = json.loads(Path(args.data).read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            raise UserError("file data tidak ditemukan: %s" % args.data)
+        except json.JSONDecodeError as e:
+            raise UserError("JSON data tidak valid (%s): %s" % (args.data, e))
+    rendered = render_template(text, data)
+
+    out = Path(args.output)
+    if out.parent and str(out.parent) != "":
+        out.parent.mkdir(parents=True, exist_ok=True)
+
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as fh:
+            fh.write(rendered)
+            tmp = Path(fh.name)
+        if args.keep_html:
+            Path(args.keep_html).write_text(rendered, encoding="utf-8")
+        cmd = [str(engine), "pdf", "--paper", args.paper, "--print-background",
+               "--margin", args.margin, "-o", str(out), "file://" + str(tmp)]
+        t0 = time.time()
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        dt = time.time() - t0
+        if r.returncode != 0:
+            raise UserError("blood-browser gagal (exit %d):\n%s%s" %
+                            (r.returncode, r.stdout.strip(), r.stderr.strip()), code=4)
+    except subprocess.TimeoutExpired:
+        raise UserError("render timeout setelah 300 detik (dokumen terlalu besar?)", code=4)
+    finally:
+        if tmp is not None:
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+
+    if not out.exists() or out.stat().st_size == 0 or out.read_bytes()[:4] != b"%PDF":
+        raise UserError("output tidak valid (bukan PDF): %s" % out, code=4)
+    print("ok: %s (%d KB, %.2fs, engine %s)" % (out, out.stat().st_size // 1024, dt, engine_version(engine)))
+    return 0
+
+
+SMOKE_HTML = ("<!DOCTYPE html><html><head><meta charset='utf-8'><title>smoke</title>"
+              "<style>@page{size:A4;margin:16mm}</style></head>"
+              "<body><h1>blood-pdf smoke</h1><p>render ok</p></body></html>")
+
+
+def cmd_doctor(args):
+    ok = True
+    try:
+        engine = find_engine(args.engine)
+    except UserError as e:
+        print("FAIL engine: %s" % e)
+        return 3
+    print("PASS engine: %s (%s)" % (engine, engine_version(engine)))
+    tmpdir = Path(tempfile.mkdtemp(prefix="blood-pdf-doctor-"))
+    html_path = tmpdir / "smoke.html"
+    pdf_path = tmpdir / "smoke.pdf"
+    html_path.write_text(SMOKE_HTML, encoding="utf-8")
+    try:
+        r = subprocess.run([str(engine), "pdf", "--paper", "A4", "--print-background",
+                            "-o", str(pdf_path), "file://" + str(html_path)],
+                           capture_output=True, text=True, timeout=120)
+        good = r.returncode == 0 and pdf_path.exists() and pdf_path.read_bytes()[:4] == b"%PDF"
+    except Exception as e:  # noqa: BLE001
+        print("FAIL smoke render: %s" % e)
+        ok = False
+        good = False
+    if good:
+        print("PASS smoke render: %s (%d KB)" % (pdf_path, pdf_path.stat().st_size // 1024))
+    else:
+        print("FAIL smoke render: engine tidak menghasilkan PDF yang valid")
+        ok = False
+    names = list_templates()
+    print("INFO templates terpasang: %s" % (", ".join(sorted(names)) if names else "(tidak ada)"))
+    return 0 if ok else 4
+
+
+def cmd_templates(args):
+    names = list_templates()
+    if not names:
+        print("(tidak ada template terpasang)")
+        return 0
+    for name in sorted(names):
+        print("%-12s %s" % (name, names[name]))
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="blood-pdf", description="Render HTML templates to PDF via blood-browser.")
+    ap.add_argument("--version", action="store_true", help="print version and exit")
+    sub = ap.add_subparsers(dest="command")
+
+    r = sub.add_parser("render", help="render a template (+ optional JSON data) to PDF")
+    r.add_argument("template", help="template name (e.g. invoice) or path to .html")
+    r.add_argument("--data", help="JSON data file for placeholders")
+    r.add_argument("-o", "--output", required=True, help="output PDF path")
+    r.add_argument("--paper", default="A4", help="paper size (A4 default; letter/legal/A3 juga bisa)")
+    r.add_argument("--margin", default="16mm 16mm 18mm 16mm", help="CSS margin shorthand (top right bottom left)")
+    r.add_argument("--engine", help="path ke binary blood-browser (default: PATH / BLOOD_BROWSER_BIN)")
+    r.add_argument("--keep-html", help="simpan HTML hasil substitusi ke path ini (debug)")
+
+    d = sub.add_parser("doctor", help="check engine presence and smoke-render")
+    d.add_argument("--engine", help="path ke binary blood-browser")
+
+    sub.add_parser("templates", help="list installed templates")
+    sub.add_parser("version", help="print version")
+
+    args = ap.parse_args(argv)
+    if args.version or args.command == "version":
+        print("blood-pdf %s" % VERSION)
+        return 0
+    try:
+        if args.command == "render":
+            return cmd_render(args)
+        if args.command == "doctor":
+            return cmd_doctor(args)
+        if args.command == "templates":
+            return cmd_templates(args)
+    except UserError as e:
+        print("error: %s" % e, file=sys.stderr)
+        return e.code
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

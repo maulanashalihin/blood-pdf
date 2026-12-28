@@ -1,0 +1,31 @@
+{
+  "company": {
+    "name": "PT Arus Nusantara Tbk",
+    "address": "Jl. Sudirman Kav. 52-53, Jakarta Selatan 12190",
+    "contact": "billing@arus.example · (021) 555-0100"
+  },
+  "customer": {
+    "name": "PT Cakra Logistik Indonesia",
+    "address": "Jl. MT Haryono No. 88, Bekasi 17141",
+    "contact": "ap@cakralogistik.example"
+  },
+  "invoice": {
+    "number": "INV/2026/0128",
+    "date": "28 Desember 2026",
+    "due_date": "27 Januari 2027",
+    "currency": "IDR (Rp)",
+    "reference": "PO-CL-2026-114",
+    "subtotal": "Rp147.500.000",
+    "tax_label": "PPN 11%",
+    "tax_amount": "Rp16.225.000",
+    "total": "Rp163.725.000",
+    "payment_note": "Transfer ke BCA 123-456-7890 a.n. PT Arus Nusantara Tbk sebelum jatuh tempo. Cantumkan nomor invoice pada berita transfer.",
+    "note": "Terima kasih atas kepercayaan Anda. Barang/jasa telah diserahkan sesuai berita acara serah terima tertanggal 20 Desember 2026."
+  },
+  "items": [
+    { "description": "Langganan Cloud & Data — paket Enterprise, Desember 2026", "qty": "1", "price": "Rp85.000.000", "amount": "Rp85.000.000" },
+    { "description": "Jasa integrasi API dan migrasi data", "qty": "2", "price": "Rp22.500.000", "amount": "Rp45.000.000" },
+    { "description": "Dukungan prioritas (SLA 4 jam) — Desember 2026", "qty": "1", "price": "Rp17.500.000", "amount": "Rp17.500.000" }
+  ],
+  "footnote": "Invoice ini diterbitkan secara elektronik dan sah tanpa tanda tangan basah. Apabila ada selisih, hubungi kami maksimal 7 hari kerja sejak tanggal terbit."
+}
