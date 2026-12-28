@@ -36,9 +36,6 @@ jobs:
   windows-smoke:
     name: windows terminal smoke
     runs-on: windows-latest
-    env:
-      BLOOD_BROWSER_BIN: ${{ runner.temp }}\blood-browser.exe
-      BLOOD_PDF_TEMPLATES: ${{ github.workspace }}\templates
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,12 +46,13 @@ jobs:
         shell: pwsh
         run: |
           $ProgressPreference = 'SilentlyContinue'
+          $engine = Join-Path $env:RUNNER_TEMP 'blood-browser.exe'
           $url = 'https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/blood-browser-windows-x64.exe'
-          Invoke-WebRequest $url -OutFile $env:BLOOD_BROWSER_BIN
+          Invoke-WebRequest $url -OutFile $engine
           $pin = 'b83a2c8b4466dac694748d11e6264b6a1f3d762da2c1067ee7c26942cd97e499'
-          $got = (Get-FileHash $env:BLOOD_BROWSER_BIN -Algorithm SHA256).Hash.ToLower()
+          $got = (Get-FileHash $engine -Algorithm SHA256).Hash.ToLower()
           if ($got -ne $pin) { throw "engine checksum mismatch: $got" }
-          & $env:BLOOD_BROWSER_BIN version
+          & $engine version
       # Installed layout, as the SKILL.md PowerShell setup creates it:
       # extensionless CLI script plus .cmd/.ps1 launchers in one bin dir.
       - name: assemble installed layout (cli + launchers)
@@ -73,6 +71,8 @@ jobs:
       - name: render invoice and doctor (real Windows engine)
         shell: pwsh
         run: |
+          $env:BLOOD_BROWSER_BIN = Join-Path $env:RUNNER_TEMP 'blood-browser.exe'
+          $env:BLOOD_PDF_TEMPLATES = Join-Path $PWD 'templates'
           & "$env:RUNNER_TEMP\bin\blood-pdf.cmd" render invoice --data "$PWD\examples\invoice.json" -o "$env:RUNNER_TEMP\invoice.pdf"
           if ($LASTEXITCODE -ne 0) { throw "render failed with exit code $LASTEXITCODE" }
           $bytes = [System.IO.File]::ReadAllBytes("$env:RUNNER_TEMP\invoice.pdf")
