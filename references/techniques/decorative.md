@@ -111,5 +111,5 @@ headline share the same size/weight.
   off the right edge (`right: -14mm`).
 - Poster: background art at `right: 0; bottom: 14mm; width: 115mm; opacity: .22`
   plus outline watermark at bottom-right.
-- Book cover: no ornament or frame — `../book-cover.md` archetype 1/2/3
-  carry the signature instead (a red rule, a disc, or colour bands).
+- Book cover: no ornament or frame — the layouts in `../covers/` carry
+  the signature instead (a red rule, a disc, a red rail, or real art).

@@ -1,311 +1,211 @@
-# Book covers
+# Book covers: the cover playbook
 
-Read this before designing or restyling any book cover — the `buku`
-template cover, or a standalone cover for a longer book. A cover is judged
-at thumbnail size first (one silhouette, a legible title), then at arm's
-length (calm hierarchy, no noise). The rules and the four archetypes below
-are the tested house style; start from a recipe instead of inventing
-decoration.
+A cover is judged in a three-second glance at thumbnail size, then at
+arm's length for craft. Industry-grade covers are not made from a blank
+page and decoration: they pair **real artwork** with **one finished
+layout**, make it the book's own, then look at the render and fix what is
+off.
 
-## Non-negotiable rules
+The layouts live in [`covers/`](covers/INDEX.md) — six tested, image-led
+designs with contact sheets `covers/sheet-1.jpg` and `covers/sheet-2.jpg`.
+The art shelf lives in [`covers/media.md`](covers/media.md): image
+generation prompts and a free photo shelf.
 
-1. **The title is the hero.** On A5 (148×210 mm) with 14 mm side margins
-   the usable measure is ~120 mm. Size the title so it fills 2 lines (3 for
-   long titles) and never leaves a one-word last line:
+## Workflow
 
-   | Title length | Size (Georgia bold) | Expect |
-   |---|---|---|
-   | 1–2 words, ≤12 chars | 52–60 pt | 1–2 lines |
-   | 3–4 words, 13–24 chars | 40–46 pt | 2 lines |
-   | 5+ words, 25–40 chars | 34–40 pt | 2–3 lines |
-   | 40+ chars | 28–32 pt | 3 lines max |
+### 1. Read the brief
 
-   If a word hangs alone on the last line, drop 2–4 pt or narrow the
-   measure until the lines balance.
-2. **One idea per cover.** One graphic gesture at most (a solid disc, a
-   rule, two colour bands, one photo). No stacked ornaments.
-3. **Two fields and one accent.** Paper `#f3ebdd`, ink `#1b1215`, accent
-   blood red `#c8102e` (rose `#e8bfc4` / `#c99aa2` for small type on ink).
-   The accent stays under ~15% of the area. No rainbow palettes, no
-   gradient washes, no drop shadows, no gold.
-4. **Choose one alignment and keep it.** Left-flush for editorial and
-   modernist recipes; centred only if you rewrite the recipe. Never mix.
-5. **Whitespace is design.** Margins 14–16 mm; 35–50% of the cover stays
-   empty. If it looks full, delete decoration before shrinking the title.
-6. **Three levels of type, no more.** Title (Georgia bold, tight leading
-   1.03–1.12, letter-spacing −0.6 to −0.8 px) + one italic subtitle
-   (11–13 pt, muted) + one tracked-caps micro-label (7–10 pt, Helvetica
-   Neue/ Arial 700–800, 2.2–2.8 px tracking) for author/publisher. Body
-   sans is not used on covers. Never below 7 pt.
-7. **Print exactly the supplied copy.** Title, subtitle, author, publisher
-   as provided; no invented taglines, review quotes, badges or "bestseller"
-   marks. If a field is absent, remove its element — do not fill it.
-8. **No clichés.** Banned: full-bleed burgundy/maroon gradient with a
-   double gold/rose frame + centred ornament; photo with vignette and a
-   gold border; title over a busy photo face/skyline; outline-stroke
-   titles; three decorative fonts. These read as template-generated.
-9. **Photography (archetype 4 only).** Use only licence-free photos
-   (Pexels/Unsplash) or the user's own; keep the source file beside the
-   template in `assets/`; pick a calm, uncluttered crop. The title sits on
-   a solid band — never across detail. One photo only, no collage.
-10. **Render the bleed properly.** A cover is its own one-page HTML with
-    `@page { size: A5; margin: 0 }` and a `148mm × 210mm` cover element.
-    Render it separately and merge with the body:
-    `pdfunite cover.pdf body.pdf final.pdf` (see `engine-limits.md`,
-    "Full-bleed cover pages"). The built-in `buku` template keeps its
-    cover in the same render (3 mm bottom strip for page numbers), which
-    is the fallback when no merge tool exists.
+Settle in one pass — do not interrogate the user:
 
-## Cover anatomy (A5, 148 × 210 mm)
+- **Copy:** title, subtitle (optional), author, publisher. These four
+  only. Never invent a tagline, quote, award, or "bestseller" badge.
+- **Genre and mood in three words** (e.g. "calm, literary, timeless";
+  "bold, business, nocturnal").
+- **Trim:** A5 148×210 mm by default (the `buku` interior); another trim
+  scales the layout.
 
-```
-top      14 mm   publisher / imprint  (7.5 pt tracked caps, + small red square)
-         hairline
-                 … empty field (flex spacer) …
-middle   40%     TITLE  (Georgia bold, 2–3 lines, tight leading)
-                 accent rule (18–24 mm × 3–4 px, red)
-                 subtitle (Georgia italic, muted, max 92 mm)
-                 … empty field (flex spacer) …
-bottom   14 mm   author  (10 pt tracked caps, ink)
-```
+### 2. Pick ONE layout
 
-The four recipes below are complete HTML files: save as `cover.html`, fill
-from data with `{{book.title}}`, `{{book.subtitle}}`, `{{book.author}}`,
-`{{book.publisher}}`, render with `blood-pdf render cover.html --data
-data.json -o cover.pdf --paper "148mm 210mm"` (the `@page` size already
-matches A5, so `--paper` is optional).
+Open `covers/sheet-1.jpg` and `covers/sheet-2.jpg` and choose by eye the
+one closest in feel; open its HTML file and read it in full. Tell the user
+in one line which you picked and why — then keep going.
 
-## Archetype 1 — Paper Editorial (default for literary / serious non-fiction)
-
-Warm paper field, ink title, one red rule. Calm, timeless, reads at any
-size. This is the look of the built-in `buku` cover.
-
-```html
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>{{book.title}} — {{book.author}}</title>
-<style>
-  @page { size: A5; margin: 0; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { font-family: Georgia, "Times New Roman", serif; color: #1b1215; }
-  .cover { width: 148mm; height: 210mm; background: #f3ebdd;
-           padding: 15mm 14mm 14mm 14mm; display: flex; flex-direction: column; }
-  .top { display: flex; align-items: center; }
-  .mark { width: 7px; height: 7px; background: #c8102e; margin-right: 3mm; }
-  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt;
-         font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase;
-         color: #7d626a; }
-  .hair { height: 1px; background: #1b1215; margin-top: 4.5mm; }
-  .spacer { flex: 1; }
-  .title { font-size: 42pt; font-weight: 700; line-height: 1.05;
-           letter-spacing: -0.6px; max-width: 110mm; }
-  .bar { width: 22mm; height: 4px; background: #c8102e; margin-top: 7mm; }
-  .sub { font-size: 12.5pt; font-style: italic; line-height: 1.5;
-         color: #6b5358; margin-top: 5mm; max-width: 92mm; }
-  .author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10pt;
-            font-weight: 800; letter-spacing: 2.8px; text-transform: uppercase; }
-</style></head><body>
-<section class="cover">
-  <div class="top"><span class="mark"></span><span class="pub">{{book.publisher}}</span></div>
-  <div class="hair"></div>
-  <div class="spacer"></div>
-  <div class="title">{{book.title}}</div>
-  <div class="bar"></div>
-  <div class="sub">{{book.subtitle}}</div>
-  <div class="spacer"></div>
-  <div class="author">{{book.author}}</div>
-</section>
-</body></html>
-```
-
-For 5+ word titles set `.title { font-size: 38pt; }`; for 1–2 word titles
-`46pt`.
-
-## Archetype 2 — Ink Disc (modernist; business, ideas, bold titles)
-
-Near-black field, one oversized red disc bleeding off the right edge, cream
-serif title low-left. Confident and contemporary.
-
-```html
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>{{book.title}} — {{book.author}}</title>
-<style>
-  @page { size: A5; margin: 0; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { font-family: Georgia, "Times New Roman", serif; }
-  .cover { position: relative; width: 148mm; height: 210mm; background: #1b1215;
-           color: #f4ecdf; overflow: hidden; padding: 15mm 14mm 14mm 14mm;
-           display: flex; flex-direction: column; }
-  .disc { position: absolute; width: 106mm; height: 106mm; border-radius: 50%;
-          background: #c8102e; right: -32mm; top: 22mm; }
-  .top { position: relative; display: flex; align-items: center; }
-  .mark { width: 7px; height: 7px; background: #f4ecdf; margin-right: 3mm; }
-  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt;
-         font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase;
-         color: #c99aa2; }
-  .title { position: relative; margin-top: auto; font-size: 46pt; font-weight: 700;
-           line-height: 1.03; letter-spacing: -0.8px; max-width: 104mm; }
-  .bar { width: 20mm; height: 3px; background: #c8102e; margin-top: 6mm; }
-  .sub { position: relative; font-size: 12.5pt; font-style: italic;
-         line-height: 1.5; color: #e8bfc4; margin-top: 4.5mm; max-width: 88mm; }
-  .author { position: relative; margin-top: 9mm;
-            font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10pt;
-            font-weight: 800; letter-spacing: 2.8px; text-transform: uppercase;
-            color: #f4ecdf; }
-</style></head><body>
-<section class="cover">
-  <div class="disc"></div>
-  <div class="top"><span class="mark"></span><span class="pub">{{book.publisher}}</span></div>
-  <div class="title">{{book.title}}</div>
-  <div class="bar"></div>
-  <div class="sub">{{book.subtitle}}</div>
-  <div class="author">{{book.author}}</div>
-</section>
-</body></html>
-```
-
-For 3-line titles set `.title { font-size: 42pt; }`. The title stays below
-the disc; keep `.disc` at `top: 22mm` so the two never collide.
-
-## Archetype 3 — Colour Bands (graphic; manuals, manifesto-style books)
-
-Three flat bands: red top (publisher), paper middle (title block bottom),
-ink footer (author). Strong shelf presence, zero imagery.
-
-```html
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>{{book.title}} — {{book.author}}</title>
-<style>
-  @page { size: A5; margin: 0; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { font-family: Georgia, "Times New Roman", serif; color: #1b1215; }
-  .cover { width: 148mm; height: 210mm; display: flex; flex-direction: column; }
-  .band-top { height: 52mm; background: #c8102e; padding: 14mm 14mm 0 14mm;
-              display: flex; align-items: flex-start; }
-  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt;
-         font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase;
-         color: #ffe9eb; }
-  .band-mid { flex: 1; background: #f3ebdd; padding: 12mm 14mm;
-              display: flex; flex-direction: column; justify-content: flex-end; }
-  .title { font-size: 40pt; font-weight: 700; line-height: 1.05;
-           letter-spacing: -0.6px; max-width: 110mm; }
-  .sub { font-size: 12pt; font-style: italic; line-height: 1.5;
-         color: #6b5358; margin-top: 5mm; max-width: 92mm; }
-  .band-bot { height: 34mm; background: #1b1215; padding: 0 14mm;
-              display: flex; align-items: center; }
-  .author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10pt;
-            font-weight: 800; letter-spacing: 2.8px; text-transform: uppercase;
-            color: #f4ecdf; }
-</style></head><body>
-<section class="cover">
-  <div class="band-top"><span class="pub">{{book.publisher}}</span></div>
-  <div class="band-mid">
-    <div class="title">{{book.title}}</div>
-    <div class="sub">{{book.subtitle}}</div>
-  </div>
-  <div class="band-bot"><span class="author">{{book.author}}</span></div>
-</section>
-</body></html>
-```
-
-## Archetype 4 — Photo Band (memoir, travel, photo-led books)
-
-One calm photo in the top 55%, a paper band below with the title block.
-The title never sits over the photo. Only use when a strong, licence-free
-photo exists; otherwise pick archetype 1–3.
-
-```html
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>{{book.title}} — {{book.author}}</title>
-<style>
-  @page { size: A5; margin: 0; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { font-family: Georgia, "Times New Roman", serif; color: #1b1215; }
-  .cover { width: 148mm; height: 210mm; display: flex; flex-direction: column;
-           background: #f3ebdd; }
-  .photo { height: 116mm; background-image: url("assets/photo.jpg");
-           background-size: cover; background-position: center 35%; }
-  .band { flex: 1; padding: 11mm 14mm 12mm 14mm; display: flex; flex-direction: column; }
-  .title { font-size: 24pt; font-weight: 700; line-height: 1.12; letter-spacing: -0.4px; }
-  .bar { width: 18mm; height: 3px; background: #c8102e; margin-top: 5mm; }
-  .sub { font-size: 11pt; font-style: italic; line-height: 1.45;
-         color: #6b5358; margin-top: 4mm; max-width: 96mm; }
-  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
-  .author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9pt;
-            font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; }
-  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7pt;
-         font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase;
-         color: #7d626a; }
-</style></head><body>
-<section class="cover">
-  <div class="photo"></div>
-  <div class="band">
-    <div class="title">{{book.title}}</div>
-    <div class="bar"></div>
-    <div class="sub">{{book.subtitle}}</div>
-    <div class="foot"><span class="author">{{book.author}}</span><span class="pub">{{book.publisher}}</span></div>
-  </div>
-</section>
-</body></html>
-```
-
-Long titles: drop `.title` to 21 pt (or 20 pt for 5+ words) and check the
-last line is not a lone word. Photo sourcing: download ≥ 2000 px on the
-long edge, crop to keep one clear subject, save as `assets/photo.jpg`
-beside the template. Optional tonal unity: overlay a warm wash or pre-tone
-the image (Bediz/Python) toward ink and cream before using it.
-
-## Choosing a recipe
-
-| Book | Use |
+| Need | Pick |
 |---|---|
-| Literary fiction, essays, history, serious non-fiction | 1 — Paper Editorial |
-| Business, ideas, technology, a strong short title | 2 — Ink Disc |
-| Practical guides, manifestos, "big idea" books | 3 — Colour Bands |
-| Memoir, travel, nature, a book carried by its photography | 4 — Photo Band |
+| Editorial illustration, calm light top zone | 01 Title Zone |
+| Any strong photo/art, cinematic | 02 Scrim |
+| Portrait/business photo, subject upper 60% | 03 Ink Band |
+| Landscape/art, gallery calm | 04 Top Art Band |
+| Art/design/architecture, catalogue feel | 05 Gallery Plate |
+| Poetry/nature/literary, centered subject | 06 Arch |
 
-When in doubt, use **1 — Paper Editorial**: it is the hardest to get wrong.
+One layout per cover. A second may donate one idea (a rule, a bar); never
+blend three.
 
-## Full-bleed workflow (short form)
+### 3. Get the artwork
 
-1. Save the chosen recipe as `cover.html` on the A5 trim; fill via
-   `--data` or edit the copy directly.
-2. Render the cover: `blood-pdf render cover.html --data data.json -o cover.pdf`.
-3. Render the body without its cover page (e.g. the `buku` chapters, or a
-   template copy with the cover section removed) to `body.pdf`.
-4. Merge: `pdfunite cover.pdf body.pdf final.pdf`. Verify page 1 corners
-   are the cover field colour (not white) and the page count added by one.
+Every layout is image-led. In order of preference:
 
-## Cover QA (blocking if failed)
+1. **The user's own image** (author photo, brand art, archival shot).
+2. **Generate it** — use the image-generation tool if you have one, with
+   the prompts in `covers/media.md`. Ask for 2:3 portrait, no text, one
+   calm negative zone for the title, limited palette.
+3. **Stock photo** — pick by eye on `covers/media-sheet.jpg`, download at
+   `w=2400` into `assets/` (URLs in `covers/media.md`).
+4. No image generator, no suitable stock, and the user has no art: say so
+   and ask for their image. Do not ship a bare typographic box or a fake
+   image placeholder — that is not an industry-grade cover.
 
-- **Thumbnail test:** shrink to ~140 px wide — can you still read the title
-  and name the one graphic idea? If not, enlarge the title or delete
-  decoration.
-- **Orphan test:** no last line of one short word; title ≤ 3 lines; no
-  hyphen-broken title lines (`hyphens: none` default; keep widths as above).
-- **Contrast:** ink/paper and cream/ink combinations only; muted subtitle
-  (`#6b5358`) never smaller than 10 pt; accent red never used for body
-  text.
-- **Copy check:** title, subtitle, author, publisher exact and complete
-  (no placeholder braces, no invented lines).
-- **Layout check:** all text ≥ 12 mm from the trim; alignment consistent;
-  at most 3 type sizes; at most 1 accent rule/shape.
-- **Print check:** page is exactly the trim (A5 = 148×210 mm or the chosen
-  trim); full-bleed covers reach all four edges after the merge; body pages
-  keep their normal margins and page numbers.
+Save the art in `assets/`. Inspect it before building: faces/hands/lettering
+artifacts (if generated), busy detail under the text zone, and whether a
+crop keeps the subject and the calm zone.
 
-## Anti-patterns seen in the wild
+### 4. Make it theirs
 
-- Burgundy gradient + double border + centred ornament (the old `buku`
-  look) — reads as generic template.
-- Photo with a dark vignette and a title laid across the subject's face or
-  a bright sky.
-- Three fonts (display serif + script + sans) and multiple accent colours.
-- Gold lines, drop shadows, outline-stroke display text, badges ("#1
-  BESTSELLER"), fake stickers.
-- Subtitle printed as a second equal-weight headline, or a tiny 5–6 pt
-  imprint that disappears in print.
-- A cover that fills every square millimetre — no breathing room left.
+- Copy the chosen HTML to `cover.html` beside `assets/`.
+- Replace `{{book.title}}`, `{{book.subtitle}}`, `{{book.author}}`,
+  `{{book.publisher}}` (or fill with `--data data.json`).
+- Point the CSS `url("assets/…")` at the art; set `background-position`
+  so the subject lands where the layout expects and the text zone stays
+  calm. If the art's quiet zone is dark, switch the layout's text colours
+  to cream/rose.
+- Tune the title size with the table below; balance the line breaks.
+- Keep the layout's alignment and hierarchy. One accent colour only.
+
+### 5. Build the full-bleed cover
+
+Render the cover as its own one-page HTML (`@page { size: A5; margin: 0 }`,
+`148mm × 210mm` cover block), render the book body separately, and merge:
+
+```bash
+blood-pdf render cover.html --data data.json -o cover.pdf
+blood-pdf render buku-body.html --data data.json -o body.pdf
+pdfunite cover.pdf body.pdf final.pdf
+```
+
+Details and the single-render fallback (the built-in `buku` template)
+are in `engine-limits.md`, "Full-bleed cover pages". A cover PDF with the
+wrong trim, white margins, or an extra blank page is blocking.
+
+### 6. Look once, fix what matters
+
+Rasterise page 1 (≈110 dpi) and **look at it** at full size, and again
+shrunk to a ~140 px thumbnail. Score it honestly against the rubric
+below. Fix every blocking problem and the two weakest scores; re-render
+once. If you cannot rasterise, say the cover was not visually checked.
+
+**Blocking (fail whatever else is good):**
+
+- text overlapping busy detail, or contrast too low to read;
+- missing/extra placeholders or page count wrong after the merge;
+- white strip on a full-bleed cover, text clipped, or overflow;
+- a title broken to a lone word on its last line, or > 3 lines;
+- invented copy, placeholder braces in the render, or a stock photo
+  presented as the author.
+
+**Score 1–10 each — aim for average 8+, no score under 7:**
+
+1. **First glance.** One focal point; you get the book's promise in three
+   seconds; it looks made by a studio, not a template.
+2. **Signature.** One memorable thing (the artwork, a disc, the rail,
+   the arch, a material) — not five competing tricks.
+3. **Typography.** Confident display type, tight leading, clean tracking;
+   at most 3 sizes and 1–2 families; nothing default-looking.
+4. **Composition & space.** Deliberate margins and negative space; the
+   eye travels title → subtitle → author; nothing crowded.
+5. **Colour & contrast.** At most 2 fields + 1 accent; text always
+   readable over art; no gradient mud.
+6. **Art / media.** The image feels composed for this cover: right crop,
+   subject clear, calm text zone, good resolution (no pixelation).
+7. **Copy.** Exact title/subtitle/author/publisher; no invented wording.
+8. **Craft.** Baseline alignment, even tracking, rule weights consistent,
+   no stray frames/shadows/edges.
+9. **Thumbnail.** At 140 px the title still reads and the silhouette is
+   clear — the shelf test.
+10. **Print/bleed.** Full-bleed edges clean, no clipping at the trim,
+    body pages untouched, page count = cover + body.
+
+**Common high-impact fixes:**
+
+| Problem | Fix |
+|---|---|
+| Looks generic | Stronger art direction (generate/stock); bigger title; remove decoration |
+| Looks busy | Crop tighter on one subject; drop accessories; let the art breathe |
+| Art fights the text | Re-crop with `background-position`; switch to a layout with a solid band (02/03/04); darken with a scrim |
+| Flat / cheap | Replace the weak photo or generated art; use 2K art; change palette to match the art |
+| Title wraps awkwardly | Drop 2–4 pt, narrow `max-width`, or switch layout (e.g. 01 → 02) |
+| Reads as template | Replace the sample art; change palette to the book's; make the title the hero |
+
+### 7. Deliver
+
+Tell the user: the finished PDF path, the layout number + name used, and
+where the artwork came from (user file / generated / Pexels id). Note
+anything worth swapping (e.g. "replace the stock photo with your own").
+
+## Numbers
+
+**Trim & margins (A5 148×210):** full-bleed cover 148×210 mm; inner
+margins 14–16 mm; keep all type ≥ 12 mm from the trim.
+
+**Title (Georgia bold)** — choose size by title length, then fix line
+breaks:
+
+| Title length | Size | Expect |
+|---|---|---|
+| 1–2 words, ≤ 12 chars | 52–60 pt | 1–2 lines |
+| 3–4 words, 13–24 chars | 40–48 pt | 2 lines |
+| 5+ words, 25–40 chars | 32–40 pt | 2–3 lines |
+| 40+ chars | 26–30 pt | 3 lines max |
+
+Title line-height 1.03–1.14, letter-spacing −0.6 to −0.8 px; uppercase
+sans titles (05 Gallery Plate) 32–44 pt, line-height 0.95–1.02, tracking
+−1 to −1.4 px. Never leave a one-word last line if a 2–4 pt change
+balances it.
+
+**Other type:** subtitle Georgia italic 10.5–13 pt, line-height 1.45–1.5,
+max-width 88–100 mm; author / publisher / kicker Helvetica Neue (Arial)
+700–800, uppercase, letter-spacing 2.2–2.8 px; author 9.5–10 pt, publisher
+7–7.5 pt. Never below 7 pt. At most 3 type sizes on a cover (display,
+subtitle, micro-label).
+
+**Colour:** paper `#f3ebdd` / cream `#f4eee2`, ink `#1b1215`, blood red
+`#c8102e`, muted ink `#6b5358` / `#7d626a`, rose on ink `#e8bfc4`.
+The accent covers ≤ 15% of the area. No new colours except inside the art.
+
+**Rhythm:** 35–50% of the cover is quiet; the art is the one graphic
+gesture; one accent rule or band — never frames, never drop shadows.
+
+## Photo & art rules
+
+- 2:3 portrait, ≥ 832×1248 px (2K generated art is better); never a small,
+  compressed, or watermarked file.
+- One clear subject and **one calm zone** where the layout puts the type.
+- No text in the art — typography is HTML.
+- No busy detail under a title; no low-contrast text on a busy photo.
+- Palette: at most 2 dominant colours + 1 accent, matching the layout.
+- Record the art source (prompt or Pexels id + URL) and pass it on;
+  never present a stock person as the author.
+
+## Anti-patterns (why AI covers look cheap)
+
+- A plain type-only cover with no artwork, or a fake grey image box.
+- A photo with a dark vignette and the title across the subject's face
+  or a bright sky; a gradient from maroon to black with a gold double
+  frame and a centred ornament.
+- Three fonts (script + serif + sans) and several accents.
+- Gold lines, drop shadows, embossed text, outline-stroke display type,
+  badges ("#1 BESTSELLER"), fake stickers.
+- Equal-weight title + subtitle; tiny 5–6 pt imprint; dotted borders.
+- A cover filled edge to edge with no breathing room.
+- Stock photo of a person presented as the author, or generated art full
+  of lettering artifacts.
+
+## Files
+
+- `covers/INDEX.md` — the six layouts, how to choose and use them.
+- `covers/sheet-1.jpg`, `covers/sheet-2.jpg` — contact sheets to pick by eye.
+- `covers/media.md` + `covers/media-sheet.jpg` — image prompts and the
+  free photo shelf.
+- `covers/assets/` — sample art for the layouts (replace it).
+- `engine-limits.md` — full-bleed build details and engine CSS limits.
+- `review.md` — the general visual review rubric for interior pages.

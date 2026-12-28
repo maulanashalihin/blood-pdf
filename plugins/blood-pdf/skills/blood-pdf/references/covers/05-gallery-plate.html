@@ -1,0 +1,35 @@
+<!-- 05 · Gallery Plate — image-led
+     Mood: artistic, modern, catalogue. Best for: art, design, architecture, cultural commentary.
+     Signature: framed art plate inset on paper, bold uppercase sans title below, red bar and author at the foot.
+     Art: any landscape-friendly crop of a 2:3 or landscape image; adjust background-position to pick the plate (assets/art-quiet-confidence.webp).
+     Palette: paper #f3ebdd · ink #1b1215 · red #c8102e · muted #6b5358 (+ art)
+     Data: {{book.title}} {{book.subtitle}} {{book.author}} {{book.publisher}} -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{book.title}} — {{book.author}}</title>
+<style>
+  @page { size: A5; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: Georgia, "Times New Roman", serif; color: #1b1215; }
+  .cover { width: 148mm; height: 210mm; background: #f3ebdd; padding: 14mm 14mm 13mm 14mm; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; }
+  .mark { width: 7px; height: 7px; background: #c8102e; margin-right: 3mm; }
+  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: #7d626a; }
+  .plate { width: 120mm; height: 98mm; margin-top: 7mm; background-image: url("assets/art-quiet-confidence.webp"); background-size: cover; background-position: center 72%; }
+  .title { margin-top: 9mm; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 27pt; font-weight: 800; text-transform: uppercase; line-height: 1.02; letter-spacing: -0.8px; max-width: 116mm; }
+  .sub { font-size: 11pt; font-style: italic; line-height: 1.45; color: #6b5358; margin-top: 4mm; max-width: 108mm; }
+  .spacer { flex: 1; }
+  .bar { width: 18mm; height: 3px; background: #c8102e; margin-bottom: 3mm; }
+  .author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5pt; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; }
+</style></head><body>
+<section class="cover">
+  <div class="top"><span class="mark"></span><span class="pub">{{book.publisher}}</span></div>
+  <div class="plate"></div>
+  <div class="title">{{book.title}}</div>
+  <div class="sub">{{book.subtitle}}</div>
+  <div class="spacer"></div>
+  <div class="bar"></div>
+  <div class="author">{{book.author}}</div>
+</section>
+</body></html>
+

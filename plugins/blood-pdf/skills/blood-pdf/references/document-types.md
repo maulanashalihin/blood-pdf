@@ -14,7 +14,7 @@ template file for the exact placeholder schema and copy the matching
 | `surat` | A4 / Letter | 1 | Formal correspondence (letters) | Restrained letterhead, double rule with red segment, serif body, red-bar subject, signature rule |
 | `resume` | A4 | 1 | CV / résumé (one page) | 38pt name, red uppercase headline, 4-column contact strip, tinted sidebar with red top rule, experience timeline |
 | `slides` | 16:9 (338.7×190.5mm) | 3 | Pitch decks, presentation handouts | Burgundy gradient title slide with arc cover art; content slides with 44pt headline, 3 bullets, one 60pt hero stat |
-| `buku` | A5 (148×210mm) | 4 | Books / booklets with chapters | Paper-editorial cover (ink serif title, red rule; `references/book-cover.md`); chapter opener with drop cap and centered pull-quote |
+| `buku` | A5 (148×210mm) | 4 | Books / booklets with chapters | Title Zone art cover (illustration + ink serif title + red rule; `references/book-cover.md`); chapter opener with drop cap and centered pull-quote |
 | `certificate` | A4 landscape (297×210mm) | 1 | Certificates of completion / achievement | Burgundy outer frame, cream paper, double border, 36pt serif title, 40pt recipient, 27mm seal, two signatures |
 | `menu` | A4 | 1 | Restaurant / café menu | Full-bleed cream sheet, 42pt serif title, dotted leaders, red prices, italic dish notes, section notes |
 | `newsletter` | A4 | 2 | Editorial newsletter / magazine brief | Newspaper masthead, 35pt serif cover headline, drop cap, dark "In this issue" sidebar with quote, page-2 story rows + burgundy closing band |

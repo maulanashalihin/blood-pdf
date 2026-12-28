@@ -1,0 +1,35 @@
+<!-- 02 · Full-bleed Scrim — image-led
+     Mood: cinematic, dramatic, bestseller. Best for: memoir, narrative non-fiction, big-idea books.
+     Signature: full-bleed art with a bottom dark gradient scrim; cream serif title over the scrim.
+     Art: 2:3 portrait with the subject in the upper half (assets/art-quiet-door.webp). Replace url(...), set background-position to place the subject top/right.
+     Palette: ink scrim · cream #f7efe3 · rose #e3cbc9 (+ art)
+     Data: {{book.title}} {{book.subtitle}} {{book.author}} {{book.publisher}} -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{book.title}} — {{book.author}}</title>
+<style>
+  @page { size: A5; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: Georgia, "Times New Roman", serif; }
+  .cover { position: relative; width: 148mm; height: 210mm; overflow: hidden; color: #f7efe3; }
+  .bg { position: absolute; left: 0; top: 0; width: 148mm; height: 210mm; background-image: url("assets/art-quiet-door.webp"); background-size: cover; background-position: center; }
+  .scrim { position: absolute; left: 0; bottom: 0; width: 148mm; height: 118mm; background: linear-gradient(to top, rgba(14,8,9,0.97) 0%, rgba(14,8,9,0.88) 40%, rgba(14,8,9,0) 100%); }
+  .content { position: absolute; left: 14mm; right: 14mm; top: 14mm; bottom: 12mm; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; }
+  .mark { width: 7px; height: 7px; background: #f7efe3; margin-right: 3mm; }
+  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: #f7efe3; }
+  .title { margin-top: auto; font-size: 40pt; font-weight: 700; line-height: 1.03; letter-spacing: -0.6px; max-width: 112mm; }
+  .sub { font-size: 11pt; font-style: italic; line-height: 1.45; color: #e3cbc9; margin-top: 4mm; max-width: 100mm; }
+  .author { margin-top: 6mm; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10pt; font-weight: 800; letter-spacing: 2.8px; text-transform: uppercase; }
+</style></head><body>
+<section class="cover">
+  <div class="bg"></div><div class="scrim"></div>
+  <div class="content">
+    <div class="top"><span class="mark"></span><span class="pub">{{book.publisher}}</span></div>
+    <div class="title">{{book.title}}</div>
+    <div class="sub">{{book.subtitle}}</div>
+    <div class="author">{{book.author}}</div>
+  </div>
+</section>
+</body></html>
+

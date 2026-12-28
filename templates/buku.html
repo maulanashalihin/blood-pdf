@@ -47,16 +47,22 @@
   }
 
   /* ---------- cover ----------
-     Paper-editorial cover (see references/book-cover.md, archetype 1).
-     Full-bleed in a single render: @page margins are 0 on top/right/left
-     and 3mm at the bottom (margin-box page numbers need the strip).
-     The cover section fills the sheet (148mm x 207mm); chapter margins
-     are recreated with padding on .chapter below. */
+     Layout 01 · Title Zone (references/covers/01-title-zone.html) with
+     the bundled sample art assets/buku-cover.webp — replace the art per
+     book. Full-bleed in a single render: @page margins are 0 on
+     top/right/left and 3mm at the bottom (margin-box page numbers need
+     the strip). The cover section fills the sheet (148mm x 207mm);
+     chapter margins are recreated with padding on .chapter below. */
   .cover {
+    width: 148mm;
     height: 207mm;
-    background: #f3ebdd;
-    padding: 15mm 14mm 13mm 14mm;
+    background-color: #f3ebdd;
+    background-image: url("assets/buku-cover.webp");
+    background-size: cover;
+    background-position: center top;
+    padding: 14mm 14mm 12mm 14mm;
     display: flex; flex-direction: column;
+    color: var(--ink);
     break-after: page;
   }
   .cover .c-top { display: flex; align-items: center; }
@@ -64,24 +70,25 @@
   .cover .c-pub {
     font-family: "Helvetica Neue", Arial, sans-serif;
     font-size: 7.5pt; font-weight: 700; letter-spacing: 2.6px;
-    text-transform: uppercase; color: #7d626a;
+    text-transform: uppercase; color: #6b5358;
   }
-  .cover .c-hair { height: 1px; background: var(--ink); margin-top: 4.5mm; }
-  .cover .c-spacer { flex: 1; }
   .cover .c-title {
+    margin-top: 22mm;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 40pt; font-weight: 700; line-height: 1.05;
-    letter-spacing: -0.6px; color: var(--ink); max-width: 110mm;
+    font-size: 38pt; font-weight: 700; line-height: 1.03;
+    letter-spacing: -0.6px; color: var(--ink); max-width: 112mm;
   }
-  .cover .c-bar { width: 22mm; height: 4px; background: var(--red); margin-top: 7mm; }
+  .cover .c-bar { width: 22mm; height: 4px; background: var(--red); margin-top: 6mm; }
   .cover .c-sub {
+    margin-top: 4mm;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 12pt; font-style: italic; line-height: 1.5;
-    color: #6b5358; margin-top: 5mm; max-width: 92mm;
+    font-size: 10.5pt; font-style: italic; line-height: 1.45;
+    color: #6b5358; max-width: 90mm;
   }
   .cover .c-author {
+    margin-top: 5mm;
     font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 10pt; font-weight: 800; letter-spacing: 2.8px;
+    font-size: 9.5pt; font-weight: 800; letter-spacing: 2.8px;
     text-transform: uppercase; color: var(--ink);
   }
 
@@ -132,12 +139,9 @@
 
 <section class="cover">
   <div class="c-top"><span class="c-mark"></span><span class="c-pub">{{book.publisher}}</span></div>
-  <div class="c-hair"></div>
-  <div class="c-spacer"></div>
   <div class="c-title">{{book.title}}</div>
   <div class="c-bar"></div>
   <div class="c-sub">{{book.subtitle}}</div>
-  <div class="c-spacer"></div>
   <div class="c-author">{{book.author}}</div>
 </section>
 

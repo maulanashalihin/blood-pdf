@@ -199,7 +199,7 @@ When working from the skill folder before setup, read `references/`,
    | `surat` | A4 / Letter | Formal letters: letterhead, serif body, signature block |
    | `resume` | A4 | One-page CV/résumé: name masthead, profile, experience, sidebar |
    | `slides` | 16:9 | Presentation decks: title slide + content slides with one hero stat each |
-   | `buku` | A5 | Books/booklets: paper-editorial cover + chapters with drop caps and pull-quotes |
+   | `buku` | A5 | Books/booklets: Title Zone art cover + chapters with drop caps and pull-quotes |
    | `certificate` | A4 landscape | Certificates of completion/achievement: frame, seal, signatures |
    | `menu` | A4 | Restaurant/café menus: cream sheet, dotted leaders, red prices |
    | `newsletter` | A4 | Two-page editorial newsletters: masthead, cover story, sidebar, story rows |
@@ -214,9 +214,11 @@ When working from the skill folder before setup, read `references/`,
      charts, first-impression rules with numbers.
    - `references/techniques/INDEX.md` (plus `layout.md`, `data-viz.md`,
      `decorative.md`) — copy-ready, engine-tested recipes.
-   - `references/book-cover.md` — book-cover design: 4 tested archetypes
-     (paper editorial, ink disc, colour bands, photo band), title sizing,
-     full-bleed workflow, cover QA.
+   - `references/book-cover.md` — book-cover playbook: pick one of 10
+     reference layouts by eye (`references/covers/sheet-1.jpg` /
+     `sheet-2.jpg`), art shelf (generate prompts + free stock photos in
+     `references/covers/media.md`), title sizing, look-and-fix rubric,
+     full-bleed workflow.
    - `references/engine-limits.md` — supported CSS and known engine gaps.
    - `references/review.md` — blocking defects, 1–10 rubric, fix loop.
 
@@ -229,9 +231,12 @@ When working from the skill folder before setup, read `references/`,
   or write fresh HTML from scratch. `blood-pdf render` accepts any HTML path,
   with or without `--data`.
 - Book covers: read `references/book-cover.md` before designing one (the
-  `buku` cover is its archetype 1). Start from one of its four recipes
-  rather than inventing cover art; for a full-bleed cover render it
-  separately and merge (see `references/engine-limits.md`).
+  `buku` cover is layout 01). Choose ONE layout by eye from
+  `references/covers/sheet-1.jpg` / `sheet-2.jpg`; for image-led layouts
+  get real art — generate it or take a free photo from
+  `references/covers/media.md` — never leave a fake image box. For a
+  full-bleed cover render it separately and merge (see
+  `references/engine-limits.md`).
 - If you copy a template elsewhere, copy `templates/assets/` beside it too
   (relative `src="assets/…"` resolves against the template file).
 - Never stretch a template to a paper class it was not designed for (slides

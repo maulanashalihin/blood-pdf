@@ -1,0 +1,37 @@
+<!-- 01 · Title Zone — image-led
+     Mood: editorial, illustrated, contemporary. Best for: literary non-fiction, essays, memoir.
+     Signature: full-bleed artwork; title sits in the art's own calm, light upper zone (ink text).
+     If the quiet zone is dark, switch all text to cream #f4ecdf / rose #e8bfc4.
+     Art: 2:3 portrait with a calm, empty top ~40% (assets/art-quiet-confidence.webp). Replace url(...) with your art, keep background-position: center top.
+     Palette: ink #1b1215 · red #c8102e · muted #6b5358 (+ art)
+     Data: {{book.title}} {{book.subtitle}} {{book.author}} {{book.publisher}} -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{book.title}} — {{book.author}}</title>
+<style>
+  @page { size: A5; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: Georgia, "Times New Roman", serif; color: #1b1215; }
+  .cover { position: relative; width: 148mm; height: 210mm; overflow: hidden; }
+  .bg { position: absolute; left: 0; top: 0; width: 148mm; height: 210mm; background-image: url("assets/art-quiet-confidence.webp"); background-size: cover; background-position: center top; }
+  .content { position: relative; padding: 14mm 14mm 12mm 14mm; display: flex; flex-direction: column; height: 210mm; }
+  .top { display: flex; align-items: center; }
+  .mark { width: 7px; height: 7px; background: #c8102e; margin-right: 3mm; }
+  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: #6b5358; }
+  .title { margin-top: 22mm; font-size: 38pt; font-weight: 700; line-height: 1.03; letter-spacing: -0.6px; max-width: 112mm; }
+  .bar { width: 22mm; height: 4px; background: #c8102e; margin-top: 6mm; }
+  .sub { font-size: 10.5pt; font-style: italic; line-height: 1.45; color: #6b5358; margin-top: 4mm; max-width: 90mm; }
+  .author { margin-top: 5mm; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5pt; font-weight: 800; letter-spacing: 2.8px; text-transform: uppercase; }
+</style></head><body>
+<section class="cover">
+  <div class="bg"></div>
+  <div class="content">
+    <div class="top"><span class="mark"></span><span class="pub">{{book.publisher}}</span></div>
+    <div class="title">{{book.title}}</div>
+    <div class="bar"></div>
+    <div class="sub">{{book.subtitle}}</div>
+    <div class="author">{{book.author}}</div>
+  </div>
+</section>
+</body></html>
+

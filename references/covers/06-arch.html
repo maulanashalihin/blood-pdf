@@ -1,0 +1,31 @@
+<!-- 06 · Arch — image-led
+     Mood: elegant, classic-contemporary, lyrical. Best for: poetry, memoir, nature, literary fiction.
+     Signature: arch-cropped artwork centered on paper, centered serif title below, small author at the foot.
+     Art: 2:3 portrait with one clear subject centered (assets/art-quiet-door.webp); the arch crops a rounded-top window — use background-position: center 30%.
+     Palette: paper #f3ebdd · ink #1b1215 · muted #6b5358 (+ art)
+     Data: {{book.title}} {{book.subtitle}} {{book.author}} {{book.publisher}} -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{book.title}} — {{book.author}}</title>
+<style>
+  @page { size: A5; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: Georgia, "Times New Roman", serif; color: #1b1215; }
+  .cover { width: 148mm; height: 210mm; background: #f3ebdd; padding: 14mm 14mm 13mm 14mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pub { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: #7d626a; }
+  .arch { width: 92mm; height: 108mm; margin-top: 6mm; border-radius: 46mm 46mm 0 0; background-image: url("assets/art-quiet-door.webp"); background-size: cover; background-position: center 30%; }
+  .title { font-size: 25pt; font-weight: 700; line-height: 1.1; letter-spacing: -0.2px; max-width: 108mm; margin-top: 7mm; }
+  .sub { font-size: 10.5pt; font-style: italic; line-height: 1.45; color: #6b5358; max-width: 100mm; margin-top: 3mm; }
+  .spacer { flex: 1; }
+  .author { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5pt; font-weight: 800; letter-spacing: 2.8px; text-transform: uppercase; }
+</style></head><body>
+<section class="cover">
+  <div class="pub">{{book.publisher}}</div>
+  <div class="arch"></div>
+  <div class="title">{{book.title}}</div>
+  <div class="sub">{{book.subtitle}}</div>
+  <div class="spacer"></div>
+  <div class="author">{{book.author}}</div>
+</section>
+</body></html>
+
