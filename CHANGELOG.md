@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-28
+
+- Rebrand to the Blood identity: the previous generic navy/teal palette is
+  replaced across all templates by blood red (`#e0112e` accents, `#8f0e22`
+  bands/headers) with rose tints; green is kept only for positive financial
+  deltas. Example PDFs and the product gallery re-rendered accordingly.
+
 ## 0.2.0 — 2026-12-28
 
 - New templates for every paper class in the AGENTS.md standard:
