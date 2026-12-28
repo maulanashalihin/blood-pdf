@@ -7,7 +7,7 @@ templates; code lives in the named template if you want the full context.
 ## How to choose a signature
 
 Pick **one signature idea per document** — the thing the reader remembers:
-a single hero number, a masthead with strong rules, a framed cover, a dark
+a single hero number, a masthead with strong rules, a typographic cover, a dark
 total panel, a drop cap and pull quote, a Gantt timeline, or a poster-scale
 title. Add 1–3 quiet supporting techniques (hairlines, kicker labels, one
 red accent). Never stack every technique on one page.
@@ -20,7 +20,7 @@ red accent). Never stack every technique on one page.
 | surat | Restrained letterhead with double rule + red segment | Red-bar subject, serif body, signature rule |
 | resume | 38pt name + tinted sidebar | Red square section markers, dash bullets |
 | slides | Contrast title slide with arc artwork | One 60pt hero stat per content slide, kicker bars |
-| buku | Framed burgundy cover | Drop cap, centered pull-quote with rules |
+| buku | Paper-editorial cover (ink title, red rule) | Drop cap, centered pull-quote with rules |
 | certificate | Burgundy frame + cream paper + seal | Serif hierarchy, signature lines |
 | menu | Cream sheet + serif title + dotted leaders | Section notes, red prices |
 | newsletter | Newspaper masthead + cover headline | Dark sidebar quote, story rows, CTA band |
@@ -50,7 +50,8 @@ red accent). Never stack every technique on one page.
 | CSS ornament (lines + rotated diamond) | decorative.md | Menu, certificate, book, editorial |
 | SVG arc cover art in `templates/assets/` | decorative.md | Title slides, posters, dark covers |
 | Outlined watermark year | decorative.md | Posters, certificates, covers |
-| Gradient panels and full-bleed covers | decorative.md | Title slides, certificate frames, CTA bands |
+| Gradient panels | decorative.md | Title slides, certificate frames, CTA bands |
+| Book cover archetypes (4) + title sizing + cover QA | [../book-cover.md](../book-cover.md) | Any book cover |
 
 ## Rules that apply to every recipe
 

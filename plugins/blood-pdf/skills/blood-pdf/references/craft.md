@@ -132,7 +132,7 @@ Rules:
 | `surat` | A4, 1 p | Restrained letterhead, red rule, serif letter body, signature line | Quiet, formal |
 | `resume` | A4, 1 p | 38pt name + red headline + tinted sidebar with red top rule | Personal, crisp |
 | `slides` | 16:9 | Burgundy gradient title slide + one 60pt hero stat per content slide | Bold, sparse |
-| `buku` | A5 | Framed burgundy cover, serif title, ornament; interior drop cap + centered quote | Literary, calm |
+| `buku` | A5 | Paper-editorial cover (ink serif title, red rule, red mark); interior drop cap + centered quote; see `book-cover.md` | Literary, calm |
 | `certificate` | A4 landscape | Burgundy frame, cream paper, 36pt serif title, 40pt recipient, seal | Ceremonial, generous |
 | `menu` | A4 | Cream paper, 42pt serif title, dotted leaders, red prices | Appetising, editorial |
 | `newsletter` | A4, 2 pp | Newspaper masthead, 35pt serif headline, dark sidebar with quote | Journalistic, dense |
@@ -166,7 +166,7 @@ feature, not a failure of nerve.
 
 - `templates/assets/cover-art.svg` — concentric arcs for title slides,
   posters, dark covers (rose/red arcs on transparent).
-- `templates/assets/ornament.svg` — diamond rule for book covers.
+- `templates/assets/ornament.svg` — hairline + diamond rule ornament (legacy; the `buku` cover no longer uses it).
 - `templates/assets/seal.svg` — circular seal for certificates.
 - Relative `src` paths resolve against the template file: the CLI writes
   the rendered HTML beside the template. When copying a template elsewhere,

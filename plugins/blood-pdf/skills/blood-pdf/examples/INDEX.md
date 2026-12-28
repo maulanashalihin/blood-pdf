@@ -18,7 +18,7 @@ data is fictional; copy a JSON file, replace the values, and render.
 | [menu](../gallery/menu.png) | `menu` | A4 · 1 | Restaurant or café menu on a cream sheet with dotted leaders | [menu.json](menu.json) | [menu.pdf](menu.pdf) |
 | [certificate](../gallery/certificate.png) | `certificate` | A4 landscape · 1 | Certificate of completion/achievement with frame and seal | [certificate.json](certificate.json) | [certificate.pdf](certificate.pdf) |
 | [slides](../gallery/slides.png) | `slides` | 16:9 · 3 | Presentation deck: title slide + content slides with hero stats | [slides.json](slides.json) | [slides.pdf](slides.pdf) |
-| [buku](../gallery/buku.png) | `buku` | A5 · 4 | Book with framed cover, chapters, drop caps, pull-quotes | [buku.json](buku.json) | [buku.pdf](buku.pdf) |
+| [buku](../gallery/buku.png) | `buku` | A5 · 4 | Book with paper-editorial cover, chapters, drop caps, pull-quotes | [buku.json](buku.json) | [buku.pdf](buku.pdf) |
 | [poster](../gallery/poster.png) | `poster` | A3 · 1 | Event poster: giant title, ruled info rows, speakers, watermark | [poster.json](poster.json) | [poster.pdf](poster.pdf) |
 
 ## How examples relate to the templates

@@ -92,12 +92,22 @@ test files; respect them or a template will silently degrade.
 
 ## Full-bleed cover pages
 
-A single render cannot bleed: `@page` margins apply to every page, and
-the engine ignores named pages (`page: cover`), `@page :first { margin: 0 }`,
-and negative margins (all three verified against the pinned engine).
-The built-in `buku` cover therefore fills the content box exactly
-(edge to edge within the page margins) — that is the maximum bleed in
-one pass.
+A single render cannot bleed to the paper edge: `@page` margins apply
+to every page, and the engine ignores named pages (`page: cover`),
+`@page :first { margin: 0 }`, and negative margins (all verified
+against the pinned engine), and `counter(page)` only works inside
+margin boxes — so a global `margin: 0` would kill page numbers too.
+
+The built-in `buku` template therefore uses `@page { margin: 0 0 3mm 0 }`
+— a 3mm bottom strip is the minimum that keeps the margin-box footer
+(page numbers) rendering unclipped (1-2mm strips clip the glyphs;
+`margin: 0` everywhere bleeds perfectly but the margin boxes collapse
+and page numbers disappear; forcing the cover past the bottom margin
+clips and spawns a blank page — all verified). Chapter margins are
+recreated with padding (17mm/16mm/15mm/19mm + the 3mm page margin =
+the original 17/16/18/19mm). Its cover bleeds on the top, left, and
+right edges in a single render. For a physical-print 0mm bleed use
+the two-render merge below.
 
 For a true edge-to-edge cover, render it separately and merge:
 

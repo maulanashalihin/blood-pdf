@@ -126,7 +126,7 @@ JSON example in [`examples/`](examples/INDEX.md).
 | [`surat`](gallery/surat.png) | A4 / Letter | Formal letter: letterhead, serif body, signature block |
 | [`resume`](gallery/resume.png) | A4 | One-page CV: profile, experience, tinted sidebar |
 | [`slides`](gallery/slides.png) | 16:9 | Deck: gradient title with arc art, one hero stat per slide |
-| [`buku`](gallery/buku.png) | A5 | Book: framed burgundy cover, drop caps, pull-quotes |
+| [`buku`](gallery/buku.png) | A5 | Book: paper-editorial cover, drop caps, pull-quotes |
 | [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: burgundy frame, cream paper, seal, signature lines |
 | [`menu`](gallery/menu.png) | A4 | Restaurant or café menu: cream sheet, serif title, dotted leaders, red prices |
 | [`newsletter`](gallery/newsletter.png) | A4 | Two-page editorial newsletter: masthead, quote sidebar, stories |
@@ -189,6 +189,8 @@ references that make its output consistent:
   rubric, look-and-fix loop
 - [`references/techniques/`](references/techniques/INDEX.md) — tested
   recipes: layout, data visuals, decorative assets
+- [`references/book-cover.md`](references/book-cover.md) — book-cover
+  design: four tested archetypes, title sizing, full-bleed workflow, QA
 - [`references/engine-limits.md`](references/engine-limits.md) — verified
   CSS support and known engine gaps (flex `gap`, CSS grid, counters, fonts)
 - [`references/document-types.md`](references/document-types.md) — when to

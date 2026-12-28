@@ -5,7 +5,7 @@ CSS or local SVG, no external assets.
 
 ## 1. CSS ornament (lines + rotated diamond)
 
-Used in menus, certificates, and book covers:
+Used in menus and certificates:
 
 ```html
 <div class="orn"><span class="ol"></span><span class="od"></span><span class="ol"></span></div>
@@ -17,14 +17,14 @@ Used in menus, certificates, and book covers:
            transform: rotate(45deg); margin: 0 4mm; }
 ```
 On dark backgrounds use rose `#ffb3bc`/`#c99aa2` lines and a white diamond
-(see `assets/ornament.svg` for the book cover version).
+(see `assets/ornament.svg` for a prebuilt version).
 
 ## 2. SVG assets and relative resolution
 
 Assets live in `templates/assets/`:
 - `cover-art.svg` — concentric arcs + orbit dots, sized for the right side
   of a title slide or poster (transparent, red/rose strokes).
-- `ornament.svg` — hairline + diamond rule for the book cover.
+- `ornament.svg` — hairline + diamond rule ornament (legacy).
 - `seal.svg` — circular double-ring seal with a centre diamond for
   certificates.
 
@@ -73,28 +73,23 @@ is reduced to `opacity: 0.22–0.30` so the info rows stay readable.
 .page { background: linear-gradient(150deg, #3d060f 0%, #7a0c1f 55%, #8f0e22 100%); }
 /* Closing CTA band (newsletter) */
 .closing { background: linear-gradient(120deg, #7a0c1f 0%, #9b1029 100%); border-radius: 3px; }
-/* Book cover */
-.cover { background: linear-gradient(160deg, #5e0815 0%, #7a0c1f 58%, #8f0e22 100%); }
 ```
-Gradients are reserved for full-bleed covers, title slides, certificate
-frames, and one closing band — never behind body text in data documents.
-Their text is always white or rose, never ink.
+Gradients are reserved for title slides, certificate frames, and one
+closing band — never behind body text in data documents. Their text is
+always white or rose, never ink. Book covers use the flat-field recipes in
+`../book-cover.md`, not gradients.
 
-## 5. Framed inner sheet (certificate / book cover)
+## 5. Framed inner sheet (certificate)
 
 Certificate paper is a cream sheet inset inside the burgundy page, with a
-hairline inner frame and a 2px deep-red border content panel. Book cover
-uses an inset 1px rose border inside a burgundy gradient block with a
-flex column pushing the publisher to the bottom:
+hairline inner frame and a 2px deep-red border content panel:
 
 ```css
-.cover { height: 173mm; padding: 6mm; break-after: page; }
-.cover-inner { border: 1px solid #d9b8b2; height: 100%; padding: 13mm 10mm 11mm;
-               display: flex; flex-direction: column; align-items: center; text-align: center; }
-.cover .spacer { flex: 1; }
+.page { padding: 8mm; }
+.sheet { border: 1px solid var(--line); height: 100%; padding: 18mm 16mm; }
 ```
-Keep cover text centred in a narrow measure (~78mm) so short titles still
-feel composed.
+Book covers do not use this framed look — use the four flat-field recipes
+in `../book-cover.md`.
 
 ## 6. Kicker labels and red-bar section markers
 
@@ -116,6 +111,5 @@ headline share the same size/weight.
   off the right edge (`right: -14mm`).
 - Poster: background art at `right: 0; bottom: 14mm; width: 115mm; opacity: .22`
   plus outline watermark at bottom-right.
-- Book cover: ornament `width: 34mm` centred above the title, plus a 2.5px
-  cream/rose inner rule below the title block (`h1::after` red bar in
-  chapters).
+- Book cover: no ornament or frame — `../book-cover.md` archetype 1/2/3
+  carry the signature instead (a red rule, a disc, or colour bands).

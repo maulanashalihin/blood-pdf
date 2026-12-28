@@ -19,18 +19,18 @@
   }
   @page {
     size: A5;
-    margin: 17mm 16mm 18mm 19mm;
+    margin: 0 0 3mm 0;
     @bottom-left {
       content: "{{book.title}}";
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: 8.5pt;
+      font-size: 7pt;
       color: #a98b92;
     }
     @bottom-right {
       content: counter(page);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 9.5pt;
+      font-size: 7.5pt;
       color: #7d626a;
     }
   }
@@ -47,47 +47,46 @@
   }
 
   /* ---------- cover ----------
-     The cover fills the entire content box (all @page margins).
-     True full-bleed to the paper edge is not possible in a single
-     render — the engine enforces @page margins on every page
-     (named pages and @page :first margin overrides are ignored).
-     For a bleed cover, render the cover alone with @page { margin: 0 }
-     and merge it with the body PDF (pdfunite cover.pdf body.pdf out.pdf).
-     See references/engine-limits.md, "Full-bleed cover pages". */
+     Paper-editorial cover (see references/book-cover.md, archetype 1).
+     Full-bleed in a single render: @page margins are 0 on top/right/left
+     and 3mm at the bottom (margin-box page numbers need the strip).
+     The cover section fills the sheet (148mm x 207mm); chapter margins
+     are recreated with padding on .chapter below. */
   .cover {
-    height: 175mm;
-    background: linear-gradient(160deg, #5e0815 0%, #7a0c1f 58%, #8f0e22 100%);
-    padding: 6mm;
+    height: 207mm;
+    background: #f3ebdd;
+    padding: 15mm 14mm 13mm 14mm;
+    display: flex; flex-direction: column;
     break-after: page;
   }
-  .cover-inner {
-    border: 1px solid #d9b8b2;
-    height: 100%;
-    padding: 13mm 10mm 11mm 10mm;
-    display: flex; flex-direction: column; align-items: center;
-    text-align: center;
+  .cover .c-top { display: flex; align-items: center; }
+  .cover .c-mark { width: 7px; height: 7px; background: var(--red); margin-right: 3mm; }
+  .cover .c-pub {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.5pt; font-weight: 700; letter-spacing: 2.6px;
+    text-transform: uppercase; color: #7d626a;
   }
-  .cover .orn { width: 34mm; display: block; }
-  .cover .ctitle {
-    font-size: 32pt; font-weight: 700; color: var(--cream);
-    line-height: 1.22; letter-spacing: 0.2px; margin-top: 9mm;
+  .cover .c-hair { height: 1px; background: var(--ink); margin-top: 4.5mm; }
+  .cover .c-spacer { flex: 1; }
+  .cover .c-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40pt; font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.6px; color: var(--ink); max-width: 110mm;
   }
-  .cover .csub {
-    font-size: 12.5pt; font-style: italic; color: var(--cream-dim);
-    line-height: 1.55; margin-top: 6mm; max-width: 78mm;
+  .cover .c-bar { width: 22mm; height: 4px; background: var(--red); margin-top: 7mm; }
+  .cover .c-sub {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12pt; font-style: italic; line-height: 1.5;
+    color: #6b5358; margin-top: 5mm; max-width: 92mm;
   }
-  .cover .spacer { flex: 1; }
-  .cover .cauthor {
-    font-size: 11.5pt; font-weight: 700; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--cream);
-  }
-  .cover .cpub {
-    font-size: 8.5pt; letter-spacing: 2.5px; text-transform: uppercase;
-    color: var(--cream-faint); margin-top: 22mm;
+  .cover .c-author {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10pt; font-weight: 800; letter-spacing: 2.8px;
+    text-transform: uppercase; color: var(--ink);
   }
 
   /* ---------- chapters ---------- */
-  .chapter { break-before: page; }
+  .chapter { break-before: page; padding: 17mm 16mm 15mm 19mm; } /* +3mm bottom @page margin = 17/16/18/19mm visual margins */
   .chapter .cnum {
     display: flex; align-items: center; gap: 5mm;
     font-family: "Helvetica Neue", Arial, sans-serif;
@@ -132,14 +131,14 @@
 <body>
 
 <section class="cover">
-  <div class="cover-inner">
-    <img class="orn" src="assets/ornament.svg" alt="">
-    <div class="ctitle">{{book.title}}</div>
-    <div class="csub">{{book.subtitle}}</div>
-    <div class="spacer"></div>
-    <div class="cauthor">{{book.author}}</div>
-    <div class="cpub">{{book.publisher}}</div>
-  </div>
+  <div class="c-top"><span class="c-mark"></span><span class="c-pub">{{book.publisher}}</span></div>
+  <div class="c-hair"></div>
+  <div class="c-spacer"></div>
+  <div class="c-title">{{book.title}}</div>
+  <div class="c-bar"></div>
+  <div class="c-sub">{{book.subtitle}}</div>
+  <div class="c-spacer"></div>
+  <div class="c-author">{{book.author}}</div>
 </section>
 
 {{#each chapters}}<section class="chapter">
