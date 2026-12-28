@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="brand/logo.png" alt="blood-pdf" width="470">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/readme-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="brand/readme-light.png">
+    <img src="brand/readme-light.png" alt="blood-pdf — HTML templates + JSON data, rendered to print-ready PDFs" width="100%">
+  </picture>
 </p>
 
 Beautiful, fast, deterministic PDFs from HTML templates + JSON data — drawn
@@ -25,7 +29,7 @@ Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any
 terminal agent):
 
 ```
-Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.1/SKILL.md and follow its Setup section exactly: download the v0.6.1 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
+Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.2/SKILL.md and follow its Setup section exactly: download the v0.6.2 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
 ```
 
 The agent executes every step itself — download, checksum verification,
@@ -50,7 +54,7 @@ This repository is also packaged as an agent skill:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.1.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.2.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into
@@ -140,10 +144,14 @@ references that make its output consistent:
 
 The identity lives in [`brand/`](brand/README.md): horizontal and icon
 lockups for light and dark backgrounds (`logo.svg/png`, `mark.svg/png`,
-`wordmark.svg/png`), a 1280×640 social banner (`brand/banner.png`), and
-usage rules. The mark is a document page in ink with a deep-burgundy fold
-and a single blood-red drop; the wordmark is Inter ExtraBold with a red
-hyphen, outlined in the SVGs so it renders identically everywhere.
+`wordmark.svg/png`), theme-aware 1600×460 README banners
+(`readme-light.png`, `readme-dark.png`), a 1280×640 social banner
+(`brand/banner.png`), and usage rules. The mark is a document page in ink
+with a deep-burgundy fold and a single blood-red drop; the wordmark is
+Inter ExtraBold with a red hyphen, outlined in the SVGs so it renders
+identically everywhere. The README banner is drawn with
+[Bediz](https://github.com/code-a-man/bediz) from
+`scripts/draw_readme_banner.mjs`.
 
 ## Known limitations
 

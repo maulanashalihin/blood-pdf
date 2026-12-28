@@ -157,7 +157,8 @@ class RepositoryConsistencyTests(unittest.TestCase):
             self.assertTrue((ROOT / "references" / ref).is_file(), ref)
         for brand in ("logo.svg", "logo-dark.svg", "logo.png", "logo-dark.png",
                       "mark.svg", "mark-dark.png", "wordmark.svg",
-                      "wordmark-dark.svg", "banner.png", "README.md"):
+                      "wordmark-dark.svg", "banner.png", "readme-light.png",
+                      "readme-dark.png", "README.md"):
             self.assertTrue((ROOT / "brand" / brand).is_file(), brand)
 
     def test_plugin_skill_bundle_is_synced(self):
@@ -188,6 +189,12 @@ class RepositoryConsistencyTests(unittest.TestCase):
         plugin = json.loads((ROOT / "plugins" / "blood-pdf" / ".claude-plugin" /
                              "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(plugin["version"], version)
+
+    def test_readme_banner_has_light_and_dark_variants(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn('media="(prefers-color-scheme: dark)"', readme)
+        self.assertIn("brand/readme-dark.png", readme)
+        self.assertIn("brand/readme-light.png", readme)
 
 
 @unittest.skipUnless(shutil.which("blood-browser"), "blood-browser not installed")

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.2 — 2026-12-28
+
+- **Theme-aware README hero banner:** replaced the single transparent logo
+  header (illegible in GitHub dark mode) with a 1600×460 editorial banner
+  drawn with [Bediz](https://github.com/code-a-man/bediz):
+  `brand/readme-light.png` and `brand/readme-dark.png`. The README picks the
+  matching variant via `<picture>` + `prefers-color-scheme`.
+- Added `scripts/draw_readme_banner.mjs` (Bediz source for both banners),
+  documented the banner workflow in `brand/README.md`, and added tests for
+  the new brand assets and the README `<picture>` block.
+
 ## 0.6.1 — 2026-12-28
 
 - **Brand identity:** new logo — a document page in ink with a deep-burgundy
