@@ -1,0 +1,170 @@
+{
+  "company": {
+    "name": "PT Arus Nusantara Tbk",
+    "address": "Jl. Sudirman Kav. 52-53, South Jakarta 12190",
+    "contact": "hello@arus.example · (021) 555-0100"
+  },
+  "client": {
+    "name": "PT Cakra Logistik Indonesia",
+    "attention": "Chief Technology Officer",
+    "address": "Jl. MT Haryono No. 88, Bekasi 17141"
+  },
+  "proposal": {
+    "number": "PROP/2027/004",
+    "date": "5 January 2027",
+    "valid_until": "4 February 2027",
+    "title": "Data Platform Modernization",
+    "subtitle": "A phased move from nightly batch reporting to a governed, real-time analytics platform.",
+    "prepared_by": "Ratna Prameswari",
+    "prepared_title": "Chief Operating Officer"
+  },
+  "summary": "Cakra Logistik's volumes have doubled in two years while its reporting window has shrunk to four hours a night. This proposal replaces the aging batch pipeline with a governed cloud data platform in three phases over twelve weeks — cutting report latency from hours to minutes and giving operations, finance, and customer teams one shared source of truth.",
+  "objectives": [
+    {
+      "title": "Cut report latency to minutes",
+      "detail": "Stream shipment and warehouse events into a governed warehouse so daily dashboards become near real-time without adding overnight batch windows."
+    },
+    {
+      "title": "Create one trusted source of truth",
+      "detail": "Define common metrics, ownership, and data-quality checks for the nine KPIs that currently differ between finance and operations reports."
+    },
+    {
+      "title": "Lower run cost by 30%",
+      "detail": "Retire duplicate extract jobs and move workloads to elastic compute, with cost monitoring built into every pipeline from day one."
+    },
+    {
+      "title": "Leave the team self-sufficient",
+      "detail": "Document playbooks, pair with Cakra engineers on every phase, and hand over a tested runbook so routine changes need no external support."
+    }
+  ],
+  "scope_note": "Each phase ends with a written sign-off from the Cakra project lead before the next phase begins.",
+  "scope": [
+    {
+      "phase": "Phase 1",
+      "deliverable": "Discovery & platform architecture",
+      "description": "Audit the existing pipeline and twelve source systems; agree on the target architecture, governance model, and success metrics."
+    },
+    {
+      "phase": "Phase 2",
+      "deliverable": "Ingestion & warehouse build",
+      "description": "Stand up the cloud warehouse, automate ingestion for the priority sources, and rebuild the core shipment and finance models."
+    },
+    {
+      "phase": "Phase 3",
+      "deliverable": "Reporting layer & migration",
+      "description": "Publish the KPI layer, migrate executive dashboards, and run two weeks in parallel with the legacy reports to verify numbers."
+    },
+    {
+      "phase": "Phase 4",
+      "deliverable": "Hardening & handover",
+      "description": "Add freshness alerts, cost controls, and runbooks; run a joint go-live review and train the analytics team."
+    }
+  ],
+  "timeline_note": "Twelve weeks from kickoff, with two review checkpoints in weeks 4 and 9.",
+  "timeline": {
+    "start_label": "Week 1",
+    "mid_label": "Week 6",
+    "end_label": "Week 12",
+    "rows": [
+      {
+        "workstream": "Discovery & design",
+        "bar_class": "",
+        "start_pct": "0",
+        "width_pct": "16",
+        "period": "Weeks 1–2"
+      },
+      {
+        "workstream": "Ingestion & modeling",
+        "bar_class": "b2",
+        "start_pct": "16",
+        "width_pct": "34",
+        "period": "Weeks 3–6"
+      },
+      {
+        "workstream": "Reporting & migration",
+        "bar_class": "b3",
+        "start_pct": "50",
+        "width_pct": "24",
+        "period": "Weeks 7–9"
+      },
+      {
+        "workstream": "Parallel run & UAT",
+        "bar_class": "b4",
+        "start_pct": "74",
+        "width_pct": "16",
+        "period": "Weeks 10–11"
+      },
+      {
+        "workstream": "Go-live & handover",
+        "bar_class": "b5",
+        "start_pct": "88",
+        "width_pct": "12",
+        "period": "Week 12"
+      }
+    ],
+    "milestones": [
+      {
+        "week": "Week 4",
+        "title": "Architecture sign-off",
+        "detail": "Target architecture, governance model, and priority source map approved."
+      },
+      {
+        "week": "Week 9",
+        "title": "Dashboard review",
+        "detail": "Migrated dashboards reviewed side by side with legacy reports."
+      },
+      {
+        "week": "Week 12",
+        "title": "Go-live & handover",
+        "detail": "Runbooks signed off, alerts live, analytics team trained."
+      }
+    ]
+  },
+  "investment": {
+    "note": "Fixed-fee engagement in Indonesian rupiah, excluding third-party cloud usage billed directly to Cakra.",
+    "items": [
+      {
+        "item": "Discovery, architecture & governance design",
+        "amount": "Rp85,000,000"
+      },
+      {
+        "item": "Ingestion pipelines and warehouse build (priority sources)",
+        "amount": "Rp210,000,000"
+      },
+      {
+        "item": "KPI layer, dashboard migration & parallel run",
+        "amount": "Rp95,000,000"
+      },
+      {
+        "item": "Hardening, training & handover",
+        "amount": "Rp30,000,000"
+      }
+    ],
+    "subtotal": "Rp420,000,000",
+    "tax_label": "VAT 11%",
+    "tax_amount": "Rp46,200,000",
+    "total": "Rp466,200,000",
+    "terms": [
+      "Payment is staged: 30% on signature, 40% at Phase 2 sign-off, and 30% on go-live.",
+      "The fixed fee covers the scope above; out-of-scope work is quoted separately in writing.",
+      "Cakra provides timely access to source systems, a named project lead, and a test environment.",
+      "This proposal is valid until 4 February 2027 and is governed by Indonesian law."
+    ]
+  },
+  "closing": "We would be glad to walk your team through this proposal and agree on a kickoff date in the week of 19 January 2027.",
+  "footnote": "This document is a fictional example: all names, figures, and timelines are illustrative and do not describe any real engagement.",
+  "glance": [
+    {
+      "label": "Timeline",
+      "value": "12 weeks"
+    },
+    {
+      "label": "Delivery",
+      "value": "4 phases"
+    },
+    {
+      "label": "Investment",
+      "value": "Rp466.2m"
+    }
+  ]
+}

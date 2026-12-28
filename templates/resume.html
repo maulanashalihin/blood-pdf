@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}} — {{headline}}</title>
+<style>
+  :root {
+    --ink: #1b1215;
+    --body: #43323a;
+    --muted: #7d626a;
+    --faint: #a98b92;
+    --line: #e7d5d9;
+    --line-soft: #f1e4e7;
+    --red: #c8102e;
+    --tint: #fbf2f3;
+  }
+  @page { margin: 14mm 15mm 13mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--body);
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  /* ---------- header ---------- */
+  .name {
+    font-size: 38pt; font-weight: 800; color: var(--ink);
+    letter-spacing: -0.6px; line-height: 1.0;
+  }
+  .headline {
+    font-size: 11.5pt; font-weight: 700; color: var(--red);
+    letter-spacing: 1.8px; text-transform: uppercase; margin-top: 7px;
+  }
+  .contact {
+    display: flex; margin-top: 14px; padding: 9px 0;
+    border-top: 5px double var(--ink); border-bottom: 1px solid var(--line);
+  }
+  .contact .c { flex: 1; padding-right: 10px; }
+  .contact .c:last-child { padding-right: 0; }
+  .contact .cl {
+    display: block; font-size: 7pt; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 2px;
+  }
+  .contact .cv { font-size: 9pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
+
+  /* ---------- layout ---------- */
+  .cols { display: flex; margin-top: 18px; }
+  .main { flex: 1; padding-right: 22px; }
+  .side {
+    width: 60mm; flex: none; background: var(--tint);
+    border-top: 3px solid var(--red); padding: 14px 15px 16px 15px;
+  }
+
+  /* ---------- section headings ---------- */
+  .sec {
+    font-size: 8.5pt; font-weight: 800; letter-spacing: 2.2px;
+    text-transform: uppercase; color: var(--ink);
+    border-bottom: 1px solid var(--line); padding-bottom: 5px;
+    margin: 0 0 10px 0;
+  }
+  .sec::before {
+    content: ""; display: inline-block; width: 6px; height: 6px;
+    background: var(--red); margin-right: 7px; vertical-align: 1px;
+  }
+  .sec.gap { margin-top: 18px; }
+  .side .sec { border-bottom: 1px solid #e7cfd4; font-size: 8pt; }
+
+  /* ---------- main column ---------- */
+  .profile { font-size: 10pt; line-height: 1.58; margin-bottom: 2px; }
+
+  .job { margin-bottom: 14px; break-inside: avoid; }
+  .job:last-child { margin-bottom: 0; }
+  .jhead { display: flex; justify-content: space-between; align-items: baseline; }
+  .jrole { font-size: 12pt; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .jperiod {
+    font-size: 8pt; font-weight: 700; letter-spacing: 0.8px;
+    color: var(--red); white-space: nowrap; padding-left: 10px;
+  }
+  .jco { font-size: 9.5pt; font-weight: 700; color: var(--muted); margin: 2px 0 6px 0; }
+  ul.jb { list-style: none; }
+  ul.jb li {
+    position: relative; padding-left: 14px; margin-bottom: 4px;
+    font-size: 9.6pt; line-height: 1.5; color: var(--body);
+  }
+  ul.jb li::before {
+    content: "—"; position: absolute; left: 0; top: 0;
+    color: var(--red); font-weight: 800;
+  }
+
+  /* ---------- sidebar ---------- */
+  .edu { margin-bottom: 11px; break-inside: avoid; }
+  .edu:last-child { margin-bottom: 0; }
+  .deg { font-size: 9.8pt; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .sch { font-size: 9pt; color: var(--body); margin-top: 1px; }
+  .edp { font-size: 8.2pt; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+
+  .skg { margin-bottom: 9px; break-inside: avoid; }
+  .skg:last-child { margin-bottom: 0; }
+  .skn {
+    font-size: 7.2pt; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 2px;
+  }
+  .skv { font-size: 9.2pt; color: var(--body); line-height: 1.5; }
+
+  ul.certs { list-style: none; }
+  ul.certs li {
+    position: relative; padding-left: 12px; font-size: 9pt;
+    line-height: 1.45; margin-bottom: 5px; color: var(--body);
+  }
+  ul.certs li::before {
+    content: ""; position: absolute; left: 0; top: 4px;
+    width: 4px; height: 4px; background: var(--red);
+  }
+
+  .lang { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 9.2pt; }
+  .lang .ln { font-weight: 700; color: var(--ink); }
+  .lang .ll { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="name">{{name}}</div>
+<div class="headline">{{headline}}</div>
+<div class="contact">
+  {{#each contact}}<div class="c"><span class="cl">{{label}}</span><span class="cv">{{value}}</span></div>{{/each}}
+</div>
+
+<div class="cols">
+  <div class="main">
+    <div class="sec">Profile</div>
+    <p class="profile">{{profile}}</p>
+
+    <div class="sec gap">Experience</div>
+    {{#each experience}}<div class="job">
+      <div class="jhead"><div class="jrole">{{role}}</div><div class="jperiod">{{period}}</div></div>
+      <div class="jco">{{company}} · {{location}}</div>
+      <ul class="jb">{{#each achievements}}<li>{{.}}</li>{{/each}}</ul>
+    </div>{{/each}}
+  </div>
+
+  <div class="side">
+    <div class="sec">Education</div>
+    {{#each education}}<div class="edu">
+      <div class="deg">{{degree}}</div>
+      <div class="sch">{{school}}</div>
+      <div class="edp">{{period}} · {{detail}}</div>
+    </div>{{/each}}
+
+    <div class="sec gap">Skills</div>
+    {{#each skills}}<div class="skg">
+      <div class="skn">{{group}}</div>
+      <div class="skv">{{items}}</div>
+    </div>{{/each}}
+
+    <div class="sec gap">Certifications</div>
+    <ul class="certs">{{#each certifications}}<li>{{.}}</li>{{/each}}</ul>
+
+    <div class="sec gap">Languages</div>
+    {{#each languages}}<div class="lang"><span class="ln">{{name}}</span><span class="ll">{{level}}</span></div>{{/each}}
+  </div>
+</div>
+
+</body>
+</html>

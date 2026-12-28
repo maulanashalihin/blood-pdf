@@ -1,0 +1,78 @@
+{
+  "publication": {
+    "name": "The Current",
+    "tagline": "Notes on data, rivers, and the city we share",
+    "issue": "Issue 04 · December 2026",
+    "website": "current.example"
+  },
+  "lead": {
+    "kicker": "Cover story",
+    "headline": "The river the maps forgot",
+    "standfirst": "Across Greater Jakarta, residents are mapping floods with paint, phones, and patience — and the city is starting to listen.",
+    "byline": "Story by Ratna Prameswari · 6 min read",
+    "paragraphs": [
+      "Every rainy season, the same message travels through neighborhood group chats: the water is rising near the bridge, the alley behind the mosque is impassable, the pump has not run since morning. None of it appears on the official flood map until days later.",
+      "So residents have started mapping it themselves. With paint markers, shared spreadsheets, and a handful of cheap phones, nineteen neighborhoods across the city now record water levels every evening between November and March.",
+      "The result is an unusually honest dataset: messy, incomplete, and far more current than anything produced from satellite imagery alone. It has already changed where the city sends its drainage crews.",
+      "What follows is a record from one stretch of river over five rainy days — a glimpse of what happens when the people who live with the water are treated as the first source of data, not the last.",
+      "The idea is not new. Community flood maps have existed for decades in cities where official data arrives too late. What is different now is how quickly they can be shared — and how willingly a few local agencies have begun to treat them as a legitimate layer of evidence.",
+      "Still, the work is fragile. It depends on volunteers who are tired, phones that lose charge, and the patience of neighbors who have seen promises before. The map is only as good as the trust behind it."
+    ]
+  },
+  "sidebar": {
+    "title": "In this issue",
+    "items": [
+      {
+        "number": "02",
+        "title": "Five days along the Ciliwung",
+        "page": "p. 2"
+      },
+      {
+        "number": "03",
+        "title": "What a flood map can — and cannot — tell us",
+        "page": "p. 2"
+      },
+      {
+        "number": "04",
+        "title": "The quiet return of the village well",
+        "page": "p. 2"
+      }
+    ],
+    "quote": "The most advanced flood technology in the city is a bucket, a rope, and a neighbor who checks on you.",
+    "quote_attr": "Field notes, Chapter 2"
+  },
+  "stories": [
+    {
+      "tag": "Field notes",
+      "title": "Five days along the Ciliwung",
+      "summary": "Before dawn, the riverbank wakes up first. A diary of pumps, sandbags, and the neighbors who keep the water where it belongs.",
+      "meta": "Page 2 · 4 min read"
+    },
+    {
+      "tag": "Data",
+      "title": "What a flood map can — and cannot — tell us",
+      "summary": "A map is a promise about the future. To keep it, we need to be honest about whose measurements are counted and when.",
+      "meta": "Page 2 · 5 min read"
+    },
+    {
+      "tag": "Community",
+      "title": "The quiet return of the village well",
+      "summary": "Recharge wells dug from old tires are showing up in backyards across the city — and the water table is starting to notice.",
+      "meta": "Page 2 · 3 min read"
+    },
+    {
+      "tag": "Interview",
+      "title": "The engineer who rebuilt a pump",
+      "summary": "A conversation about maintenance, spare parts, and why the least glamorous infrastructure is often the one that saves the street.",
+      "meta": "Page 2 · 4 min read"
+    }
+  ],
+  "closing": {
+    "title": "Follow the current",
+    "text": "The next issue visits the estuary and asks what a city owes the water downstream. Subscribe at current.example or write to the editors with a story worth mapping."
+  },
+  "footer": {
+    "contact": "hello@current.example",
+    "note": "Published by Arus Foundation · fictional example"
+  }
+}

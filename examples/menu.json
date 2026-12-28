@@ -1,0 +1,99 @@
+{
+  "restaurant": {
+    "name": "Rumah Arus",
+    "tagline": "Seasonal Indonesian kitchen · Est. 2014",
+    "address": "Jl. Senopati No. 41, South Jakarta",
+    "contact": "hello@rumaharus.example · (021) 555-0141"
+  },
+  "menu": {
+    "title": "Menu",
+    "subtitle": "Winter tasting · December 2026",
+    "note": "Prices in thousand rupiah (IDR '000), excluding 10% service and tax. Please tell us about allergies."
+  },
+  "sections": [
+    {
+      "name": "Small Plates",
+      "note": "To share, or not",
+      "items": [
+        {
+          "name": "Crisp cassava fritters",
+          "description": "Fermented cassava, chili salt, lime leaf aioli",
+          "price": "65"
+        },
+        {
+          "name": "Smoked fish tartare",
+          "description": "Line-caught mackerel, coconut, torch ginger, cassava cracker",
+          "price": "85"
+        },
+        {
+          "name": "Charred corn ribs",
+          "description": "Sweet corn, smoked butter, kaffir lime, aged parmesan",
+          "price": "70"
+        }
+      ]
+    },
+    {
+      "name": "From the Grill",
+      "note": "Wood fire, coconut husk",
+      "items": [
+        {
+          "name": "Jimbaran-style snapper",
+          "description": "Whole red snapper, sambal matah, grilled lime, banana leaf",
+          "price": "185"
+        },
+        {
+          "name": "36-hour beef short rib",
+          "description": "Spice-braised short rib, green chili sambal, cassava purée",
+          "price": "225"
+        },
+        {
+          "name": "Tempeh satay",
+          "description": "House tempeh, peanut sauce, pickled cucumber, shallot",
+          "price": "95"
+        }
+      ]
+    },
+    {
+      "name": "Vegetables & Rice",
+      "note": "From the market garden",
+      "items": [
+        {
+          "name": "Garden gado-gado",
+          "description": "Market vegetables, cassava chips, warm peanut dressing",
+          "price": "80"
+        },
+        {
+          "name": "Water spinach",
+          "description": "Morning glory, garlic, chili, fermented soybean",
+          "price": "55"
+        },
+        {
+          "name": "Nasi kebuli",
+          "description": "Spiced rice, roasted pumpkin, crispy shallots, herb salad",
+          "price": "75"
+        }
+      ]
+    },
+    {
+      "name": "Desserts & Drinks",
+      "note": "House-made",
+      "items": [
+        {
+          "name": "Pandan custard",
+          "description": "Palm sugar caramel, coconut crisps, lime",
+          "price": "65"
+        },
+        {
+          "name": "Kopi arang",
+          "description": "Charcoal-roasted coffee, palm sugar, steamed milk",
+          "price": "45"
+        },
+        {
+          "name": "Tamarind spritz",
+          "description": "Tamarind, calamansi, lemongrass, sparkling water",
+          "price": "55"
+        }
+      ]
+    }
+  ]
+}

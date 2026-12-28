@@ -117,7 +117,7 @@ class StubEngineTests(unittest.TestCase):
         out = self.tmp / "x.pdf"
         r = self.run_cli("render", "invoice", "--data", str(data), "-o", str(out))
         self.assertEqual(r.returncode, 2)
-        self.assertIn("data hilang", r.stderr)
+        self.assertIn("missing data for placeholder", r.stderr)
         self.assertFalse(out.exists())
 
     def test_templates_lists_descriptions(self):
@@ -135,16 +135,79 @@ class StubEngineTests(unittest.TestCase):
         self.assertIn("PASS smoke render", r.stdout)
 
 
-@unittest.skipUnless(shutil.which("blood-browser"), "blood-browser tidak terpasang")
+class RepositoryConsistencyTests(unittest.TestCase):
+    EXPECTED_TEMPLATES = {
+        "laporan", "report", "proposal", "invoice", "quotation", "surat",
+        "resume", "slides", "buku", "certificate", "menu", "newsletter",
+        "poster",
+    }
+
+    def test_every_template_has_example_gallery_and_index_entry(self):
+        names = {p.stem for p in (ROOT / "templates").glob("*.html")}
+        self.assertEqual(names, self.EXPECTED_TEMPLATES)
+        index = (ROOT / "examples" / "INDEX.md").read_text(encoding="utf-8")
+        for name in sorted(names):
+            for rel in ("examples/%s.json" % name, "examples/%s.pdf" % name,
+                        "gallery/%s.png" % name):
+                self.assertTrue((ROOT / rel).is_file(), rel)
+            self.assertIn("`%s`" % name, index)
+        self.assertTrue((ROOT / "gallery" / "overview.png").is_file())
+        for ref in ("craft.md", "review.md", "engine-limits.md",
+                    "document-types.md", "techniques/INDEX.md"):
+            self.assertTrue((ROOT / "references" / ref).is_file(), ref)
+
+    def test_plugin_skill_bundle_is_synced(self):
+        root = ROOT / "plugins" / "blood-pdf" / "skills" / "blood-pdf"
+        self.assertEqual((ROOT / "SKILL.md").read_bytes(),
+                         (root / "SKILL.md").read_bytes())
+        self.assertEqual((ROOT / "examples" / "INDEX.md").read_bytes(),
+                         (root / "examples" / "INDEX.md").read_bytes())
+        for folder in ("references", "gallery"):
+            src = sorted(p.relative_to(ROOT / folder) for p in (ROOT / folder).rglob("*") if p.is_file())
+            dst = sorted(p.relative_to(root / folder) for p in (root / folder).rglob("*") if p.is_file())
+            self.assertEqual(src, dst, folder)
+            for rel in src:
+                self.assertEqual((ROOT / folder / rel).read_bytes(),
+                                 (root / folder / rel).read_bytes(), str(rel))
+
+    def test_version_is_consistent(self):
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        self.assertIn('VERSION = "%s"' % version,
+                      (ROOT / "blood-pdf").read_text(encoding="utf-8"))
+        self.assertIn(":-%s}" % version,
+                      (ROOT / "install.sh").read_text(encoding="utf-8"))
+        self.assertIn("v%s/SKILL.md" % version,
+                      (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("releases/download/v%s" % version,
+                      (ROOT / "SKILL.md").read_text(encoding="utf-8"))
+        plugin = json.loads((ROOT / "plugins" / "blood-pdf" / ".claude-plugin" /
+                             "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(plugin["version"], version)
+
+
+@unittest.skipUnless(shutil.which("blood-browser"), "blood-browser not installed")
 class RealEngineSmokeTests(unittest.TestCase):
     # template -> expected MediaBox width in points (paper sizes per AGENTS.md)
     EXPECTED_WIDTHS = {
-        "laporan": 595.3,   # A4
-        "invoice": 595.3,   # A4
-        "surat": 595.3,     # A4
-        "slides": 960.1,    # 338.7mm 16:9
-        "buku": 419.5,      # A5
-        "poster": 841.9,    # A3
+        "laporan": 595.3,     # A4
+        "report": 595.3,      # A4
+        "proposal": 595.3,    # A4
+        "invoice": 595.3,     # A4
+        "quotation": 595.3,   # A4
+        "surat": 595.3,       # A4
+        "resume": 595.3,      # A4
+        "slides": 960.1,      # 338.7mm 16:9
+        "buku": 419.5,        # A5
+        "certificate": 841.9, # A4 landscape
+        "menu": 595.3,        # A4
+        "newsletter": 595.3,  # A4
+        "poster": 841.9,      # A3
+    }
+    EXPECTED_PAGES = {
+        "laporan": 3, "report": 2, "proposal": 3, "invoice": 1, "quotation": 1,
+        "surat": 1, "resume": 1, "slides": 3, "buku": 4, "certificate": 1,
+        "menu": 1, "newsletter": 2, "poster": 1,
     }
 
     def test_render_all_templates(self):
@@ -161,10 +224,27 @@ class RealEngineSmokeTests(unittest.TestCase):
             self.assertTrue(raw.startswith(b"%PDF"), name)
             self.assertGreater(len(raw), 5000, name)
             m = re.search(rb"/MediaBox\s*\[([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\]", raw)
-            self.assertIsNotNone(m, "%s: MediaBox tidak ditemukan" % name)
+            self.assertIsNotNone(m, "%s: MediaBox not found" % name)
             actual_w = float(m.group(3)) - float(m.group(1))
             self.assertAlmostEqual(actual_w, width, delta=2.0,
-                                   msg="%s: lebar %s != %s pt" % (name, actual_w, width))
+                                   msg="%s: width %s != %s pt" % (name, actual_w, width))
+            pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
+            self.assertEqual(pages, self.EXPECTED_PAGES[name],
+                             "%s: page count" % name)
+
+    def test_laporan_fits_letter_as_well(self):
+        import re
+        tmp = Path(tempfile.mkdtemp(prefix="blood-pdf-letter-"))
+        for name in ("laporan", "invoice", "surat"):
+            out = tmp / (name + "-letter.pdf")
+            r = subprocess.run([sys.executable, str(CLI), "render", name,
+                                "--data", str(ROOT / "examples" / (name + ".json")),
+                                "--paper", "Letter", "-o", str(out)],
+                               capture_output=True, text=True, cwd=str(ROOT))
+            self.assertEqual(r.returncode, 0, "%s: %s %s" % (name, r.stdout, r.stderr))
+            raw = out.read_bytes()
+            pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
+            self.assertEqual(pages, self.EXPECTED_PAGES[name], "%s Letter pages" % name)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{proposal.title}} — {{company.name}}</title>
+<style>
+  :root {
+    --ink: #1b1215;
+    --body: #43323a;
+    --muted: #7d626a;
+    --faint: #a98b92;
+    --line: #e7d5d9;
+    --line-soft: #f1e4e7;
+    --red: #c8102e;
+    --deep: #7a0c1f;
+    --tint: #fbf2f3;
+    --tint-2: #f6e3e7;
+  }
+  @page {
+    margin: 15mm 16mm 17mm 16mm;
+    @bottom-center {
+      content: "{{company.name}}  ·  Proposal {{proposal.number}}  ·  Page " counter(page) " of " counter(pages);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.4px;
+      color: #a98b92;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--body);
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 11px; border-bottom: 5px double var(--ink);
+  }
+  .mast .brand { display: flex; align-items: center; }
+  .mast .mark { flex: none; width: 10px; height: 10px; background: var(--red); margin-right: 10px; }
+  .mast .bname {
+    font-size: 11pt; font-weight: 800; letter-spacing: 2.2px;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .mast .doc {
+    font-size: 8pt; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); text-align: right;
+  }
+  .mast .doc b { color: var(--red); }
+
+  /* ---------- title block ---------- */
+  .titleblock { padding: 16px 0 2px; }
+  .kicker {
+    font-size: 8.5pt; font-weight: 800; letter-spacing: 2.6px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+  }
+  h1.display {
+    font-size: 33pt; font-weight: 800; color: var(--ink);
+    line-height: 1.1; letter-spacing: -0.4px; max-width: 168mm;
+  }
+  .sub { font-size: 12.5pt; color: var(--muted); line-height: 1.5; margin-top: 8px; max-width: 152mm; }
+
+  /* ---------- meta strip ---------- */
+  .meta {
+    display: flex; margin-top: 16px; padding: 10px 0 11px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .meta div { flex: 1; padding-right: 14px; }
+  .meta div:last-child { padding-right: 0; }
+  .meta .mk {
+    display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 4px;
+  }
+  .meta .mv { font-size: 10pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
+
+  /* ---------- summary ---------- */
+  .summary {
+    background: var(--tint); border-left: 3px solid var(--red);
+    padding: 13px 17px; margin-top: 16px;
+    font-size: 11pt; line-height: 1.58; color: var(--body);
+  }
+  .summary b { color: var(--ink); }
+
+  /* ---------- sections ---------- */
+  h2 {
+    font-size: 13.5pt; font-weight: 800; color: var(--ink);
+    border-bottom: 1px solid var(--line); padding-bottom: 7px;
+    margin: 22px 0 12px 0; break-after: avoid;
+  }
+  h2 .no { color: var(--red); margin-right: 10px; }
+  h2.break-before { break-before: page; margin-top: 0; }
+  p { margin-bottom: 8px; }
+  .small { font-size: 9pt; color: var(--muted); line-height: 1.55; margin: -4px 0 12px 0; }
+
+  /* ---------- objectives ---------- */
+  .obj { display: flex; margin-bottom: 11px; break-inside: avoid; }
+  .obj-no {
+    flex: none; width: 28px; padding-top: 1px;
+    font-size: 10pt; font-weight: 800; color: var(--red);
+  }
+  .obj-body { flex: 1; }
+  .obj-title { font-size: 10.5pt; font-weight: 800; color: var(--ink); }
+  .obj-detail { font-size: 10pt; color: var(--muted); line-height: 1.5; margin-top: 1px; }
+
+  /* ---------- scope table ---------- */
+  table.data { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10pt; }
+  table.data th {
+    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--muted); text-align: left; padding: 8px 10px;
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+  }
+  table.data th.col-phase { width: 30mm; }
+  table.data td {
+    padding: 9px 10px; text-align: left; color: var(--body);
+    border-bottom: 1px solid var(--line-soft); vertical-align: top;
+  }
+  table.data tbody tr { break-inside: avoid; }
+  table.data td.phase {
+    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--red); white-space: nowrap;
+  }
+  .deliv { font-weight: 800; color: var(--ink); }
+  .ddesc { font-size: 9.5pt; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+
+  /* ---------- timeline (gantt) ---------- */
+  .tchart-head {
+    display: flex; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 8px;
+  }
+  .tchart-head .h1 { width: 46mm; }
+  .tchart-head .h2 { flex: 1; margin: 0 12px; display: flex; justify-content: space-between; }
+  .tchart-head .h3 { width: 26mm; text-align: right; }
+  .trow { display: flex; align-items: center; margin-bottom: 12px; break-inside: avoid; }
+  .tname { width: 46mm; font-size: 9.5pt; font-weight: 700; color: var(--ink); }
+  .ttrack { flex: 1; height: 12px; background: var(--line-soft); margin: 0 12px; }
+  .tbar { height: 12px; background: var(--red); }
+  .tbar.b2 { background: var(--deep); }
+  .tbar.b3 { background: #c25a6b; }
+  .tbar.b4 { background: #e0acb5; }
+  .tbar.b5 { background: var(--ink); }
+  .tperiod { width: 26mm; text-align: right; font-size: 8.5pt; font-weight: 700; color: var(--muted); }
+  .tnode { font-size: 9pt; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- investment ---------- */
+  table.invest { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 10.5pt; }
+  table.invest th {
+    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--muted); text-align: right; padding: 8px 10px;
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+  }
+  table.invest th:first-child { text-align: left; }
+  table.invest td {
+    padding: 9px 10px; text-align: right; color: var(--ink);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  table.invest td:first-child { text-align: left; color: var(--body); }
+  table.invest td:last-child { font-weight: 700; }
+  table.invest tbody tr { break-inside: avoid; }
+
+  .totals-wrap { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .totals { width: 78mm; }
+  .totals .row {
+    display: flex; justify-content: space-between; padding: 4px 2px 4px 0;
+    font-size: 10pt; color: var(--muted);
+  }
+  .totals .row span:last-child { font-weight: 700; color: var(--ink); }
+  .totals .grand {
+    display: flex; justify-content: space-between; align-items: baseline;
+    background: var(--ink); padding: 11px 14px; margin-top: 6px; border-radius: 3px;
+  }
+  .totals .grand span:first-child {
+    color: #f3c6cc; font-size: 9pt; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .totals .grand span:last-child { color: #ffffff; font-size: 15pt; font-weight: 800; }
+
+  /* ---------- terms & closing ---------- */
+  ol.terms { list-style: none; margin-top: 2px; }
+  ol.terms li {
+    position: relative; padding-left: 28px; margin-bottom: 6px;
+    font-size: 9.5pt; line-height: 1.55; color: var(--body);
+  }
+  ol.terms li .tn {
+    position: absolute; left: 0; top: 0;
+    font-weight: 800; color: var(--red); font-size: 9pt;
+  }
+  .closing {
+    margin-top: 14px; font-size: 10pt; line-height: 1.55;
+    color: var(--body); max-width: 158mm;
+  }
+  .signatures { display: flex; justify-content: space-between; margin-top: 26px; }
+  .sig { width: 76mm; }
+  .sig .sline { border-top: 1px solid var(--muted); margin-top: 38px; padding-top: 7px; }
+  .sig .sname { font-size: 11pt; font-weight: 800; color: var(--ink); }
+  .sig .srole { font-size: 8.5pt; color: var(--muted); margin-top: 1px; }
+  .sig .stag {
+    font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--faint);
+  }
+  .glance { display: flex; background: var(--ink); margin-top: 20px; border-radius: 3px; break-inside: avoid; }
+  .glance .g { flex: 1; padding: 13px 16px; border-right: 1px solid #3a2a30; }
+  .glance .g:last-child { border-right: none; }
+  .glance .gl {
+    font-size: 7.5pt; font-weight: 700; letter-spacing: 1.8px;
+    text-transform: uppercase; color: #c99aa2; margin-bottom: 3px;
+  }
+  .glance .gv { font-size: 17pt; font-weight: 800; color: #ffffff; line-height: 1.1; }
+
+  .ms-title {
+    font-size: 8pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--red); margin: 16px 0 8px 0;
+  }
+  .milestones { display: flex; }
+  .milestones .ms {
+    flex: 1; border-top: 3px solid var(--red); background: var(--tint);
+    padding: 9px 12px 10px 12px; margin-right: 10px;
+  }
+  .milestones .ms:last-child { margin-right: 0; }
+  .milestones .wk {
+    font-size: 7.5pt; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 3px;
+  }
+  .milestones .mt { font-size: 10pt; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+  .milestones .md { font-size: 8.8pt; color: var(--muted); line-height: 1.45; }
+
+  .footnote {
+    font-size: 8.5pt; line-height: 1.55; color: var(--faint);
+    border-top: 1px solid var(--line); padding-top: 10px; margin-top: 20px;
+  }
+  .avoid-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="brand"><span class="mark"></span><span class="bname">{{company.name}}</span></div>
+  <div class="doc">Proposal · <b>{{proposal.number}}</b></div>
+</div>
+
+<div class="titleblock">
+  <div class="kicker">Prepared for {{client.name}}</div>
+  <h1 class="display">{{proposal.title}}</h1>
+  <p class="sub">{{proposal.subtitle}}</p>
+</div>
+
+<div class="meta">
+  <div><span class="mk">Prepared for</span><span class="mv">{{client.name}}</span></div>
+  <div><span class="mk">Prepared by</span><span class="mv">{{company.name}}</span></div>
+  <div><span class="mk">Issued</span><span class="mv">{{proposal.date}}</span></div>
+  <div><span class="mk">Valid until</span><span class="mv">{{proposal.valid_until}}</span></div>
+</div>
+
+<div class="summary">{{summary}}</div>
+
+<h2><span class="no">01</span>Objectives</h2>
+{{#each objectives}}<div class="obj">
+  <div class="obj-no">{{@index}}</div>
+  <div class="obj-body"><div class="obj-title">{{title}}</div><div class="obj-detail">{{detail}}</div></div>
+</div>{{/each}}
+
+<div class="glance">
+  {{#each glance}}<div class="g"><div class="gl">{{label}}</div><div class="gv">{{value}}</div></div>{{/each}}
+</div>
+
+<h2 class="break-before"><span class="no">02</span>Scope of Work</h2>
+<p class="small">{{scope_note}}</p>
+<table class="data">
+  <thead><tr><th class="col-phase">Phase</th><th>Deliverable</th></tr></thead>
+  <tbody>{{#each scope}}<tr><td class="phase">{{phase}}</td><td><div class="deliv">{{deliverable}}</div><div class="ddesc">{{description}}</div></td></tr>{{/each}}</tbody>
+</table>
+
+<h2><span class="no">03</span>Project Timeline</h2>
+<p class="small">{{timeline_note}}</p>
+<div class="tchart-head">
+  <div class="h1">Workstream</div>
+  <div class="h2"><span>{{timeline.start_label}}</span><span>{{timeline.mid_label}}</span><span>{{timeline.end_label}}</span></div>
+  <div class="h3">Period</div>
+</div>
+{{#each timeline.rows}}<div class="trow">
+  <div class="tname">{{workstream}}</div>
+  <div class="ttrack"><div class="tbar {{bar_class}}" style="margin-left:{{start_pct}}%; width:{{width_pct}}%"></div></div>
+  <div class="tperiod">{{period}}</div>
+</div>{{/each}}
+
+<div class="ms-title">Review checkpoints</div>
+<div class="milestones avoid-break">
+  {{#each timeline.milestones}}<div class="ms">
+    <div class="wk">{{week}}</div>
+    <div class="mt">{{title}}</div>
+    <div class="md">{{detail}}</div>
+  </div>{{/each}}
+</div>
+
+<h2 class="break-before"><span class="no">04</span>Investment</h2>
+<p class="small">{{investment.note}}</p>
+<table class="invest">
+  <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+  <tbody>{{#each investment.items}}<tr><td>{{item}}</td><td>{{amount}}</td></tr>{{/each}}</tbody>
+</table>
+<div class="totals-wrap">
+  <div class="totals">
+    <div class="row"><span>Subtotal</span><span>{{investment.subtotal}}</span></div>
+    <div class="row"><span>{{investment.tax_label}}</span><span>{{investment.tax_amount}}</span></div>
+    <div class="grand"><span>Total</span><span>{{investment.total}}</span></div>
+  </div>
+</div>
+
+<h2><span class="no">05</span>Terms &amp; Assumptions</h2>
+<ol class="terms">{{#each investment.terms}}<li><span class="tn">{{@index}}</span>{{.}}</li>{{/each}}</ol>
+
+<p class="closing">{{closing}}</p>
+
+<div class="signatures avoid-break">
+  <div class="sig">
+    <div class="stag">Prepared by</div>
+    <div class="sline">
+      <div class="sname">{{proposal.prepared_by}}</div>
+      <div class="srole">{{proposal.prepared_title}} · {{company.name}}</div>
+    </div>
+  </div>
+  <div class="sig">
+    <div class="stag">Accepted for {{client.name}}</div>
+    <div class="sline">
+      <div class="sname">{{client.name}}</div>
+      <div class="srole">{{client.attention}}</div>
+    </div>
+  </div>
+</div>
+
+<div class="footnote">{{footnote}}</div>
+
+</body>
+</html>

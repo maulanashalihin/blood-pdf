@@ -7,7 +7,14 @@ blood-pdf to produce documents for end users, see `SKILL.md` instead.)
 
 - **Product (v1, `main`):** HTML templates rendered to PDF by the
   `blood-browser` binary. CLI `blood-pdf` (Python ≥3.9, stdlib only),
-  templates in `templates/`, example data in `examples/`.
+  13 templates in `templates/`, examples in `examples/`, preview gallery in
+  `gallery/`, design references in `references/`.
+- **Skill packaging:** canonical skill assets live at the repo root
+  (`SKILL.md`, `references/`, `gallery/`, `examples/INDEX.md`) and are
+  synced into the Claude plugin folder `plugins/blood-pdf/skills/blood-pdf/`
+  by `scripts/sync-skill.sh`. Never edit the plugin copy by hand. The plugin
+  manifests live in `.claude-plugin/marketplace.json` and
+  `plugins/blood-pdf/.claude-plugin/plugin.json`.
 - **Research branches (do not merge without an explicit promotion decision):**
   `exp/canvas-bediz` (Canvas 2D via Bediz `PDFDocument`),
   `exp/html-blood-browser` (the promoted v1 foundation),
@@ -24,6 +31,7 @@ The supported preset set, by use case:
 |---|---|---|
 | Document (portrait) | A4 (default), Letter, A5, A3 | reports, invoices, letters, handouts, large tables |
 | Presentation (landscape) | 16:9 (338.7×190.5 mm), 4:3 (254×190.5 mm), A4 landscape | slides and slide handouts |
+| Certificate (landscape) | A4 landscape (297×210 mm) | certificates and awards |
 | Book trim (portrait) | A5, B5 (182×257 mm), 6×9 in, 5.5×8.5 in | books (templates also need binding margins) |
 | Pass-through | any CSS dimension (e.g. `210mm 297mm`) | everything else, incl. Legal and posters |
 
@@ -42,6 +50,12 @@ Rules:
 ## Development workflow
 
 ```bash
+bash scripts/sync-skill.sh                 # sync SKILL.md/references/gallery/examples index into plugin copy
+for t in laporan report proposal invoice quotation surat resume slides buku certificate menu newsletter poster; do
+  ./blood-pdf render "$t" --data "examples/$t.json" -o "examples/$t.pdf"
+done
+python3 scripts/build_gallery.py           # rebuild gallery/ previews + overview.png (needs PyMuPDF + Pillow)
+scripts/preview.sh examples/laporan.pdf /tmp/preview 110          # rasterise any PDF for QA
 python3 -m unittest discover -s tests -v   # unit + stub-engine + real-engine smoke (skips cleanly without blood-browser)
 bash tests/install_smoke.sh                # installer: checkout mode + standalone tarball mode (stub engine)
 ./blood-pdf doctor                         # engine presence + smoke render
@@ -51,15 +65,25 @@ bash tests/install_smoke.sh                # installer: checkout mode + standalo
   substitution. Never add a raw/unescaped substitution path.
 - Missing data keys must fail loudly with all missing paths listed (agent UX).
 - Visual QA is part of done: render pages to PNG and inspect them
-  (`financial-report/preview/make_contact.py` is the reference tooling).
+  (`scripts/preview.sh` rasterises PDFs; `scripts/build_gallery.py` builds
+  the committed gallery; `references/review.md` is the rubric used by
+  agents).
+- New templates need: template HTML (+ any asset in `templates/assets/`),
+  `examples/<name>.json`, rendered `examples/<name>.pdf`, `gallery/<name>.png`,
+  an entry in `examples/INDEX.md`, mentions in `SKILL.md`/`README.md`, and
+  the template added to the repository consistency tests.
 
 ## Release process
 
-1. `bash scripts/package-release.sh` builds `dist/blood-pdf-<version>-<os>-<arch>.tar.gz` + `.sha256`.
+1. `bash scripts/package-release.sh` builds
+   `dist/blood-pdf-<version>-<os>-<arch>.tar.gz` (+ `.sha256`), the plain
+   `blood-pdf-<version>.tar.gz` copy, and `dist/blood-pdf-skill-<version>.zip`
+   (+ `.sha256`) for Claude / agent skill upload.
 2. Commit, push `main`, tag `v<version>`, push the tag.
-3. `gh release create v<version> dist/...` (tarball + sha256 assets).
+3. `gh release create v<version> dist/...` (tarball + sha256 + skill zip).
 4. Verify the standalone path once: fetch `install.sh` from the tag's raw URL
-   into an empty directory with a fake `HOME`, run it, confirm `doctor` passes.
+   into an empty directory with a fake `HOME`, run it (it downloads the pinned
+   `blood-browser` release and verifies its SHA-256), confirm `doctor` passes.
    (Note: raw tag URLs can serve stale cached content right after a tag is
    recreated — verify by content hash, not by assumption.)
 

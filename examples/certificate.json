@@ -1,0 +1,24 @@
+{
+  "issuer": {
+    "name": "Arus Academy"
+  },
+  "certificate": {
+    "title": "Certificate of Completion",
+    "intro": "This is to certify that",
+    "recipient": "Sari Wulandari",
+    "body": "has successfully completed the 12-week Data Leadership Program, including the capstone project on open urban data, with distinction.",
+    "date": "14 February 2027",
+    "location": "Jakarta",
+    "serial": "Certificate No. ARS-2027-0142"
+  },
+  "signatories": [
+    {
+      "name": "Ratna Prameswari",
+      "title": "Program Director"
+    },
+    {
+      "name": "Bimo Aditama",
+      "title": "Head of Faculty"
+    }
+  ]
+}

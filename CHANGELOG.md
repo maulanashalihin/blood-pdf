@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.6.0 — 2026-12-28
+
+- **Self-contained installer:** `install.sh` now downloads the pinned
+  public `blood-browser` 0.1.12 release for macOS arm64, Linux x64/arm64,
+  and Windows x64 when no engine is on PATH, verifies its SHA-256 against
+  built-in pins, and unpacks it. `BLOOD_BROWSER_BIN` / `BLOOD_BROWSER_URL`
+  overrides remain, and every download path is checksum-verified.
+- **English throughout:** all CLI and installer messages are now English;
+  `missing data for placeholder` matches the troubleshooting guide.
+- **Complete installation:** release tarball and installer now ship
+  `examples/`, `gallery/`, `references/`, and `SKILL.md` into
+  `~/.local/share/blood-pdf/`; examples are usable straight after install.
+- **Letter QA fixed:** `laporan` uses a single-line hero title so the
+  example fits both A4 and Letter in 3 pages (callout no longer spills).
+- **7 new templates (13 total):** `report` (general business report),
+  `proposal` (3-page project proposal with Gantt timeline and ink glance
+  band), `quotation` (dark banner, red total panel, acceptance lines),
+  `resume` (one-page editorial CV with tinted sidebar), `certificate`
+  (A4 landscape frame with seal), `menu` (cream full-bleed sheet with
+  dotted leaders), and `newsletter` (2-page editorial with dark sidebar) —
+  each with example JSON, rendered PDF, gallery preview, and tests.
+- **Skill reference library:** `references/craft.md` (rules with numbers),
+  `references/review.md` (blocking defects + 1–10 rubric + fix loop),
+  `references/engine-limits.md` (verified CSS support/gaps),
+  `references/document-types.md` (when to use which template), and
+  `references/techniques/` (layout, data-viz, decorative recipes);
+  `scripts/preview.sh` rasterises PDFs for visual QA.
+- **Claude plugin packaging:** `.claude-plugin/marketplace.json`,
+  `plugins/blood-pdf/.claude-plugin/plugin.json`, synced skill folder, and
+  `blood-pdf-skill-<version>.zip` release asset; `gallery/overview.png`
+  contact sheet embedded in README.
+- **Tests:** all 13 templates rendered with page-count + MediaBox checks,
+  Letter paper check for `laporan`/`invoice`/`surat`, repository
+  consistency tests (examples/gallery/index/skill sync/version), installer
+  smoke checks for shipped examples/gallery/references.
+
 ## 0.5.0 — 2026-12-28
 
 - Full visual redesign of all six templates around an editorial

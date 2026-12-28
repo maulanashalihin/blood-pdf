@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{report.title}} — {{organization.name}}</title>
+<style>
+  :root {
+    --ink: #1b1215;
+    --body: #43323a;
+    --muted: #7d626a;
+    --faint: #a98b92;
+    --line: #e7d5d9;
+    --line-soft: #f1e4e7;
+    --red: #c8102e;
+    --deep: #7a0c1f;
+    --tint: #fbf2f3;
+    --green: #0e7a5f;
+    --amber: #a85b1e;
+  }
+  @page {
+    margin: 14mm 16mm 16mm 16mm;
+    @bottom-center {
+      content: "{{organization.name}}  ·  {{report.title}}  ·  Page " counter(page) " of " counter(pages);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.4px;
+      color: #a98b92;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--body);
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  /* ---------- masthead & title ---------- */
+  .mast {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 10px; border-bottom: 5px double var(--ink);
+  }
+  .mast .brand { display: flex; align-items: center; }
+  .mast .mark { flex: none; width: 10px; height: 10px; background: var(--red); margin-right: 10px; }
+  .mast .bname {
+    font-size: 11pt; font-weight: 800; letter-spacing: 2.2px;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .mast .doc {
+    font-size: 8pt; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); text-align: right;
+  }
+  .mast .doc b { color: var(--red); }
+
+  .titleblock { padding: 12px 0 2px; }
+  .kicker {
+    font-size: 8.5pt; font-weight: 800; letter-spacing: 2.6px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 7px;
+  }
+  h1.display {
+    font-size: 33pt; font-weight: 800; color: var(--ink);
+    line-height: 1.08; letter-spacing: -0.4px; max-width: 170mm;
+  }
+  .sub { font-size: 12pt; color: var(--muted); line-height: 1.5; margin-top: 6px; max-width: 156mm; }
+
+  .meta {
+    display: flex; margin-top: 12px; padding: 8px 0 9px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .meta div { flex: 1; padding-right: 14px; }
+  .meta div:last-child { padding-right: 0; }
+  .meta .mk {
+    display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 3px;
+  }
+  .meta .mv { font-size: 9.8pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .meta .mv.status { color: var(--red); }
+
+  .summary {
+    background: var(--tint); border-left: 3px solid var(--red);
+    padding: 12px 16px; margin-top: 13px;
+    font-size: 10.8pt; line-height: 1.56; color: var(--body);
+  }
+
+  /* ---------- sections ---------- */
+  h2 {
+    font-size: 13.5pt; font-weight: 800; color: var(--ink);
+    border-bottom: 1px solid var(--line); padding-bottom: 7px;
+    margin: 18px 0 11px 0; break-after: avoid;
+  }
+  h2 .no { color: var(--red); margin-right: 10px; }
+  h2.break-before { break-before: page; margin-top: 0; }
+  .small { font-size: 9pt; color: var(--muted); line-height: 1.55; margin: -3px 0 11px 0; }
+
+  /* ---------- metrics strip ---------- */
+  .metrics { display: flex; margin-top: 14px; }
+  .metric {
+    flex: 1; border: 1px solid var(--line); border-top: 3px solid var(--red);
+    padding: 10px 12px 10px 12px; margin-right: 10px;
+  }
+  .metric:last-child { margin-right: 0; }
+  .metric .ml {
+    font-size: 7.6pt; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .metric .mv {
+    font-size: 21pt; font-weight: 800; color: var(--ink);
+    line-height: 1.1; margin: 3px 0 2px 0; letter-spacing: -0.3px;
+  }
+  .metric .mn { font-size: 8.6pt; font-weight: 700; color: var(--green); }
+  .metric .mn.neutral { color: var(--muted); font-weight: 600; }
+  .metric .mn.warn { color: var(--amber); }
+
+  /* ---------- findings ---------- */
+  .find { display: flex; margin-bottom: 10px; break-inside: avoid; }
+  .find-no {
+    flex: none; width: 28px; padding-top: 1px;
+    font-size: 10pt; font-weight: 800; color: var(--red);
+  }
+  .find-body { flex: 1; }
+  .find-title { font-size: 10.5pt; font-weight: 800; color: var(--ink); }
+  .find-detail { font-size: 10pt; color: var(--muted); line-height: 1.5; margin-top: 1px; }
+
+  /* ---------- progress bars ---------- */
+  .prog { margin-bottom: 13px; break-inside: avoid; }
+  .prog-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .prog-name { font-size: 10pt; font-weight: 700; color: var(--ink); }
+  .prog-right { font-size: 9pt; font-weight: 700; color: var(--muted); }
+  .prog-right .pct { color: var(--ink); font-weight: 800; margin-right: 8px; }
+  .prog-right .tag { font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--green); }
+  .prog-right .tag.risk { color: var(--amber); }
+  .prog-track { height: 10px; background: var(--line-soft); }
+  .prog-fill { height: 10px; background: var(--red); }
+  .prog-fill.b2 { background: var(--deep); }
+  .prog-fill.b3 { background: #c25a6b; }
+  .prog-fill.b4 { background: #e0acb5; }
+  .prog-note { font-size: 9pt; color: var(--faint); margin-top: 4px; }
+
+  /* ---------- next steps table ---------- */
+  table.steps { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 10pt; }
+  table.steps th {
+    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--muted); text-align: left; padding: 8px 10px;
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+  }
+  table.steps th:last-child { text-align: right; }
+  table.steps td {
+    padding: 9px 10px; text-align: left; color: var(--body);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  table.steps td:first-child { font-weight: 700; color: var(--ink); }
+  table.steps td:last-child { text-align: right; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  table.steps tbody tr { break-inside: avoid; }
+
+  .closing {
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 10pt; line-height: 1.55; color: var(--body); max-width: 158mm;
+  }
+  .prepared {
+    margin-top: 18px; display: flex; align-items: baseline;
+  }
+  .prepared .pl {
+    font-size: 7.5pt; font-weight: 800; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--faint); margin-right: 12px;
+  }
+  .prepared .pv { font-size: 11pt; font-weight: 800; color: var(--ink); }
+  .prepared .pr { font-size: 9pt; color: var(--muted); margin-left: 8px; }
+  .footnote {
+    font-size: 8.5pt; line-height: 1.55; color: var(--faint);
+    border-top: 1px solid var(--line); padding-top: 9px; margin-top: 16px;
+  }
+  .avoid-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="brand"><span class="mark"></span><span class="bname">{{organization.name}}</span></div>
+  <div class="doc">Report · <b>{{report.number}}</b></div>
+</div>
+
+<div class="titleblock">
+  <div class="kicker">{{organization.unit}} · {{report.period}}</div>
+  <h1 class="display">{{report.title}}</h1>
+  <p class="sub">{{report.subtitle}}</p>
+</div>
+
+<div class="meta">
+  <div><span class="mk">Reporting period</span><span class="mv">{{report.period}}</span></div>
+  <div><span class="mk">Date issued</span><span class="mv">{{report.date}}</span></div>
+  <div><span class="mk">Prepared by</span><span class="mv">{{report.prepared_by}}</span></div>
+  <div><span class="mk">Status</span><span class="mv status">{{report.status}}</span></div>
+</div>
+
+<div class="summary">{{summary}}</div>
+
+<div class="metrics">
+  {{#each metrics}}<div class="metric">
+    <div class="ml">{{label}}</div>
+    <div class="mv">{{value}}</div>
+    <div class="mn {{note_class}}">{{note}}</div>
+  </div>{{/each}}
+</div>
+
+<h2><span class="no">01</span>Key Findings</h2>
+{{#each findings}}<div class="find">
+  <div class="find-no">{{@index}}</div>
+  <div class="find-body"><div class="find-title">{{title}}</div><div class="find-detail">{{detail}}</div></div>
+</div>{{/each}}
+
+<h2 class="break-before"><span class="no">02</span>Progress by Workstream</h2>
+<p class="small">{{progress_note}}</p>
+<div class="avoid-break">
+  {{#each progress}}<div class="prog">
+    <div class="prog-head">
+      <span class="prog-name">{{name}}</span>
+      <span class="prog-right"><span class="pct">{{pct}}%</span><span class="tag {{tag_class}}">{{status}}</span></span>
+    </div>
+    <div class="prog-track"><div class="prog-fill {{bar_class}}" style="width:{{width_pct}}%"></div></div>
+    <div class="prog-note">{{note}}</div>
+  </div>{{/each}}
+</div>
+
+<h2><span class="no">03</span>Next Steps</h2>
+<table class="steps">
+  <thead><tr><th>Action</th><th>Owner</th><th>Due</th></tr></thead>
+  <tbody>{{#each next_steps}}<tr><td>{{action}}</td><td>{{owner}}</td><td>{{due}}</td></tr>{{/each}}</tbody>
+</table>
+
+<p class="closing">{{closing}}</p>
+
+<div class="prepared">
+  <span class="pl">Prepared by</span>
+  <span class="pv">{{report.prepared_by}}</span>
+  <span class="pr">{{report.prepared_title}}</span>
+</div>
+
+<div class="footnote">{{footnote}}</div>
+
+</body>
+</html>

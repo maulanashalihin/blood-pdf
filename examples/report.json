@@ -1,0 +1,124 @@
+{
+  "organization": {
+    "name": "PT Arus Nusantara Tbk",
+    "unit": "Strategy & Planning Office"
+  },
+  "report": {
+    "number": "RPT/2026/Q4-07",
+    "title": "Q4 Program Delivery Report",
+    "subtitle": "Delivery, budget, and risk position across the 2026 transformation portfolio.",
+    "period": "October — December 2026",
+    "date": "12 January 2027",
+    "prepared_by": "Ratna Prameswari",
+    "prepared_title": "Chief Operating Officer",
+    "status": "Final"
+  },
+  "summary": "The transformation portfolio closed the year in a strong position: nine of ten programs are on track, 93% of the approved Q4 budget was utilized, and 38 of 41 quarterly milestones were met. The warehouse automation program remains the single program at risk, with mitigation now tied to the January steering committee.",
+  "metrics": [
+    {
+      "label": "Programs on track",
+      "value": "9 / 10",
+      "note": "+2 vs Q3",
+      "note_class": ""
+    },
+    {
+      "label": "Budget utilized",
+      "value": "93%",
+      "note": "Rp312b of Rp336b",
+      "note_class": "neutral"
+    },
+    {
+      "label": "Milestones met",
+      "value": "38 / 41",
+      "note": "3 carried to Q1",
+      "note_class": "neutral"
+    },
+    {
+      "label": "Open risks",
+      "value": "3",
+      "note": "down from 7",
+      "note_class": ""
+    }
+  ],
+  "findings": [
+    {
+      "title": "Data platform migration is ahead of plan",
+      "detail": "Six of seven priority data sources are live in the new warehouse, two weeks before the Phase 2 checkpoint, with report latency down from six hours to eleven minutes."
+    },
+    {
+      "title": "Warehouse automation slipped by five weeks",
+      "detail": "Equipment lead times pushed the commissioning milestone into February. A revised recovery plan was approved on 19 December with no change to the annual budget."
+    },
+    {
+      "title": "Adoption is strongest where teams were trained first",
+      "detail": "Business units that completed role-based training in October show 2.4 times the weekly active usage of units trained in December."
+    },
+    {
+      "title": "Vendor concentration remains the top structural risk",
+      "detail": "Two critical workstreams depend on single suppliers. The sourcing team has been asked to present dual-vendor options by the end of February."
+    }
+  ],
+  "progress_note": "Completion is measured against the approved Q4 scope baseline; status reflects the latest steering-committee review on 9 January 2027.",
+  "progress": [
+    {
+      "name": "Data platform migration",
+      "pct": "82",
+      "status": "On track",
+      "tag_class": "",
+      "bar_class": "",
+      "width_pct": "82",
+      "note": "Six of seven priority sources live; finance model in parallel run."
+    },
+    {
+      "name": "Customer portal rebuild",
+      "pct": "64",
+      "status": "On track",
+      "tag_class": "",
+      "bar_class": "b2",
+      "width_pct": "64",
+      "note": "Beta cohort onboarding starts 20 January; accessibility audit passed."
+    },
+    {
+      "name": "Warehouse automation",
+      "pct": "48",
+      "status": "At risk",
+      "tag_class": "risk",
+      "bar_class": "b3",
+      "width_pct": "48",
+      "note": "Recovery plan approved; commissioning now targeted for 20 February."
+    },
+    {
+      "name": "Finance process redesign",
+      "pct": "91",
+      "status": "On track",
+      "tag_class": "",
+      "bar_class": "b4",
+      "width_pct": "91",
+      "note": "Month-end close reduced from nine days to six; final handover in February."
+    }
+  ],
+  "next_steps": [
+    {
+      "action": "Approve Phase 2 data platform budget release",
+      "owner": "Finance & Strategy",
+      "due": "31 Jan 2027"
+    },
+    {
+      "action": "Confirm warehouse automation commissioning date with vendor",
+      "owner": "Operations",
+      "due": "6 Feb 2027"
+    },
+    {
+      "action": "Launch portal beta to the first 200 enterprise customers",
+      "owner": "Product",
+      "due": "20 Jan 2027"
+    },
+    {
+      "action": "Present dual-vendor options for critical workstreams",
+      "owner": "Procurement",
+      "due": "28 Feb 2027"
+    }
+  ],
+  "closing": "The portfolio enters Q1 with clear ownership of the remaining three milestones and a single escalation path for the warehouse program. The next report will be issued on 12 April 2027.",
+  "footnote": "This document is a fictional example: all names, figures, and dates are illustrative and do not describe any real company or program."
+}

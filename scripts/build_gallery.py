@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Build gallery/ page previews and overview.png from examples/*.pdf.
+
+Maintainer tool: needs Python with PyMuPDF (pymupdf/fitz) and Pillow.
+Run after re-rendering examples:
+    python3 scripts/build_gallery.py
+"""
+from pathlib import Path
+
+try:
+    import pymupdf as fitz
+except ImportError:  # older PyMuPDF
+    import fitz
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+EXAMPLES = ROOT / "examples"
+GALLERY = ROOT / "gallery"
+
+ORDER = [
+    ("laporan", "A4 · 3 pages"),
+    ("report", "A4 · 2 pages"),
+    ("proposal", "A4 · 3 pages"),
+    ("invoice", "A4 · 1 page"),
+    ("quotation", "A4 · 1 page"),
+    ("surat", "A4 · 1 page"),
+    ("resume", "A4 · 1 page"),
+    ("newsletter", "A4 · 2 pages"),
+    ("menu", "A4 · 1 page"),
+    ("certificate", "A4 landscape"),
+    ("slides", "16:9 · 3 slides"),
+    ("buku", "A5 · 4 pages"),
+    ("poster", "A3 · 1 page"),
+]
+
+INK = (27, 18, 21)
+RED = (200, 16, 46)
+PAPER = (244, 240, 238)
+GREY = (210, 202, 198)
+
+
+def font(size, bold=False):
+    candidates = [
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/System/Library/Fonts/HelveticaNeue.ttc",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+def render_first_pages():
+    GALLERY.mkdir(exist_ok=True)
+    for name, _ in ORDER:
+        pdf = EXAMPLES / f"{name}.pdf"
+        doc = fitz.open(str(pdf))
+        page = doc[0]
+        pix = page.get_pixmap(dpi=100)
+        pix.save(str(GALLERY / f"{name}.png"))
+        print(f"gallery/{name}.png  ({len(doc)} pages in example)")
+
+
+def build_overview():
+    tw, fh, lh, pad, cols = 420, 540, 36, 18, 4
+    rows = (len(ORDER) + 3 + cols - 1) // cols
+    W = pad + cols * (tw + pad)
+    H = pad + rows * (lh + fh + pad)
+    sheet = Image.new("RGB", (W, H), PAPER)
+    draw = ImageDraw.Draw(sheet)
+    f_label = font(22, bold=True)
+    f_sub = font(17)
+
+    for idx, (name, meta) in enumerate(ORDER):
+        r, c = divmod(idx, cols)
+        x = pad + c * (tw + pad)
+        y = pad + r * (lh + fh + pad)
+        draw.rectangle([x, y, x + tw, y + lh], fill=INK)
+        draw.rectangle([x + 12, y + 11, x + 22, y + 21], fill=RED)
+        draw.text((x + 32, y + 6), name, fill=(255, 255, 255), font=f_label)
+        label_w = draw.textlength(name, font=f_label)
+        draw.text((x + 42 + label_w, y + 10), meta, fill=(201, 154, 162), font=f_sub)
+        draw.rectangle([x, y + lh, x + tw, y + lh + fh], fill=(255, 255, 255))
+        im = Image.open(GALLERY / f"{name}.png").convert("RGB")
+        scale = min((tw - 16) / im.width, (fh - 16) / im.height)
+        nw, nh = int(im.width * scale), int(im.height * scale)
+        im = im.resize((nw, nh), Image.LANCZOS)
+        sheet.paste(im, (x + (tw - nw) // 2, y + lh + (fh - nh) // 2))
+        draw.rectangle([x, y, x + tw, y + lh + fh], outline=GREY)
+
+    def tile_origin(idx):
+        r, c = divmod(idx, cols)
+        return pad + c * (tw + pad), pad + r * (lh + fh + pad)
+
+    # tile 14: brand / info card
+    x, y = tile_origin(len(ORDER))
+    draw.rectangle([x, y, x + tw, y + lh + fh], fill=INK)
+    draw.rectangle([x + 34, y + 40, x + 46, y + 52], fill=RED)
+    draw.text((x + 34, y + 74), "blood-pdf", fill=(255, 255, 255), font=font(46, bold=True))
+    draw.text((x + 34, y + 140), "HTML templates + JSON data", fill=(243, 198, 204), font=font(23))
+    draw.text((x + 34, y + 176), "to print-ready PDF", fill=(243, 198, 204), font=font(23))
+    draw.rectangle([x + 34, y + 232, x + 110, y + 236], fill=RED)
+    lines = [
+        "13 templates · 7 paper classes",
+        "Editorial ink + blood-red system",
+        "Tested recipes · review rubric",
+        "One command: blood-pdf render",
+    ]
+    yy = y + 268
+    for line in lines:
+        draw.text((x + 34, yy), line, fill=(255, 255, 255), font=font(21))
+        yy += 38
+    draw.text((x + 34, y + lh + fh - 48), "github.com/maulanashalihin/blood-pdf",
+              fill=(201, 154, 162), font=font(17))
+
+    # tile 15: design tokens card
+    x, y = tile_origin(len(ORDER) + 1)
+    draw.rectangle([x, y, x + tw, y + lh + fh], fill=(251, 246, 238))
+    draw.text((x + 34, y + 44), "Design tokens", fill=INK, font=font(30, bold=True))
+    draw.text((x + 34, y + 90), "one system, every paper class", fill=(125, 98, 106), font=font(19))
+    swatches = [
+        ("Ink", "#1b1215", (27, 18, 21)),
+        ("Accent", "#c8102e", (200, 16, 46)),
+        ("Deep", "#7a0c1f", (122, 12, 31)),
+        ("Tint", "#fbf2f3", (251, 242, 243)),
+        ("Hairline", "#e7d5d9", (231, 213, 217)),
+        ("Paper", "#fbf6ee", (251, 246, 238)),
+    ]
+    sy = y + 150
+    for label, hexv, rgb in swatches:
+        draw.rectangle([x + 34, sy, x + 104, sy + 42], fill=rgb, outline=GREY)
+        draw.text((x + 124, sy + 8), label, fill=INK, font=font(21, bold=True))
+        draw.text((x + 250, sy + 10), hexv, fill=(125, 98, 106), font=font(19))
+        sy += 58
+    draw.rectangle([x + 34, y + lh + fh - 64, x + tw - 34, y + lh + fh - 63], fill=GREY)
+    draw.text((x + 34, y + lh + fh - 48), "~65% paper · ~25% ink · ≤10% red",
+              fill=(125, 98, 106), font=font(19))
+
+    # tile 16: workflow card
+    x, y = tile_origin(len(ORDER) + 2)
+    draw.rectangle([x, y, x + tw, y + lh + fh], fill=INK)
+    draw.text((x + 34, y + 44), "Workflow", fill=(255, 255, 255), font=font(30, bold=True))
+    draw.rectangle([x + 34, y + 90, x + 90, y + 93], fill=RED)
+    steps = [
+        ("1", "Pick a template", "by eye, from gallery/"),
+        ("2", "Copy its example JSON", "examples/<name>.json"),
+        ("3", "Render with one command", "blood-pdf render …"),
+        ("4", "Look at every page", "fix the two weakest"),
+    ]
+    sy = y + 126
+    for num, title, sub in steps:
+        draw.text((x + 34, sy), num, fill=RED, font=font(34, bold=True))
+        draw.text((x + 78, sy + 2), title, fill=(255, 255, 255), font=font(22, bold=True))
+        draw.text((x + 78, sy + 32), sub, fill=(201, 154, 162), font=font(18))
+        sy += 92
+    draw.text((x + 34, y + lh + fh - 48), "13 templates · 20+ tested techniques",
+              fill=(201, 154, 162), font=font(17))
+
+    out = GALLERY / "overview.png"
+    sheet.save(out, optimize=True)
+    print(f"gallery/overview.png  ({W}x{H})")
+
+
+if __name__ == "__main__":
+    render_first_pages()
+    build_overview()

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{certificate.title}} — {{certificate.recipient}}</title>
+<!-- blood-pdf:paper 297mm 210mm -->
+<style>
+  :root {
+    --ink: #1b1215;
+    --body: #3a2a30;
+    --muted: #7d626a;
+    --faint: #a98b92;
+    --red: #c8102e;
+    --deep: #8f0e22;
+    --cream: #fbf6ee;
+    --rule: #d2b2a8;
+  }
+  @page { size: 297mm 210mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--body);
+    line-height: 1.5;
+  }
+  .page {
+    width: 297mm; height: 210mm; padding: 9mm;
+    background: linear-gradient(150deg, #3d060f 0%, #7a0c1f 55%, #8f0e22 100%);
+  }
+  .sheet {
+    width: 100%; height: 100%;
+    background: var(--cream); padding: 3mm;
+  }
+  .frame {
+    width: 100%; height: 100%;
+    border: 1px solid var(--rule); padding: 2mm;
+  }
+  .inner {
+    width: 100%; height: 100%;
+    border: 2px solid var(--deep);
+    padding: 12mm 18mm 9mm 18mm;
+    text-align: center;
+  }
+
+  .org {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.5pt; font-weight: 800; letter-spacing: 3.4px;
+    text-transform: uppercase; color: var(--deep);
+  }
+  .orn { display: flex; align-items: center; justify-content: center; margin: 5mm 0 4mm 0; }
+  .orn .ol { width: 24mm; height: 1px; background: var(--rule); }
+  .orn .od { width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); margin: 0 4mm; }
+
+  .title {
+    font-size: 36pt; font-weight: 700; color: var(--ink);
+    line-height: 1.15; letter-spacing: 0.2px;
+  }
+  .rule { width: 24mm; height: 3px; background: var(--red); margin: 5mm auto 6mm auto; }
+  .intro { font-size: 12.5pt; font-style: italic; color: var(--muted); }
+  .recipient {
+    font-size: 40pt; font-weight: 700; color: var(--deep);
+    line-height: 1.15; margin: 4mm 0 4.5mm 0;
+  }
+  .body {
+    font-size: 12pt; line-height: 1.65; color: var(--body);
+    max-width: 166mm; margin: 0 auto;
+  }
+  .seal { width: 27mm; display: block; margin: 6mm auto 0 auto; }
+
+  .signs { display: flex; justify-content: space-between; padding: 0 9mm; margin-top: 1mm; }
+  .sig { width: 64mm; text-align: center; }
+  .sig-line { border-top: 1px solid var(--muted); margin-top: 15mm; padding-top: 5px; }
+  .sig-name { font-size: 11.5pt; font-weight: 700; color: var(--ink); }
+  .sig-title {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.8pt; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--muted); margin-top: 2px;
+  }
+  .meta {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 8pt; font-weight: 700; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--faint); margin-top: 6mm;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+    <div class="frame">
+      <div class="inner">
+        <div class="org">{{issuer.name}}</div>
+        <div class="orn"><span class="ol"></span><span class="od"></span><span class="ol"></span></div>
+
+        <div class="title">{{certificate.title}}</div>
+        <div class="rule"></div>
+        <div class="intro">{{certificate.intro}}</div>
+        <div class="recipient">{{certificate.recipient}}</div>
+        <div class="body">{{certificate.body}}</div>
+
+        <img class="seal" src="assets/seal.svg" alt="">
+
+        <div class="signs">
+          {{#each signatories}}<div class="sig">
+            <div class="sig-line">
+              <div class="sig-name">{{name}}</div>
+              <div class="sig-title">{{title}}</div>
+            </div>
+          </div>{{/each}}
+        </div>
+
+        <div class="meta">{{certificate.location}} &nbsp;·&nbsp; {{certificate.date}} &nbsp;·&nbsp; {{certificate.serial}}</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

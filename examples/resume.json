@@ -1,0 +1,99 @@
+{
+  "name": "Bimo Aditama",
+  "headline": "Urban Data Researcher & Civic Technologist",
+  "contact": [
+    {
+      "label": "Email",
+      "value": "bimo@aditama.example"
+    },
+    {
+      "label": "Phone",
+      "value": "+62 812-555-0142"
+    },
+    {
+      "label": "Location",
+      "value": "Jakarta, Indonesia"
+    },
+    {
+      "label": "Portfolio",
+      "value": "bimo.example"
+    }
+  ],
+  "profile": "Urban data researcher with eight years of experience turning fragmented city and field data into maps, dashboards, and policy tools. I work comfortably across Python, SQL, and geospatial analysis, and I care as much about how findings are explained to decision-makers as about how they are computed. Currently focused on open flood-risk data and community-led mapping across Greater Jakarta.",
+  "experience": [
+    {
+      "role": "Senior Data Researcher",
+      "company": "Kota Terbuka Lab",
+      "period": "2023 — Present",
+      "location": "Jakarta",
+      "achievements": [
+        "Lead the flood-risk data program covering 14 river corridors, with field-verified points adopted by two municipal agencies.",
+        "Built an open pipeline that ingests 22 public data feeds daily, cutting manual reporting time from three days to one hour.",
+        "Present findings to city councils and community groups; 12 published maps and briefs informed the 2026 drainage budget."
+      ]
+    },
+    {
+      "role": "Data Analyst",
+      "company": "PT Arus Nusantara Tbk",
+      "period": "2020 — 2023",
+      "location": "Jakarta",
+      "achievements": [
+        "Designed the customer-segmentation model behind the enterprise retention program, lifting renewal visibility by 18%.",
+        "Automated weekly operational reports with SQL and scheduling, replacing 40 hours of manual spreadsheet work per month.",
+        "Partnered with product teams to define nine company-wide metrics and a shared dashboard used by 300 staff."
+      ]
+    },
+    {
+      "role": "Research Assistant",
+      "company": "Universitas Indonesia",
+      "period": "2018 — 2020",
+      "location": "Depok",
+      "achievements": [
+        "Co-authored a study on informal settlements and flood exposure, published in the Journal of Urban Data.",
+        "Maintained field survey datasets covering 1,800 households and trained six student enumerators."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. Urban Data Science",
+      "school": "Universitas Indonesia",
+      "period": "2016 — 2018",
+      "detail": "Thesis: flood-risk mapping from open municipal data"
+    },
+    {
+      "degree": "B.Sc. Statistics",
+      "school": "Institut Teknologi Bandung",
+      "period": "2012 — 2016",
+      "detail": "Graduated with honours; led the campus civic-data society"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Analysis",
+      "items": "Python, SQL, R, geospatial analysis"
+    },
+    {
+      "group": "Visualization",
+      "items": "D3.js, QGIS, Figma, data storytelling"
+    },
+    {
+      "group": "Platforms",
+      "items": "PostgreSQL, dbt, Apache Airflow, cloud warehouses"
+    }
+  ],
+  "certifications": [
+    "Certified Scrum Product Owner — 2024",
+    "Spatial Data Science Certificate — 2021"
+  ],
+  "languages": [
+    {
+      "name": "Indonesian",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Professional"
+    }
+  ]
+}

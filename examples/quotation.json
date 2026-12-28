@@ -1,0 +1,61 @@
+{
+  "company": {
+    "name": "PT Arus Nusantara Tbk",
+    "address": "Jl. Sudirman Kav. 52-53, South Jakarta 12190",
+    "contact": "sales@arus.example · (021) 555-0100"
+  },
+  "client": {
+    "name": "PT Cakra Logistik Indonesia",
+    "attention": "Procurement Manager",
+    "address": "Jl. MT Haryono No. 88, Bekasi 17141",
+    "contact": "procurement@cakralogistik.example"
+  },
+  "quote": {
+    "number": "QUO/2027/0015",
+    "date": "6 January 2027",
+    "valid_until": "5 February 2027",
+    "currency": "IDR (Rp)",
+    "reference": "RFP-CL-2027-02",
+    "subtotal": "Rp228,000,000",
+    "tax_label": "VAT 11%",
+    "tax_amount": "Rp25,080,000",
+    "total": "Rp253,080,000"
+  },
+  "items": [
+    {
+      "description": "Arus Analytics platform license — Enterprise, annual",
+      "qty": "1",
+      "unit_price": "Rp120,000,000",
+      "amount": "Rp120,000,000"
+    },
+    {
+      "description": "Implementation, data migration & go-live support",
+      "qty": "1",
+      "unit_price": "Rp65,000,000",
+      "amount": "Rp65,000,000"
+    },
+    {
+      "description": "Operator training workshop — two days, on site",
+      "qty": "2",
+      "unit_price": "Rp12,500,000",
+      "amount": "Rp25,000,000"
+    },
+    {
+      "description": "Priority support plan — 12 months, 4-hour response",
+      "qty": "1",
+      "unit_price": "Rp18,000,000",
+      "amount": "Rp18,000,000"
+    }
+  ],
+  "terms": [
+    "Prices are in Indonesian rupiah and valid until 5 February 2027.",
+    "Payment terms: 30% with purchase order, 70% within 14 days of delivery.",
+    "Delivery: platform access within 5 business days of purchase order; implementation over 6 weeks.",
+    "This quotation is subject to the parties' master services agreement."
+  ],
+  "issuer": {
+    "name": "Ratna Prameswari",
+    "title": "Head of Enterprise Sales"
+  },
+  "footnote": "This document is a fictional example: all names, items, and prices are illustrative and do not constitute a real offer."
+}
