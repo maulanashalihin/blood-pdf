@@ -1,7 +1,7 @@
 # blood-pdf brand assets
 
-The identity follows the same system as the templates: **ink carries the
-page, blood red is the accent.** The mark is a document page in ink with a
+The brand identity is its own fixed system — separate from the template
+art directions: **ink carries the page, blood red is the accent.** The mark is a document page in ink with a
 folded corner in deep burgundy and a single red drop — "blood" + "pdf" in
 one silhouette. The wordmark is lowercase, heavy grotesque with a red
 hyphen.
@@ -16,18 +16,25 @@ hyphen.
 | `mark-dark.svg` / `mark-dark.png` | Icon only on dark backgrounds |
 | `wordmark.svg` / `wordmark.png` | "blood-pdf" wordmark only, light backgrounds |
 | `wordmark-dark.svg` / `wordmark-dark.png` | Wordmark only, dark backgrounds |
-| `banner.html` / `banner.png` | 1280×640 GitHub social preview / release banner (source HTML + raster) |
-| `readme-light.png` / `readme-dark.png` | 1600×460 README hero banner for light and dark GitHub themes (drawn with Bediz) |
+| `banner.html` / `banner.png` | 1280×640 GitHub social preview / release banner — flat ink ground with six current gallery pages (source HTML + raster) |
+| `readme-light.png` / `readme-dark.png` | 1600×460 README hero banner for light and dark GitHub themes — collages current gallery pages (drawn with Bediz) |
+| `library.png` | 1920×1080 README library poster: all 13 current gallery pages + brand card (drawn with Pillow by `scripts/draw_library.py`) |
 | `OFL-Inter.txt` | License for the Inter typeface used to draw the wordmark outlines and banner text |
 
 SVG is the master; PNGs are generated from the SVGs at 2–1800 px wide with
-`scripts/export_brand_pngs.py`. The README hero banners are drawn from code
-with [Bediz](https://github.com/code-a-man/bediz) by
-`scripts/draw_readme_banner.mjs`:
+`scripts/export_brand_pngs.py`. The banner is rendered from `banner.html` with the product itself
+(`blood-pdf render brand/banner.html` → 96 dpi PNG at 1280×640). The README
+hero banners are drawn from code with [Bediz](https://github.com/code-a-man/bediz)
+by `scripts/draw_readme_banner.mjs`, and the README library poster by
+`scripts/draw_library.py` — all three read the **current** `gallery/*.png`
+first pages, so rerun them after a gallery rebuild:
 
 ```bash
 npm install --no-save @code-a-man/bediz   # Node 18+
 node scripts/draw_readme_banner.mjs       # rewrites brand/readme-{light,dark}.png
+python3 scripts/draw_library.py           # rewrites brand/library.png
+blood-pdf render brand/banner.html -o /tmp/banner.pdf && \
+  pdftoppm -png -r 96 -singlefile /tmp/banner.pdf brand/banner  # rewrites brand/banner.png
 ```
 
 The script downloads the Inter variable font once into the OS temp dir
@@ -71,5 +78,6 @@ The script downloads the Inter variable font once into the OS temp dir
   opsz 32, tracking −0.044em), licensed under the SIL Open Font License
   1.1 — see `OFL-Inter.txt`. Outlines are baked into the SVGs so the logo
   renders identically everywhere; no font is required to display it.
-- Pair the logo with `gallery/overview.png` when showing the product; the
-  gallery shows the 13 templates, not the logo.
+- Pair the logo with `gallery/overview.png` (or the three brand promos:
+  `banner.png`, `readme-*.png`, `library.png`) when showing the product;
+  always refresh them from the current gallery after a template redesign.

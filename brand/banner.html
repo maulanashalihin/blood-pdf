@@ -3,75 +3,57 @@
 <head>
 <meta charset="utf-8">
 <title>blood-pdf — banner</title>
-<!-- Rendered to brand/banner.png at 1280x640 (2:1). Source kept for edits. -->
+<!-- Rendered to brand/banner.png at 1280x640 (2:1). Source kept for edits.
+     Editorial brand banner: flat ink ground, real gallery pages, no gradients/arcs. -->
 <style>
   @page { size: 338.7mm 169.3mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    background: #1b1215;
-  }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; background: #17130f; }
   .banner {
-    position: relative; overflow: hidden;
-    width: 338.7mm; height: 168.8mm;
-    background: linear-gradient(122deg, #1b1215 0%, #1b1215 58%, #2a0911 100%);
-    display: flex; flex-direction: column;
-    padding: 21mm 24mm 15mm 24mm;
+    width: 338.7mm; height: 169.3mm; overflow: hidden;
+    background: #17130f; color: #f2ede3;
+    padding: 17mm 19mm 14mm 19mm;
+    display: flex;
   }
-  .art {
-    position: absolute; right: 0; bottom: 0;
-    width: 198mm; opacity: 0.9;
-  }
-  .outline {
-    position: absolute; right: 12mm; bottom: 12mm;
-    font-size: 152pt; font-weight: 800; letter-spacing: 1px; line-height: 1;
-    color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.10);
-  }
-  .logo { width: 158mm; display: block; position: relative; }
-  .tagline {
-    position: relative; margin-top: 11mm;
-    font-size: 21pt; font-weight: 700; color: #f3c6cc; letter-spacing: -0.2px;
-  }
-  .meta {
-    position: relative; margin-top: 5mm;
-    font-size: 9.5pt; font-weight: 700; letter-spacing: 1.9px;
-    text-transform: uppercase; color: #c99aa2;
-    display: flex; align-items: center;
-  }
-  .meta .sq { width: 8px; height: 8px; background: #e0112e; margin-right: 9px; }
-  .foot {
-    position: relative; margin-top: auto;
-    border-top: 1px solid #3a2a30; padding-top: 4mm;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 8.5pt; font-weight: 700; letter-spacing: 1.2px;
-    text-transform: uppercase; color: #8a6a6f;
-  }
-  .foot .right { color: #c99aa2; }
+  .left { width: 112mm; display: flex; flex-direction: column; flex: none; }
+  .logo { width: 104mm; display: block; }
+  .tagline { margin-top: 9mm; font-family: Georgia, "Times New Roman", serif; font-size: 14.5pt; line-height: 1.35; color: #f2ede3; max-width: 106mm; }
+  .tagline em { font-style: italic; color: #d9cfc2; }
+  .meta { margin-top: 5.5mm; font-size: 7pt; font-weight: 700; letter-spacing: 1.9px; text-transform: uppercase; color: #b9ab9e; line-height: 1.7; }
+  .meta b { color: #f2ede3; font-weight: 700; }
+  .foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid rgba(242, 237, 227, 0.22); display: flex; flex-direction: column; font-size: 6.8pt; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; color: #9d9083; line-height: 1.7; }
+  .foot .u { color: #d9cfc2; }
+
+  .right { flex: 1; padding-left: 9mm; display: flex; flex-direction: column; justify-content: center; }
+  .row { display: flex; margin-bottom: 3.2mm; }
+  .row:last-child { margin-bottom: 0; }
+  .cell { width: 54mm; height: 64mm; margin-right: 3.2mm; display: flex; align-items: center; justify-content: center; background: rgba(242, 237, 227, 0.05); }
+  .cell:last-child { margin-right: 0; }
+  .cell img { display: block; max-width: 48mm; max-height: 58mm; border: 0; }
 </style>
 </head>
 <body>
 <div class="banner">
-  <svg class="art" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="600" cy="400" r="96" fill="none" stroke="#e0112e" stroke-width="2" opacity="0.65"/>
-    <circle cx="600" cy="400" r="132" fill="none" stroke="#ffb3bc" stroke-width="1.5" opacity="0.42"/>
-    <circle cx="600" cy="400" r="168" fill="none" stroke="#e0112e" stroke-width="1.5" opacity="0.55"/>
-    <circle cx="600" cy="400" r="204" fill="none" stroke="#f5e9dc" stroke-width="1" opacity="0.22"/>
-    <circle cx="600" cy="400" r="240" fill="none" stroke="#ffb3bc" stroke-width="1.5" opacity="0.32"/>
-    <circle cx="600" cy="400" r="276" fill="none" stroke="#e0112e" stroke-width="1" opacity="0.4"/>
-    <circle cx="600" cy="400" r="312" fill="none" stroke="#f5e9dc" stroke-width="1" opacity="0.18"/>
-    <circle cx="510" cy="304" r="5" fill="#ffb3bc" opacity="0.85"/>
-    <circle cx="432" cy="196" r="4" fill="#e0112e" opacity="0.9"/>
-    <circle cx="322" cy="124" r="3" fill="#ffb3bc" opacity="0.65"/>
-  </svg>
-  <div class="outline">PDF</div>
-
-  <img class="logo" src="logo-dark.svg" alt="blood-pdf">
-  <div class="tagline">HTML templates + JSON data → print-ready PDF</div>
-  <div class="meta"><span class="sq"></span>13 templates &nbsp;·&nbsp; 7 paper classes &nbsp;·&nbsp; editorial ink + blood-red system</div>
-
-  <div class="foot">
-    <span>github.com/maulanashalihin/blood-pdf</span>
-    <span class="right">reports · proposals · invoices · slides · books · &amp; more</span>
+  <div class="left">
+    <img class="logo" src="logo-dark.svg" alt="blood-pdf">
+    <div class="tagline">HTML templates + JSON data<br><em>→ print-ready PDFs</em></div>
+    <div class="meta"><b>13 templates</b> · 13 art directions<br><b>one command</b> · no Chrome, Node, or Python</div>
+    <div class="foot">
+      <span class="u">github.com/maulanashalihin/blood-pdf</span>
+      <span>reports · proposals · invoices · slides · books · &amp; more</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="row">
+      <div class="cell"><img src="../gallery/financial-report.png" alt=""></div>
+      <div class="cell"><img src="../gallery/slides.png" alt=""></div>
+      <div class="cell"><img src="../gallery/certificate.png" alt=""></div>
+    </div>
+    <div class="row">
+      <div class="cell"><img src="../gallery/poster.png" alt=""></div>
+      <div class="cell"><img src="../gallery/menu.png" alt=""></div>
+      <div class="cell"><img src="../gallery/book.png" alt=""></div>
+    </div>
   </div>
 </div>
 </body>

@@ -21,7 +21,7 @@ time. How this stacks up against the Python-based generators it replaces —
 speed, memory, footprint — is measured under
 [Benchmarks](#benchmarks) below.
 
-![blood-pdf — 13 templates, 7 paper classes, each with its own art direction](video/blood-pdf-intro-poster.png)
+![blood-pdf — 13 templates, 13 art directions](brand/library.png)
 
 ![blood-pdf template gallery](gallery/overview.png)
 
