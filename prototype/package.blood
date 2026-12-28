@@ -1,0 +1,7 @@
+Package {
+    name: "blood_pdf_writer"
+    version: "0.1.0"
+    entry: "blood_pdf_writer.main"
+    src: "src"
+    deps: []
+}

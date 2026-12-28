@@ -1,0 +1,482 @@
+/// blood-pdf eksperimen: PDF writer murni Blood (tanpa dependensi grafis).
+/// Membangun content stream PDF langsung (rect = re/f, teks = Tj Helvetica
+/// Base-14, xref table dihitung dari offset byte) untuk laporan yang sama
+/// dengan financial-report/ di repo ini. Koordinat layout memakai origin
+/// kiri-atas seperti versi lain, dikonversi ke origin kiri-bawah PDF saat emit.
+/// Teks dibatasi ASCII (WinAnsi): "·" menjadi "-", bullet digambar sebagai rect.
+/// Wrap teks untuk spike ini dilakukan manual (baris dipecah di source);
+/// estimasi lebar hanya dipakai untuk rata kanan/tengah.
+namespace blood_pdf_writer
+
+const PAGE_W: u64 = 595
+const PAGE_H: u64 = 842
+const M: u64 = 45
+const CW: u64 = 505
+
+const NAVY: str = "0.059 0.165 0.267"
+const TEAL: str = "0.075 0.580 0.529"
+const LIGHT: str = "0.949 0.965 0.980"
+const SUBBG: str = "0.910 0.941 0.965"
+const GRANDBG: str = "0.851 0.910 0.886"
+const GREY: str = "0.329 0.408 0.490"
+const MUTED: str = "0.420 0.478 0.553"
+const LINEGREY: str = "0.859 0.894 0.933"
+const UP: str = "0.051 0.478 0.431"
+const DOWN: str = "0.702 0.329 0.118"
+const BANDMUTED: str = "0.663 0.737 0.800"
+const BANDACCENT: str = "0.561 0.847 0.812"
+const BANDSUB: str = "0.776 0.831 0.894"
+const BANDLINE: str = "0.169 0.290 0.408"
+const MIDBLUE: str = "0.357 0.553 0.722"
+const PALEBLUE: str = "0.616 0.722 0.800"
+const CALLOUTBG: str = "0.933 0.965 0.957"
+const WHITE: str = "1 1 1"
+const BLACK: str = "0.110 0.169 0.227"
+
+fn append(move buf: Vec<u8>, s: str) -> Vec<u8> {
+    let b: [u8] = s
+    let i: u64 = 0u64
+    while i < b.len() {
+        buf.push(b[i])
+        i = i + 1u64
+    }
+    buf
+}
+
+fn append_esc(move buf: Vec<u8>, s: str) -> Vec<u8> {
+    let b: [u8] = s
+    let i: u64 = 0u64
+    while i < b.len() {
+        let c: u8 = b[i]
+        if c == 40u8 || c == 41u8 || c == 92u8 {
+            buf.push(92u8)
+        }
+        buf.push(c)
+        i = i + 1u64
+    }
+    buf
+}
+
+/// Estimasi lebar teks (pt): regular 0.52*size per karakter, bold 0.55*size.
+fn est_width(s: str, size: u64, bold: bool) -> u64 {
+    let n: u64 = s.len()
+    let factor: u64 = if bold { 55u64 } else { 52u64 }
+    n * size * factor / 100u64
+}
+
+fn rect(move buf: Vec<u8>, x: u64, ytop: u64, w: u64, h: u64, col: str) -> Vec<u8> {
+    let yb: u64 = PAGE_H - (ytop + h)
+    buf = append(buf, "${col} rg ${x} ${yb} ${w} ${h} re f\n")
+    buf
+}
+
+fn hline(move buf: Vec<u8>, x1: u64, x2: u64, ytop: u64, col: str, width: u64) -> Vec<u8> {
+    let y: u64 = PAGE_H - ytop
+    buf = append(buf, "${col} RG ${width} w ${x1} ${y} m ${x2} ${y} l S\n")
+    buf
+}
+
+fn text(move buf: Vec<u8>, x: u64, ytop: u64, s: str, size: u64, bold: bool, col: str) -> Vec<u8> {
+    let font: str = if bold { "/F2" } else { "/F1" }
+    let y: u64 = PAGE_H - ytop
+    buf = append(buf, "BT ${font} ${size} Tf ${col} rg ${x} ${y} Td (")
+    buf = append_esc(buf, s)
+    buf = append(buf, ") Tj ET\n")
+    buf
+}
+
+fn text_right(move buf: Vec<u8>, x_right: u64, ytop: u64, s: str, size: u64, bold: bool, col: str) -> Vec<u8> {
+    let w: u64 = est_width(s, size, bold)
+    buf = text(buf, x_right - w, ytop, s, size, bold, col)
+    buf
+}
+
+fn text_center(move buf: Vec<u8>, cx: u64, ytop: u64, s: str, size: u64, bold: bool, col: str) -> Vec<u8> {
+    let w: u64 = est_width(s, size, bold)
+    buf = text(buf, cx - w / 2u64, ytop, s, size, bold, col)
+    buf
+}
+
+/// Satu baris paragraf dua gaya: lead bold lalu sisanya regular.
+fn rich_line(move buf: Vec<u8>, x: u64, ytop: u64, lead: str, rest: str, size: u64, col: str) -> Vec<u8> {
+    buf = text(buf, x, ytop, lead, size, true, col)
+    let w: u64 = est_width(lead, size, true)
+    buf = text(buf, x + w, ytop, rest, size, false, col)
+    buf
+}
+
+fn heading(move buf: Vec<u8>, ytop: u64, num: str, title: str) -> Vec<u8> {
+    buf = text(buf, M, ytop, num, 13, true, TEAL)
+    let w: u64 = est_width(num, 13, true) + 14
+    buf = text(buf, M + w, ytop, title, 13, true, NAVY)
+    buf = hline(buf, M, PAGE_W - M, ytop + 8, TEAL, 1)
+    buf
+}
+
+fn footer(move buf: Vec<u8>, n: u64) -> Vec<u8> {
+    buf = text_center(buf, PAGE_W / 2u64, PAGE_H - 24, "PT Arus Nusantara Tbk - Laporan Keuangan 2026 - Halaman ${n} dari 3", 8, false, MUTED)
+    buf
+}
+
+/// Baris tabel laba-rugi. kind: 0 normal, 1 subtotal, 2 grand.
+fn data_row(move buf: Vec<u8>, ytop: u64, bg: str, kind: u64, label: str,
+            v1: str, v2: str, chg: str, chgcol: str) -> Vec<u8> {
+    buf = rect(buf, M, ytop, CW, 20, bg)
+    if kind == 1 {
+        buf = hline(buf, M, PAGE_W - M, ytop, NAVY, 1)
+    }
+    if kind == 2 {
+        buf = hline(buf, M, PAGE_W - M, ytop, TEAL, 2)
+    }
+    let bold: bool = kind != 0
+    buf = text(buf, M + 8, ytop + 14, label, 9, bold, BLACK)
+    buf = text_right(buf, 350, ytop + 14, v1, 9, bold, BLACK)
+    buf = text_right(buf, 441, ytop + 14, v2, 9, bold, BLACK)
+    buf = text_right(buf, PAGE_W - M - 8, ytop + 14, chg, 9, bold, chgcol)
+    buf
+}
+
+/// Baris tabel neraca (dua kolom angka, tanpa kolom perubahan).
+fn neraca_row(move buf: Vec<u8>, ytop: u64, bg: str, kind: u64, label: str,
+              v1: str, v2: str) -> Vec<u8> {
+    buf = rect(buf, M, ytop, CW, 20, bg)
+    if kind == 1 {
+        buf = hline(buf, M, PAGE_W - M, ytop, NAVY, 1)
+    }
+    if kind == 2 {
+        buf = hline(buf, M, PAGE_W - M, ytop, TEAL, 2)
+    }
+    let bold: bool = kind != 0
+    buf = text(buf, M + 8, ytop + 14, label, 9, bold, BLACK)
+    buf = text_right(buf, 427, ytop + 14, v1, 9, bold, BLACK)
+    buf = text_right(buf, PAGE_W - M - 8, ytop + 14, v2, 9, bold, BLACK)
+    buf
+}
+
+fn page1() -> Vec<u8> {
+    let b: Vec<u8> = Vec.new()
+    // band
+    b = rect(b, M, M, CW, 118, NAVY)
+    b = rect(b, M, M + 118, CW, 4, TEAL)
+    b = text(b, M + 16, M + 20, "PT ARUS NUSANTARA TBK", 8, true, BANDACCENT)
+    b = text(b, M + 16, M + 50, "Laporan Keuangan Tahunan 2026", 21, true, WHITE)
+    b = text(b, M + 16, M + 68, "Ringkasan kinerja untuk tahun buku yang berakhir 31 Desember 2026", 10, false, BANDSUB)
+    b = hline(b, M + 16, PAGE_W - M - 16, M + 80, BANDLINE, 1)
+    b = text(b, M + 16, M + 95, "Periode laporan", 8, false, BANDMUTED)
+    b = text(b, M + 16, M + 111, "Tahun buku 2026", 9, true, WHITE)
+    b = text(b, M + 16 + 118, M + 95, "Basis penyajian", 8, false, BANDMUTED)
+    b = text(b, M + 16 + 118, M + 111, "PSAK / IFRS", 9, true, WHITE)
+    b = text(b, M + 16 + 236, M + 95, "Mata uang", 8, false, BANDMUTED)
+    b = text(b, M + 16 + 236, M + 111, "Rupiah (Rp)", 9, true, WHITE)
+    b = text(b, M + 16 + 354, M + 95, "Satuan angka", 8, false, BANDMUTED)
+    b = text(b, M + 16 + 354, M + 111, "Rp miliar", 9, true, WHITE)
+    // kartu KPI: latar + aksen atas digambar loop, teks per kartu ditulis eksplisit
+    let ky: u64 = M + 118 + 4 + 14
+    let cardw: u64 = (CW - 24) / 4
+    let i: u64 = 0u64
+    while i < 4 {
+        let cx: u64 = M + i * (cardw + 8)
+        b = rect(b, cx, ky, cardw, 60, LIGHT)
+        b = rect(b, cx, ky, cardw, 4, TEAL)
+        i = i + 1u64
+    }
+    b = text(b, M + 10, ky + 22, "PENDAPATAN", 7, true, GREY)
+    b = text(b, M + 10, ky + 42, "4.280", 17, true, NAVY)
+    b = text(b, M + 10, ky + 56, "+18,6% yoy", 9, true, TEAL)
+    b = text(b, M + cardw + 18, ky + 22, "EBITDA", 7, true, GREY)
+    b = text(b, M + cardw + 18, ky + 42, "732", 17, true, NAVY)
+    b = text(b, M + cardw + 18, ky + 56, "+35,6% yoy", 9, true, TEAL)
+    b = text(b, M + 2 * (cardw + 8) + 10, ky + 22, "LABA BERSIH", 7, true, GREY)
+    b = text(b, M + 2 * (cardw + 8) + 10, ky + 42, "375", 17, true, NAVY)
+    b = text(b, M + 2 * (cardw + 8) + 10, ky + 56, "+61,6% yoy", 9, true, TEAL)
+    b = text(b, M + 3 * (cardw + 8) + 10, ky + 22, "MARGIN EBITDA", 7, true, GREY)
+    b = text(b, M + 3 * (cardw + 8) + 10, ky + 42, "17,1%", 17, true, NAVY)
+    b = text(b, M + 3 * (cardw + 8) + 10, ky + 56, "dari pendapatan", 9, true, GREY)
+    // sorotan (bullet = persegi teal kecil; wrap manual untuk spike)
+    let y: u64 = ky + 60 + 28
+    b = heading(b, y, "01", "Sorotan Manajemen")
+    y = y + 28
+    b = rect(b, M, y - 8, 5, 5, TEAL)
+    b = rich_line(b, M + 12, y, "Pendapatan tumbuh double-digit", " sebesar 18,6% yoy, didorong segmen Cloud & Data yang naik", 10, BLACK)
+    b = text(b, M + 12, y + 15, "24% seiring ekspansi pelanggan enterprise.", 10, false, BLACK)
+    y = y + 37
+    b = rect(b, M, y - 8, 5, 5, TEAL)
+    b = rich_line(b, M + 12, y, "Margin kotor membaik ke 37,0%", " (2025: 35,2%) berkat efisiensi infrastruktur cloud dan", 10, BLACK)
+    b = text(b, M + 12, y + 15, "otomatisasi operasional.", 10, false, BLACK)
+    y = y + 37
+    b = rect(b, M, y - 8, 5, 5, TEAL)
+    b = rich_line(b, M + 12, y, "Laba bersih melonjak 61,6%", " menjadi Rp375 miliar, ditopang kenaikan laba usaha 45,0%", 10, BLACK)
+    b = text(b, M + 12, y + 15, "dan penurunan beban keuangan.", 10, false, BLACK)
+    y = y + 37
+    b = rect(b, M, y - 8, 5, 5, TEAL)
+    b = rich_line(b, M + 12, y, "Posisi kas tetap kuat", " di Rp1.142 miliar setelah belanja modal Rp398 miliar untuk", 10, BLACK)
+    b = text(b, M + 12, y + 15, "pembangunan pusat data tahap kedua.", 10, false, BLACK)
+    // chart kuartalan (border digambar sebagai 4 garis)
+    let chart_y: u64 = y + 37
+    b = rect(b, M, chart_y, CW, 192, WHITE)
+    b = hline(b, M, PAGE_W - M, chart_y, LINEGREY, 1)
+    b = hline(b, M, PAGE_W - M, chart_y + 192, LINEGREY, 1)
+    b = append(b, "${LINEGREY} RG 1 w ${M} ${PAGE_H - chart_y} m ${M} ${PAGE_H - chart_y - 192} l S\n")
+    b = append(b, "${LINEGREY} RG 1 w ${PAGE_W - M} ${PAGE_H - chart_y} m ${PAGE_W - M} ${PAGE_H - chart_y - 192} l S\n")
+    b = text(b, M + 14, chart_y + 24, "Pendapatan per Kuartal - 2026", 10, true, NAVY)
+    b = text(b, M + 14, chart_y + 38, "Rp miliar - total tahun buku 2026: Rp4.280 miliar", 8, false, MUTED)
+    let axis_y: u64 = chart_y + 150
+    b = rect(b, 92, axis_y - 66, 56, 66, TEAL)
+    b = rect(b, 214, axis_y - 70, 56, 70, TEAL)
+    b = rect(b, 336, axis_y - 74, 56, 74, TEAL)
+    b = rect(b, 458, axis_y - 78, 56, 78, NAVY)
+    b = text_center(b, 120, axis_y - 72, "980", 9, true, NAVY)
+    b = text_center(b, 242, axis_y - 76, "1.045", 9, true, NAVY)
+    b = text_center(b, 364, axis_y - 80, "1.102", 9, true, NAVY)
+    b = text_center(b, 486, axis_y - 84, "1.153", 9, true, NAVY)
+    b = text_center(b, 120, axis_y + 16, "Q1", 9, true, GREY)
+    b = text_center(b, 242, axis_y + 16, "Q2", 9, true, GREY)
+    b = text_center(b, 364, axis_y + 16, "Q3", 9, true, GREY)
+    b = text_center(b, 486, axis_y + 16, "Q4", 9, true, GREY)
+    b = hline(b, M + 24, PAGE_W - M - 24, axis_y, NAVY, 1)
+    // callout intisari (wrap manual 3 baris)
+    let cy: u64 = chart_y + 192 + 12
+    b = rect(b, M, cy, CW, 60, CALLOUTBG)
+    b = rect(b, M, cy, 4, 60, TEAL)
+    b = rich_line(b, M + 14, cy + 20, "Intisari: ", "Perseroan menutup 2026 dengan pertumbuhan pendapatan, profitabilitas, dan", 10, BLACK)
+    b = text(b, M + 14, cy + 35, "arus kas operasi yang melampaui tahun sebelumnya, sambil tetap menjaga struktur", 10, false, BLACK)
+    b = text(b, M + 14, cy + 50, "permodalan yang konservatif (rasio utang terhadap ekuitas 0,86x).", 10, false, BLACK)
+    b = footer(b, 1)
+    b
+}
+
+fn page2() -> Vec<u8> {
+    let b: Vec<u8> = Vec.new()
+    b = heading(b, M + 16, "02", "Laporan Laba Rugi")
+    b = text(b, M, M + 44, "Untuk tahun yang berakhir 31 Desember - dalam Rp miliar, kecuali laba per saham", 9, false, GREY)
+    let y: u64 = M + 58
+    b = rect(b, M, y, CW, 24, NAVY)
+    b = text(b, M + 8, y + 16, "Keterangan", 9, true, WHITE)
+    b = text_right(b, 350, y + 16, "2025", 9, true, WHITE)
+    b = text_right(b, 441, y + 16, "2026", 9, true, WHITE)
+    b = text_right(b, PAGE_W - M - 8, y + 16, "Perubahan", 9, true, WHITE)
+    y = y + 24
+    b = data_row(b, y, WHITE, 0, "Pendapatan", "3.610", "4.280", "+18,6%", UP)
+    y = y + 20
+    b = data_row(b, y, LIGHT, 0, "Beban pokok pendapatan", "(2.340)", "(2.695)", "+15,2%", BLACK)
+    y = y + 20
+    b = data_row(b, y, SUBBG, 1, "Laba kotor", "1.270", "1.585", "+24,8%", UP)
+    y = y + 20
+    b = data_row(b, y, WHITE, 0, "Beban penjualan & pemasaran", "(420)", "(498)", "+18,6%", BLACK)
+    y = y + 20
+    b = data_row(b, y, LIGHT, 0, "Beban umum & administrasi", "(310)", "(355)", "+14,5%", BLACK)
+    y = y + 20
+    b = data_row(b, y, WHITE, 0, "Penyusutan & amortisasi", "(180)", "(210)", "+16,7%", BLACK)
+    y = y + 20
+    b = data_row(b, y, SUBBG, 1, "Laba usaha (EBIT)", "360", "522", "+45,0%", UP)
+    y = y + 20
+    b = data_row(b, y, WHITE, 0, "Pendapatan keuangan", "45", "62", "+37,8%", UP)
+    y = y + 20
+    b = data_row(b, y, LIGHT, 0, "Beban keuangan", "(95)", "(88)", "-7,4%", DOWN)
+    y = y + 20
+    b = data_row(b, y, SUBBG, 1, "Laba sebelum pajak", "310", "496", "+60,0%", UP)
+    y = y + 20
+    b = data_row(b, y, WHITE, 0, "Beban pajak penghasilan", "(78)", "(121)", "+55,1%", BLACK)
+    y = y + 20
+    b = data_row(b, y, GRANDBG, 2, "Laba tahun berjalan", "232", "375", "+61,6%", BLACK)
+    y = y + 20
+    b = data_row(b, y, WHITE, 0, "Laba per saham dasar (Rp penuh)", "27,3", "44,1", "+61,6%", UP)
+    y = y + 34
+    b = text(b, M, y, "EBITDA 2026 sebesar Rp732 miliar (EBIT Rp522 miliar + penyusutan & amortisasi", 9, false, GREY)
+    b = text(b, M, y + 13, "Rp210 miliar), setara margin 17,1%.", 9, false, GREY)
+    y = y + 36
+    b = heading(b, y, "03", "Pendapatan per Segmen")
+    y = y + 32
+    b = text(b, M, y + 4, "Cloud & Data", 10, true, BLACK)
+    b = rect(b, M + 170, y - 8, 230, 17, SUBBG)
+    b = rect(b, M + 170, y - 8, 230, 17, TEAL)
+    b = text(b, M + 420, y + 4, "1.820 - 42,5%", 10, true, NAVY)
+    y = y + 28
+    b = text(b, M, y + 4, "Perangkat Lunak", 10, true, BLACK)
+    b = rect(b, M + 170, y - 8, 230, 17, SUBBG)
+    b = rect(b, M + 170, y - 8, 165, 17, NAVY)
+    b = text(b, M + 420, y + 4, "1.310 - 30,6%", 10, true, NAVY)
+    y = y + 28
+    b = text(b, M, y + 4, "Jasa Profesional", 10, true, BLACK)
+    b = rect(b, M + 170, y - 8, 230, 17, SUBBG)
+    b = rect(b, M + 170, y - 8, 91, 17, MIDBLUE)
+    b = text(b, M + 420, y + 4, "720 - 16,8%", 10, true, NAVY)
+    y = y + 28
+    b = text(b, M, y + 4, "Lainnya", 10, true, BLACK)
+    b = rect(b, M + 170, y - 8, 230, 17, SUBBG)
+    b = rect(b, M + 170, y - 8, 54, 17, PALEBLUE)
+    b = text(b, M + 420, y + 4, "430 - 10,1%", 10, true, NAVY)
+    y = y + 30
+    b = text(b, M, y, "Segmen Cloud & Data menjadi kontributor terbesar dengan pertumbuhan 24% yoy dan menyumbang hampir separuh", 9, false, GREY)
+    b = text(b, M, y + 13, "pendapatan Perseroan.", 9, false, GREY)
+    b = footer(b, 2)
+    b
+}
+
+fn page3() -> Vec<u8> {
+    let b: Vec<u8> = Vec.new()
+    b = heading(b, M + 16, "04", "Neraca Ringkas")
+    b = text(b, M, M + 44, "Per 31 Desember - dalam Rp miliar", 9, false, GREY)
+    let y: u64 = M + 58
+    b = rect(b, M, y, CW, 24, NAVY)
+    b = text(b, M + 8, y + 16, "Keterangan", 9, true, WHITE)
+    b = text_right(b, 427, y + 16, "2025", 9, true, WHITE)
+    b = text_right(b, PAGE_W - M - 8, y + 16, "2026", 9, true, WHITE)
+    y = y + 24
+    b = neraca_row(b, y, WHITE, 0, "Kas & setara kas", "890", "1.142")
+    y = y + 20
+    b = neraca_row(b, y, LIGHT, 0, "Piutang usaha", "640", "728")
+    y = y + 20
+    b = neraca_row(b, y, WHITE, 0, "Persediaan & aset lancar lain", "310", "356")
+    y = y + 20
+    b = neraca_row(b, y, SUBBG, 1, "Total aset lancar", "1.840", "2.226")
+    y = y + 20
+    b = neraca_row(b, y, WHITE, 0, "Aset tidak lancar", "2.000", "2.334")
+    y = y + 20
+    b = neraca_row(b, y, GRANDBG, 2, "Total aset", "3.840", "4.560")
+    y = y + 20
+    b = neraca_row(b, y, WHITE, 0, "Total liabilitas", "1.920", "2.105")
+    y = y + 20
+    b = neraca_row(b, y, LIGHT, 0, "Total ekuitas", "1.920", "2.455")
+    y = y + 20
+    b = neraca_row(b, y, SUBBG, 1, "Total liabilitas & ekuitas", "3.840", "4.560")
+    y = y + 36
+    let y2: u64 = y
+    b = heading(b, y2, "05", "Rasio Kunci")
+    b = text(b, M + 261, y2, "06", 13, true, TEAL)
+    b = text(b, M + 261 + est_width("06 - ", 13, true), y2, "Arus Kas 2026", 13, true, NAVY)
+    b = hline(b, M + 261, PAGE_W - M, y2 + 8, TEAL, 1)
+    let ty: u64 = y2 + 22
+    b = rect(b, M, ty, 243, 24, NAVY)
+    b = text(b, M + 8, ty + 16, "Rasio", 9, true, WHITE)
+    b = text_right(b, M + 180, ty + 16, "2025", 9, true, WHITE)
+    b = text_right(b, M + 235, ty + 16, "2026", 9, true, WHITE)
+    b = rect(b, M, ty + 24, 243, 20, LIGHT)
+    b = rect(b, M, ty + 64, 243, 20, LIGHT)
+    b = text(b, M + 8, ty + 38, "Utang / Ekuitas", 9, false, BLACK)
+    b = text_right(b, M + 180, ty + 38, "1,00x", 9, false, BLACK)
+    b = text_right(b, M + 235, ty + 38, "0,86x", 9, false, BLACK)
+    b = text(b, M + 8, ty + 58, "ROE", 9, false, BLACK)
+    b = text_right(b, M + 180, ty + 58, "12,1%", 9, false, BLACK)
+    b = text_right(b, M + 235, ty + 58, "15,3%", 9, false, BLACK)
+    b = text(b, M + 8, ty + 78, "ROA", 9, false, BLACK)
+    b = text_right(b, M + 180, ty + 78, "6,0%", 9, false, BLACK)
+    b = text_right(b, M + 235, ty + 78, "8,2%", 9, false, BLACK)
+    b = text(b, M + 8, ty + 98, "Margin laba bersih", 9, false, BLACK)
+    b = text_right(b, M + 180, ty + 98, "6,4%", 9, false, BLACK)
+    b = text_right(b, M + 235, ty + 98, "8,8%", 9, false, BLACK)
+    let rx: u64 = M + 261
+    b = rect(b, rx, ty, 244, 24, NAVY)
+    b = text(b, rx + 8, ty + 16, "Aktivitas", 9, true, WHITE)
+    b = text_right(b, PAGE_W - M - 8, ty + 16, "Rp miliar", 9, true, WHITE)
+    b = rect(b, rx, ty + 24, 244, 20, LIGHT)
+    b = text(b, rx + 8, ty + 38, "Operasi", 9, false, BLACK)
+    b = text_right(b, PAGE_W - M - 8, ty + 38, "812", 9, false, BLACK)
+    b = text(b, rx + 8, ty + 58, "Investasi", 9, false, GREY)
+    b = text_right(b, PAGE_W - M - 8, ty + 58, "(398)", 9, false, GREY)
+    b = text(b, rx + 8, ty + 78, "Pendanaan", 9, false, GREY)
+    b = text_right(b, PAGE_W - M - 8, ty + 78, "(162)", 9, false, GREY)
+    b = rect(b, rx, ty + 84, 244, 20, SUBBG)
+    b = hline(b, rx, PAGE_W - M, ty + 84, NAVY, 1)
+    b = text(b, rx + 8, ty + 98, "Kenaikan kas bersih", 9, true, BLACK)
+    b = text_right(b, PAGE_W - M - 8, ty + 98, "252", 9, true, BLACK)
+    b = text(b, rx + 8, ty + 118, "Kas awal tahun", 9, false, BLACK)
+    b = text_right(b, PAGE_W - M - 8, ty + 118, "890", 9, false, BLACK)
+    b = rect(b, rx, ty + 124, 244, 20, GRANDBG)
+    b = hline(b, rx, PAGE_W - M, ty + 124, TEAL, 2)
+    b = text(b, rx + 8, ty + 138, "Kas akhir tahun", 9, true, BLACK)
+    b = text_right(b, PAGE_W - M - 8, ty + 138, "1.142", 9, true, BLACK)
+    let fy: u64 = ty + 144 + 24
+    b = hline(b, M, PAGE_W - M, fy - 10, LINEGREY, 1)
+    b = text(b, M, fy + 8, "Catatan: Angka dalam Rp miliar dibulatkan ke satuan terdekat; persentase dihitung dari angka yang tidak dibulatkan.", 8, false, MUTED)
+    b = text(b, M, fy + 21, "Berbasis PSAK (Standar Akuntansi Keuangan Indonesia) yang konvergen dengan IFRS.", 8, false, MUTED)
+    b = rich_line(b, M, fy + 34, "Dokumen ini bersifat ilustrasi - seluruh data merupakan contoh fiktif", "", 8, MUTED)
+    b = text(b, M, fy + 47, "dan bukan merupakan laporan keuangan sungguhan dari emiten mana pun.", 8, false, MUTED)
+    b = footer(b, 3)
+    b
+}
+
+fn pad10(n: u64) -> str {
+    let s: str = "${n}"
+    let out: str = s
+    while out.len() < 10 {
+        out = "0${out}"
+    }
+    out
+}
+
+fn assemble(c1: Vec<u8>, c2: Vec<u8>, c3: Vec<u8>) -> Vec<u8> {
+    let pdf: Vec<u8> = Vec.new()
+    pdf = append(pdf, "%PDF-1.7\n")
+    let off1: u64 = pdf.len()
+    pdf = append(pdf, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
+    let off2: u64 = pdf.len()
+    pdf = append(pdf, "2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >>\nendobj\n")
+    let off3: u64 = pdf.len()
+    pdf = append(pdf, "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> >>\nendobj\n")
+    let off4: u64 = pdf.len()
+    pdf = append(pdf, "4 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 7 0 R /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> >>\nendobj\n")
+    let off5: u64 = pdf.len()
+    pdf = append(pdf, "5 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> >>\nendobj\n")
+    let off6: u64 = pdf.len()
+    pdf = append(pdf, "6 0 obj\n<< /Length ${c1.len()} >>\nstream\n")
+    let i: u64 = 0u64
+    while i < c1.len() {
+        pdf.push(c1[i])
+        i = i + 1u64
+    }
+    pdf = append(pdf, "endstream\nendobj\n")
+    let off7: u64 = pdf.len()
+    pdf = append(pdf, "7 0 obj\n<< /Length ${c2.len()} >>\nstream\n")
+    let j: u64 = 0u64
+    while j < c2.len() {
+        pdf.push(c2[j])
+        j = j + 1u64
+    }
+    pdf = append(pdf, "endstream\nendobj\n")
+    let off8: u64 = pdf.len()
+    pdf = append(pdf, "8 0 obj\n<< /Length ${c3.len()} >>\nstream\n")
+    let k: u64 = 0u64
+    while k < c3.len() {
+        pdf.push(c3[k])
+        k = k + 1u64
+    }
+    pdf = append(pdf, "endstream\nendobj\n")
+    let off9: u64 = pdf.len()
+    pdf = append(pdf, "9 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n")
+    let off10: u64 = pdf.len()
+    pdf = append(pdf, "10 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n")
+    let off11: u64 = pdf.len()
+    pdf = append(pdf, "11 0 obj\n<< /Title (Laporan Keuangan 2026 - PT Arus Nusantara Tbk) /Author (PT Arus Nusantara Tbk) /Producer (blood-pdf exp/blood-writer) >>\nendobj\n")
+    let xref: u64 = pdf.len()
+    pdf = append(pdf, "xref\n0 12\n")
+    pdf = append(pdf, "0000000000 65535 f \n")
+    pdf = append(pdf, "${pad10(off1)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off2)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off3)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off4)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off5)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off6)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off7)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off8)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off9)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off10)} 00000 n \n")
+    pdf = append(pdf, "${pad10(off11)} 00000 n \n")
+    pdf = append(pdf, "trailer\n<< /Size 12 /Root 1 0 R /Info 11 0 R >>\nstartxref\n${xref}\n%%EOF\n")
+    pdf
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } {
+    let pdf: Vec<u8> = assemble(page1(), page2(), page3())
+    let _ = try { std.sys.Fs.make_dir_all("output")? } catch { _ => () }
+    let _ = try {
+        std.sys.Fs.write("output/laporan-keuangan-blood.pdf", pdf)?
+    } catch {
+        err => {
+            std.sys.Stdio.eprintln("error tulis PDF: ${std.text.show(err)}")
+            return 1u8
+        },
+    }
+    let _ = try { std.sys.Stdio.write_out("written output/laporan-keuangan-blood.pdf\n")? } catch { _ => () }
+    0u8
+}
