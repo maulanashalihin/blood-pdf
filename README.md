@@ -152,23 +152,27 @@ startup, Apple silicon, December 2026:
 
 | Generator | Compose (warm) | Memory | PDF size |
 |---|---|---|---|
-| **blood-pdf** (blood-browser) | **0.05s** | **31 MB** | 49 KB |
+| **blood-pdf** (Blood binary + blood-browser) | **0.03s** | **31 MB** | 49 KB |
 | ReportLab (Python, imperative) | 0.09s | 35 MB | 8.5 KB |
 | PyMuPDF (Python, imperative) | 0.17s | 58 MB | 54 KB |
+| xhtml2pdf (Python, HTML→ReportLab) | 0.25s | — | 13 KB (4 pages, layout broken) |
 | WeasyPrint (Python, HTML/CSS) | 0.38s | 103 MB | 26 KB |
 | Chromium via Playwright (Python driver) | 1.15s | 195 MB | 124 KB |
 
-(Typst, a non-Python baseline, ties blood-pdf on time at 0.05s.)
+(Typst, a non-Python baseline, is next at 0.05s. CLI startup alone:
+3 ms for the Blood binary, vs 29 ms for the former Python CLI.)
 
 On the shipped templates — same substituted HTML through both engines —
-`invoice` renders in 0.05s (blood-pdf) vs 0.33s (WeasyPrint) and `laporan`
-in 0.05s vs 0.43s, with page-1 output visually indistinguishable. The
-practical differences are footprint and loop speed: one checksum-verified
-24 MB binary plus a stdlib-only CLI, versus pip environments (Playwright's
-browser alone is ~380 MB), and about 5 seconds per 100 documents against
-~38 for WeasyPrint and ~115 for Chromium. The trade-offs are equally
+`invoice` renders in 0.02s (blood-pdf) vs 0.33s (WeasyPrint) and `laporan`
+in 0.03s vs 0.43s, with page-1 output visually indistinguishable. The
+practical differences are footprint and loop speed: two checksum-verified
+native binaries (0.6 MB CLI + 24 MB engine, no interpreter), versus pip
+environments (Playwright's browser alone is ~380 MB), and about 3 seconds
+per 100 documents against ~38 for WeasyPrint and ~115 for Chromium. The trade-offs are equally
 concrete: blood-browser files run larger than WeasyPrint's (font
-subsetting), and its CSS subset has no JavaScript or Grid — see
+subsetting), its CSS subset has no JavaScript or Grid, and xhtml2pdf-class
+engines quietly break flex layouts (stacked headers, missing chart bars,
+wrong pagination) — see
 [Known limitations](#known-limitations). Each Python tool keeps its niche:
 WeasyPrint for advanced paged media, ReportLab for the smallest files,
 PyMuPDF for post-processing (mind its AGPL/commercial dual license), and
