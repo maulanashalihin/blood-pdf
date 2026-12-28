@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.1 — 2026-12-29
+
+- **Brand promos refreshed from the current gallery.** `brand/banner.png`
+  (1280×640 GitHub social preview) now shows six current template pages on
+  a flat ink ground; `brand/readme-light.png` / `brand/readme-dark.png`
+  collage the current gallery pages; new `brand/library.png` (1920×1080)
+  replaces the old video poster in the README. Removed old arcs/gradient/
+  “one design system” copy.
+- **Brand scripts:** `scripts/draw_readme_banner.mjs` rewritten to
+  composite real `gallery/*.png` pages; new `scripts/draw_library.py`
+  draws the README library poster; `brand/README.md` documents the
+  regeneration commands.
+- README banner alt/intro wording updated (no “one design system”).
+  Engine stays pinned at `blood-browser 0.1.12`; Blood toolchain `0.0.25`.
 ## 0.8.0 — 2026-12-29
 
 - **Template names are now English** (breaking rename, no aliases):
