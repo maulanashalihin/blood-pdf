@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""blood-pdf 0.1.0 — render HTML templates to PDF via blood-browser.
+"""blood-pdf 0.2.0 — render HTML templates to PDF via blood-browser.
 
 Product layer over the blood-browser binary (the Blood ecosystem's own
 headless browser, >= 0.1.1, `blood-browser pdf` command). This CLI adds:
@@ -21,11 +21,13 @@ import tempfile
 import time
 from pathlib import Path
 
-VERSION = "0.1.0"  # keep in sync with the VERSION file
+VERSION = "0.2.0"  # keep in sync with the VERSION file
 PINNED_ENGINE = "0.1.1"
 
 TOKEN_RE = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
-EACH_RE = re.compile(r"\{\{#each\s+([^}]+?)\s*\}\}(.*?)\{\{/each\}\}", re.DOTALL)
+EACH_OPEN_RE = re.compile(r"\{\{#each\s+([^}]+?)\s*\}\}")
+EACH_TOKEN_RE = re.compile(r"\{\{#each\s+[^}]+\}\}|\{\{/each\s*\}\}")
+PAPER_HINT_RE = re.compile(r"blood-pdf:paper\s+([0-9a-zA-Z.]+(?:\s+[0-9a-zA-Z.]+)?)")
 
 
 class UserError(Exception):
@@ -51,47 +53,85 @@ def _lookup(data, path, missing):
 def render_template(text, data):
     """Substitute {{dotted.path}} (HTML-escaped) and {{#each list}} blocks.
 
-    Inside #each, {{field}} resolves against the item first, then the root;
-    {{@index}} is the 1-based index. Missing keys raise UserError listing
-    every missing path — agents can then fix the data file in one pass.
+    Loops may nest (e.g. slides -> bullets, chapters -> paragraphs).
+    Inside a loop, {{field}} resolves against the innermost item first,
+    then outer items, then the root data; {{@index}} is the 1-based index
+    of the innermost loop; {{.}} is a scalar item itself. Missing keys
+    raise UserError listing every missing path — agents can then fix the
+    data file in one pass.
     """
     missing = []
 
-    def substitute(segment, item=None, index=None):
+    def resolve(key, chain):
+        if key in (".", "@value"):
+            return chain[0] if chain else ""
+        first = key.split(".")[0]
+        for ctx in chain:
+            if isinstance(ctx, dict) and first in ctx:
+                return _lookup(ctx, key, missing)
+        return _lookup(data, key, missing)
+
+    def substitute_vars(segment, chain, index):
         def rep(m):
             key = m.group(1).strip()
-            if key == "@index" and index is not None:
-                return str(index)
-            if key in (".", "@value") and item is not None:
-                return html.escape(str(item))
+            if key == "@index":
+                return str(index) if index is not None else ""
             if key.startswith("#") or key.startswith("/"):
-                missing.append("sintaks tidak didukung: {{" + key + "}} (loop bersarang tidak didukung)")
+                missing.append("sintaks tidak didukung: {{" + key + "}}")
                 return ""
-            if isinstance(item, dict) and key.split(".")[0] in item:
-                val = _lookup(item, key, missing)
-            else:
-                val = _lookup(data, key, missing)
-            return html.escape(str(val))
+            return html.escape(str(resolve(key, chain)))
         return TOKEN_RE.sub(rep, segment)
 
-    parts = []
-    pos = 0
-    for m in EACH_RE.finditer(text):
-        parts.append(substitute(text[pos:m.start()]))
-        path = m.group(1).strip()
-        items = _lookup(data, path, missing)
-        if not isinstance(items, list):
-            if path not in missing:
-                missing.append(path + " (bukan list untuk #each)")
-            items = []
-        for idx, item in enumerate(items):
-            parts.append(substitute(m.group(2), item=item, index=idx + 1))
-        pos = m.end()
-    parts.append(substitute(text[pos:]))
+    def render_segment(segment, chain, index):
+        out = []
+        pos = 0
+        while True:
+            m = EACH_OPEN_RE.search(segment, pos)
+            if not m:
+                break
+            out.append(substitute_vars(segment[pos:m.start()], chain, index))
+            path = m.group(1).strip()
+            depth = 1
+            scan = m.end()
+            body_end = None
+            after = None
+            while True:
+                nm = EACH_TOKEN_RE.search(segment, scan)
+                if not nm:
+                    raise UserError("sintaks template: {{#each " + path + "}} tidak ditutup {{/each}}")
+                if nm.group(0).startswith("{{#"):
+                    depth += 1
+                else:
+                    depth -= 1
+                    if depth == 0:
+                        body_end = nm.start()
+                        after = nm.end()
+                        break
+                scan = nm.end()
+            body = segment[m.end():body_end]
+            items = resolve(path, chain)
+            if not isinstance(items, list):
+                if path not in missing:
+                    missing.append(path + " (bukan list untuk #each)")
+                items = []
+            for idx, item in enumerate(items):
+                out.append(render_segment(body, [item] + chain, idx + 1))
+            pos = after
+        out.append(substitute_vars(segment[pos:], chain, index))
+        return "".join(out)
+
+    result = render_segment(text, [], None)
     if missing:
         uniq = sorted(set(missing))
         raise UserError("data hilang untuk placeholder: " + ", ".join(uniq))
-    return "".join(parts)
+    return result
+
+
+def paper_hint(text):
+    """Optional default paper size declared by a template itself:
+    <!-- blood-pdf:paper 338.7mm 190.5mm -->"""
+    m = PAPER_HINT_RE.search(text)
+    return m.group(1).strip() if m else None
 
 
 # --------------------------------------------------------------------------
@@ -182,6 +222,7 @@ def cmd_render(args):
         except json.JSONDecodeError as e:
             raise UserError("JSON data tidak valid (%s): %s" % (args.data, e))
     rendered = render_template(text, data)
+    paper = args.paper or paper_hint(text) or "A4"
 
     out = Path(args.output)
     if out.parent and str(out.parent) != "":
@@ -194,7 +235,7 @@ def cmd_render(args):
             tmp = Path(fh.name)
         if args.keep_html:
             Path(args.keep_html).write_text(rendered, encoding="utf-8")
-        cmd = [str(engine), "pdf", "--paper", args.paper, "--print-background",
+        cmd = [str(engine), "pdf", "--paper", paper, "--print-background",
                "--margin", args.margin, "-o", str(out), "file://" + str(tmp)]
         t0 = time.time()
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
@@ -254,9 +295,12 @@ def cmd_doctor(args):
 
 
 TEMPLATE_DESCRIPTIONS = {
-    "laporan": "multi-page financial report (KPIs, income statement, balance sheet, cash flow)",
-    "invoice": "invoice with line items and totals",
-    "surat": "formal letter with letterhead and signature",
+    "laporan": "multi-page financial report (KPIs, income statement, balance sheet, cash flow) [A4]",
+    "invoice": "invoice with line items and totals [A4]",
+    "surat": "formal letter with letterhead and signature [A4]",
+    "slides": "presentation deck, 16:9 landscape [338.7×190.5mm]",
+    "buku": "book chapter layout with binding margins [A5]",
+    "poster": "event poster, large format [A3]",
 }
 
 
@@ -283,7 +327,7 @@ def main(argv=None):
     r.add_argument("template", help="template name (e.g. invoice) or path to .html")
     r.add_argument("--data", help="JSON data file for placeholders")
     r.add_argument("-o", "--output", required=True, help="output PDF path")
-    r.add_argument("--paper", default="A4", help="paper size (A4 default; letter/legal/A3 juga bisa)")
+    r.add_argument("--paper", default=None, help="paper size or CSS dimensions (default: template hint, else A4)")
     r.add_argument("--margin", default="16mm 16mm 18mm 16mm", help="CSS margin shorthand (top right bottom left)")
     r.add_argument("--engine", help="path ke binary blood-browser (default: PATH / BLOOD_BROWSER_BIN)")
     r.add_argument("--keep-html", help="simpan HTML hasil substitusi ke path ini (debug)")

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>{{deck.title}} — {{company.name}}</title>
+<!-- blood-pdf:paper 338.7mm 190.5mm -->
+<style>
+  @page { size: 338.7mm 190.5mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #1c2b3a;
+    font-size: 14pt;
+    line-height: 1.45;
+  }
+  .slide {
+    width: 338.7mm;
+    height: 189mm;
+    padding: 16mm 20mm;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .slide + .slide { break-before: page; }
+  .slide .kicker {
+    font-size: 10pt; font-weight: 800; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #139487; margin-bottom: 10px;
+  }
+  .slide h1 { font-size: 32pt; font-weight: 800; color: #0f2a44; line-height: 1.12; margin-bottom: 12px; }
+  .slide .lead { font-size: 14pt; color: #54687d; margin-bottom: 18px; }
+  .slide .bl { display: flex; align-items: flex-start; margin-bottom: 10px; font-size: 13.5pt; }
+  .slide .bl .dot {
+    flex: none; width: 9px; height: 9px; background: #139487;
+    margin-top: 8px; margin-right: 14px;
+  }
+  .slide .stat {
+    position: absolute; right: 20mm; bottom: 14mm; text-align: right;
+  }
+  .slide .stat-v { font-size: 40pt; font-weight: 800; color: #139487; line-height: 1; }
+  .slide .stat-l { font-size: 10pt; color: #54687d; margin-top: 4px; }
+  .slide .meta { font-size: 11pt; color: #8fd8cf; }
+  .slide.title-slide {
+    background: #0f2a44; color: #ffffff;
+    border-bottom: 6mm solid #139487;
+  }
+  .slide.title-slide h1 { color: #ffffff; font-size: 44pt; margin-top: 38mm; }
+  .slide.title-slide .lead { color: #c6d4e4; font-size: 16pt; }
+  .slide.title-slide .meta { position: absolute; left: 20mm; bottom: 16mm; }
+  .slide.title-slide .stat { display: none; }
+</style>
+</head>
+<body>
+{{#each slides}}<section class="slide {{slide_class}}">
+  <div class="kicker">{{kicker}}</div>
+  <h1>{{heading}}</h1>
+  <p class="lead">{{lead}}</p>
+  {{#each bullets}}<div class="bl"><span class="dot"></span><span>{{.}}</span></div>{{/each}}
+  <div class="meta">{{meta}}</div>
+  <div class="stat"><div class="stat-v">{{stat_value}}</div><div class="stat-l">{{stat_label}}</div></div>
+</section>{{/each}}
+</body>
+</html>

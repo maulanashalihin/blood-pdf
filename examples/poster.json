@@ -1,0 +1,16 @@
+{
+  "event": {
+    "eyebrow": "Undangan Terbuka",
+    "title": "Forum Data 2027",
+    "tagline": "Platform data yang terbuka, terverifikasi, dan berpihak pada warga.",
+    "date": "Sabtu, 14 Februari 2027",
+    "time": "09.00–16.00 WIB",
+    "venue": "Jakarta Convention Center",
+    "contact": "Pendaftaran: forum@arus.example · (021) 555-0100"
+  },
+  "speakers": [
+    { "name": "Ratna Prameswari", "role": "Direktur Operasi, PT Arus Nusantara Tbk" },
+    { "name": "Bimo Aditama", "role": "Peneliti Data Kota, Universitas Indonesia" },
+    { "name": "Sari Wulandari", "role": "Kepala Dinas Komunikasi dan Informatika" }
+  ]
+}

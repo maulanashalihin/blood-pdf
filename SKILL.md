@@ -16,11 +16,11 @@ report the result. Steps:
 
 1. Get a release tarball + its checksum and verify before extracting:
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.1.0
-   curl -fsSL -O $REL/blood-pdf-0.1.0.tar.gz -O $REL/blood-pdf-0.1.0.tar.gz.sha256
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.2.0
+   curl -fsSL -O $REL/blood-pdf-0.2.0.tar.gz -O $REL/blood-pdf-0.2.0.tar.gz.sha256
    # verify: recomputed sha256 must equal the first field of the .sha256 file;
    # on mismatch STOP and report — never install unverified bytes.
-   tar -xzf blood-pdf-0.1.0.tar.gz
+   tar -xzf blood-pdf-0.2.0.tar.gz
    ```
    (A pre-existing checkout of the repo is equivalent — use its `install.sh`.)
 2. Run the installer from the extracted directory: `./install.sh`
@@ -46,6 +46,11 @@ report the result. Steps:
    - `invoice` — payment demand with line items and totals. Use for bills.
    - `surat` — formal letter with letterhead and signature. Use for
      official correspondence.
+   - `slides` — presentation deck, 16:9 landscape (title + content slides
+     with stats). Use for pitch decks and slide handouts.
+   - `buku` — book layout, A5 with binding margins, chapters and
+     paragraphs. Use for books and long-form reading documents.
+   - `poster` — large-format event poster, A3. Use for announcements.
    Before filling any template, read its file in `templates/` (the
    `{{placeholder}}` names are the schema) and its matching
    `examples/<name>.json` (a complete filled sample to copy the structure
@@ -77,9 +82,12 @@ for A5 booklets). Choose by document type:
 - Books/booklets: **A5** or a trim size such as `152mm 229mm` (6×9 in),
   with a template that has binding-appropriate margins.
 
-The built-in templates (`laporan`, `invoice`, `surat`) are designed for
-A4/Letter portrait. For any other paper class, adapt the template's
-layout to that size and QA-render it before delivering.
+The built-in templates are designed per paper class and declare their
+default paper in a `<!-- blood-pdf:paper … -->` hint (CLI `--paper`
+overrides it): `laporan`/`invoice`/`surat` are A4/Letter portrait,
+`slides` is 16:9 landscape, `buku` is A5, `poster` is A3. For any other
+paper class, adapt the template's layout to that size and QA-render it
+before delivering.
 2. Write the JSON data to match the template placeholders. Syntax:
    - `{{company.name}}` — dotted-path lookup, **always HTML-escaped**
      (user data containing `<script>` becomes inert text, never code).

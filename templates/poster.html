@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>{{event.title}} — {{event.date}}</title>
+<!-- blood-pdf:paper 297mm 420mm -->
+<style>
+  @page { size: A3; margin: 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #ffffff;
+  }
+  .poster {
+    background: #0f2a44;
+    height: 398mm;
+    padding: 18mm;
+    border-bottom: 5mm solid #139487;
+    display: flex;
+    flex-direction: column;
+  }
+  .eyebrow {
+    font-size: 13pt; font-weight: 800; letter-spacing: 4px;
+    text-transform: uppercase; color: #8fd8cf; margin-bottom: 10mm;
+  }
+  h1 {
+    font-size: 58pt; font-weight: 800; line-height: 1.02;
+    text-transform: uppercase; margin-bottom: 8mm;
+  }
+  .tagline { font-size: 17pt; color: #c6d4e4; line-height: 1.4; margin-bottom: 14mm; }
+  .info-row { display: flex; margin-bottom: 16mm; }
+  .info-card {
+    flex: 1; background: #173a5c;
+    padding: 10mm 8mm; margin-right: 6mm;
+  }
+  .info-card:last-child { margin-right: 0; }
+  .info-card .k {
+    font-size: 9pt; font-weight: 800; letter-spacing: 2.5px;
+    text-transform: uppercase; color: #8fd8cf; margin-bottom: 4mm;
+  }
+  .info-card .v { font-size: 16pt; font-weight: 800; color: #ffffff; line-height: 1.3; }
+  .speakers-h {
+    font-size: 11pt; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: #8fd8cf; margin-bottom: 7mm;
+  }
+  .speaker {
+    border-left: 4px solid #139487;
+    padding-left: 6mm; margin-bottom: 8mm;
+  }
+  .speaker .nm { font-size: 21pt; font-weight: 800; }
+  .speaker .rl { font-size: 12pt; color: #a9bccd; margin-top: 2mm; }
+  .foot {
+    margin-top: auto;
+    border-top: 1px solid #2b4a68;
+    padding-top: 7mm;
+    font-size: 12pt; color: #a9bccd;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="eyebrow">{{event.eyebrow}}</div>
+  <h1>{{event.title}}</h1>
+  <p class="tagline">{{event.tagline}}</p>
+
+  <div class="info-row">
+    <div class="info-card"><div class="k">Tanggal</div><div class="v">{{event.date}}</div></div>
+    <div class="info-card"><div class="k">Waktu</div><div class="v">{{event.time}}</div></div>
+    <div class="info-card"><div class="k">Tempat</div><div class="v">{{event.venue}}</div></div>
+  </div>
+
+  <div class="speakers-h">Pembicara</div>
+  {{#each speakers}}<div class="speaker"><div class="nm">{{name}}</div><div class="rl">{{role}}</div></div>{{/each}}
+
+  <div class="foot">{{event.contact}}</div>
+</div>
+</body>
+</html>

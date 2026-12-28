@@ -5,7 +5,6 @@
 <title>Invoice {{invoice.number}} — {{company.name}}</title>
 <style>
   @page {
-    size: A4;
     margin: 16mm 16mm 18mm 16mm;
     @bottom-center {
       content: "{{company.name}} · Invoice {{invoice.number}} · Halaman " counter(page) " dari " counter(pages);

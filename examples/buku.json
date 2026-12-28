@@ -1,0 +1,37 @@
+{
+  "book": {
+    "title": "Jejak Arus",
+    "subtitle": "Catatan tentang data, sungai, dan kota yang tumbuh",
+    "author": "Ratna Prameswari",
+    "publisher": "Penerbit Nusantara"
+  },
+  "chapters": [
+    {
+      "number": "Bab 1",
+      "title": "Sungai di Bawah Kota",
+      "paragraphs": [
+        "Setiap kota memiliki sungai yang tidak dituliskan dalam peta resminya. Di Jakarta, aliran itu mengalir di bawah jalan layang dan gedung-gedung perkantoran, membawa serta ingatan tentang kampung-kampung yang pernah berdiri di bantaran kali. Airnya keruh, tetapi arusnya tidak pernah berbohong: ia selalu menuju tempat yang paling rendah, tempat yang paling terlupakan.",
+        "Para pemeta menyebutnya data yang hilang. Padahal justru di sanalah kehidupan kota yang sesungguhnya berlangsung — warung yang dibuka sebelum subuh, anak-anak yang berangkat sekolah dengan sepatu digantung di leher, dan para pedagang yang membaca cuaca dari warna langit lebih cepat daripada layar mana pun.",
+        "Buku ini adalah upaya mencatat aliran tersebut sebelum ia benar-benar tertutup beton. Ia bukan laporan teknis, melainkan kumpulan pengamatan dari perjalanan menyusuri bantaran kali selama satu musim hujan, dari hulu di pegunungan hingga muara yang bertemu laut."
+      ]
+    },
+    {
+      "number": "Bab 2",
+      "title": "Musim Hujan Pertama",
+      "paragraphs": [
+        "Hujan pertama selalu datang dengan cara yang sama: angin yang berubah arah, bau tanah basah yang naik dari selokan, dan langit yang menggantung lebih rendah dari biasanya. Bagi warga bantaran, isyarat itu cukup. Mereka tahu persis barang mana yang harus dipindahkan ke para-para, dan anak mana yang harus dijemput lebih awal dari sekolah.",
+        "Di musim itulah kota memperlihatkan wataknya yang asli. Gotong royong bukan lagi slogan di spanduk kelurahan, melainkan jadwal yang hidup: siapa membawa pompa, siapa menjaga pintu air, siapa memasak untuk pos pengungsian. Teknologi tercanggih di musim hujan adalah ember dan tali rafia.",
+        "Kami mencatat semuanya dalam buku catatan yang selalu basah di tepinya. Halaman-halamannya kini menjadi arsip yang tidak resmi, tetapi justru karena itu ia jujur — tidak ada angka yang dibulatkan, tidak ada sungai yang diluruskan paksa di atas kertas."
+      ]
+    },
+    {
+      "number": "Bab 3",
+      "title": "Apa yang Ditinggalkan Air",
+      "paragraphs": [
+        "Setelah banjir surut, kota selalu menyisakan dua hal: lumpur dan pelajaran. Lumpur dibersihkan dalam hitungan hari, sedangkan pelajaran sering tertunda bertahun-tahun. Jalan yang sama tergenang dengan cara yang sama, dan kami semua berpura-pura terkejut untuk kesekian kalinya.",
+        "Namun ada juga yang berubah. Di beberapa titik, warga mulai menanam vetiver di tepi kali, membuat sumur resapan dari ban bekas, dan memetakan sendiri titik-titik genangan dengan penanda cat sederhana. Perubahan kecil itu tidak masuk berita, tetapi ia bertahan lebih lama daripada proyek-proyek besar yang diresmikan dengan gunting pita.",
+        "Air pada akhirnya selalu menemukan jalannya pulang. Tugas kita hanya memutuskan apakah ia pulang sebagai musibah yang berulang, atau sebagai guru yang akhirnya didengarkan."
+      ]
+    }
+  ]
+}

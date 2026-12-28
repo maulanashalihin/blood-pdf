@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 — 2026-12-28
+
+- New templates for every paper class in the AGENTS.md standard:
+  `slides` (16:9 presentation deck), `buku` (A5 book with binding margins),
+  and `poster` (A3 event poster), each with example data in `examples/`
+- Template engine: nested `{{#each}}` loops (slides → bullets,
+  chapters → paragraphs) and per-template paper hints
+  (`<!-- blood-pdf:paper … -->`, overridden by `--paper`)
+- Document templates no longer lock `@page size`, so `--paper Letter`
+  (and other sizes) actually take effect on `laporan`/`invoice`/`surat`
+- `blood-pdf templates` lists a one-line description per built-in template
+- Tests: nested-loop and paper-hint units, real-engine MediaBox assertions
+  for all six templates
+
 ## 0.1.0 — 2026-12-28
 
 First release. The foundation is the HTML-via-blood-browser approach

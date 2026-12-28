@@ -47,6 +47,22 @@ class TemplateEngineTests(unittest.TestCase):
         data = {"company": "ACME", "items": [{"label": "x"}]}
         self.assertEqual(cli.render_template(tpl, data), "ACME:x;")
 
+    def test_nested_each_loops(self):
+        tpl = ("{{#each slides}}<h1>{{heading}}</h1>"
+               "{{#each bullets}}<p>{{@index}}. {{.}}</p>{{/each}}|{{company}};{{/each}}")
+        data = {"company": "ACME", "slides": [
+            {"heading": "S1", "bullets": ["a", "b"]},
+            {"heading": "S2", "bullets": ["c"]},
+        ]}
+        out = cli.render_template(tpl, data)
+        self.assertIn("<h1>S1</h1><p>1. a</p><p>2. b</p>|ACME;", out)
+        self.assertIn("<h1>S2</h1><p>1. c</p>|ACME;", out)
+
+    def test_paper_hint(self):
+        self.assertEqual(cli.paper_hint("<!-- blood-pdf:paper 338.7mm 190.5mm -->"), "338.7mm 190.5mm")
+        self.assertEqual(cli.paper_hint("<!-- blood-pdf:paper A5 -->"), "A5")
+        self.assertIsNone(cli.paper_hint("<html>tanpa hint</html>"))
+
     def test_missing_keys_reported_together(self):
         with self.assertRaises(cli.UserError) as ctx:
             cli.render_template("{{a.b}} {{c}} {{#each items}}{{x}}{{/each}}", {"items": [{}]})
@@ -121,17 +137,34 @@ class StubEngineTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("blood-browser"), "blood-browser tidak terpasang")
 class RealEngineSmokeTests(unittest.TestCase):
+    # template -> expected MediaBox width in points (paper sizes per AGENTS.md)
+    EXPECTED_WIDTHS = {
+        "laporan": 595.3,   # A4
+        "invoice": 595.3,   # A4
+        "surat": 595.3,     # A4
+        "slides": 960.1,    # 338.7mm 16:9
+        "buku": 419.5,      # A5
+        "poster": 841.9,    # A3
+    }
+
     def test_render_all_templates(self):
+        import re
         tmp = Path(tempfile.mkdtemp(prefix="blood-pdf-real-"))
-        for name in ("laporan", "invoice", "surat"):
+        for name, width in self.EXPECTED_WIDTHS.items():
             out = tmp / (name + ".pdf")
             r = subprocess.run([sys.executable, str(CLI), "render", name,
                                 "--data", str(ROOT / "examples" / (name + ".json")),
                                 "-o", str(out)],
                                capture_output=True, text=True, cwd=str(ROOT))
             self.assertEqual(r.returncode, 0, "%s: %s %s" % (name, r.stdout, r.stderr))
-            self.assertTrue(out.read_bytes().startswith(b"%PDF"), name)
-            self.assertGreater(out.stat().st_size, 5000, name)
+            raw = out.read_bytes()
+            self.assertTrue(raw.startswith(b"%PDF"), name)
+            self.assertGreater(len(raw), 5000, name)
+            m = re.search(rb"/MediaBox\s*\[([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\]", raw)
+            self.assertIsNotNone(m, "%s: MediaBox tidak ditemukan" % name)
+            actual_w = float(m.group(3)) - float(m.group(1))
+            self.assertAlmostEqual(actual_w, width, delta=2.0,
+                                   msg="%s: lebar %s != %s pt" % (name, actual_w, width))
 
 
 if __name__ == "__main__":

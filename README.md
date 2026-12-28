@@ -17,7 +17,7 @@ Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any
 terminal agent):
 
 ```
-Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.1.0/SKILL.md and follow its Setup section exactly: download the v0.1.0 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
+Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.2.0/SKILL.md and follow its Setup section exactly: download the v0.2.0 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
 ```
 
 The agent executes every step itself — download, checksum verification,
@@ -71,6 +71,14 @@ JSON and render again.
 | `laporan` | Multi-page financial report: KPIs, highlights, quarterly chart, income statement, segments, balance sheet, ratios, cash flow | `examples/laporan.json` |
 | `invoice` | Invoice with line items, subtotal/tax/total, payment instructions | `examples/invoice.json` |
 | `surat` | Formal letter with company letterhead and signature block | `examples/surat.json` |
+| `slides` | Presentation deck, 16:9 landscape (338.7×190.5 mm) with title/content slides and stats | `examples/slides.json` |
+| `buku` | Book layout, A5 with binding margins, cover + chapters | `examples/buku.json` |
+| `poster` | Large-format event poster, A3 (297×420 mm) | `examples/poster.json` |
+
+Paper sizes follow the standards in `AGENTS.md`: document templates
+render on A4 by default (Letter via `--paper Letter`), `slides` on
+16:9, `buku` on A5, and `poster` on A3 — each template declares its
+default paper and `--paper` overrides it.
 
 Templates are starting points, not locked forms: agents may copy and
 adapt them per document, or render freeform HTML of their own
