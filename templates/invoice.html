@@ -63,7 +63,13 @@
     font-weight: 800; color: #8f0e22; background: #f6d5db !important;
     border-top: 2px solid #e0112e;
   }
-  .totals { width: 300px; margin-left: auto; margin-bottom: 16px; }
+  .totals { width: 300px; margin-left: auto; margin-bottom: 16px; position: relative; }
+  .stamp {
+    position: absolute; left: -122px; top: 26px; transform: rotate(-8deg);
+    border: 3px solid #e0112e; color: #e0112e; background: #ffffff;
+    font-weight: 800; letter-spacing: 3px; font-size: 15pt;
+    padding: 5px 14px; border-radius: 4px; opacity: 0.92;
+  }
   .totals .row { display: flex; justify-content: space-between; padding: 5px 2px; font-size: 10pt; }
   .totals .row span:last-child { font-weight: 600; }
   .totals .row.grand {
@@ -117,6 +123,7 @@
   <div class="row"><span>Subtotal</span><span>{{invoice.subtotal}}</span></div>
   <div class="row"><span>{{invoice.tax_label}}</span><span>{{invoice.tax_amount}}</span></div>
   <div class="row grand"><span>Total Due</span><span>{{invoice.total}}</span></div>
+  <div class="stamp">{{invoice.status}}</div>
 </div>
 
 <div class="note-box avoid-break">

@@ -45,6 +45,11 @@
   .kpi .value { font-size: 19pt; font-weight: 800; color: #8f0e22; margin: 3px 0 2px 0; }
   .kpi .note { font-size: 9pt; color: #e0112e; font-weight: 700; }
   .kpi .note.neutral { color: #7a5560; font-weight: 600; }
+  .kpi .spark { margin-top: 7px; height: 14px; }
+  .kpi .spark span {
+    display: inline-block; width: 4px; background: #e0112e;
+    margin-right: 2px; vertical-align: bottom;
+  }
   h2 {
     font-size: 13pt; font-weight: 800; color: #8f0e22;
     border-bottom: 2px solid #e0112e; padding-bottom: 4px; margin: 20px 0 10px 0;
@@ -120,6 +125,7 @@
     <div class="label">{{label}}</div>
     <div class="value">{{value}}</div>
     <div class="note {{note_class}}">{{note}}</div>
+    <div class="spark">{{#each spark}}<span style="height:{{.}}px"></span>{{/each}}</div>
   </div>{{/each}}
 </div>
 

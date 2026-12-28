@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""blood-pdf 0.3.0 — render HTML templates to PDF via blood-browser.
+"""blood-pdf 0.4.0 — render HTML templates to PDF via blood-browser.
 
 Product layer over the blood-browser binary (the Blood ecosystem's own
 headless browser, >= 0.1.1, `blood-browser pdf` command). This CLI adds:
@@ -21,7 +21,7 @@ import tempfile
 import time
 from pathlib import Path
 
-VERSION = "0.3.0"  # keep in sync with the VERSION file
+VERSION = "0.4.0"  # keep in sync with the VERSION file
 PINNED_ENGINE = "0.1.1"
 
 TOKEN_RE = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
@@ -230,7 +230,9 @@ def cmd_render(args):
 
     tmp = None
     try:
-        with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as fh:
+        # Render beside the template so relative assets (images/, fonts/) resolve.
+        with tempfile.NamedTemporaryFile("w", suffix=".rendered.html", delete=False,
+                                         dir=str(template_path.parent), encoding="utf-8") as fh:
             fh.write(rendered)
             tmp = Path(fh.name)
         if args.keep_html:

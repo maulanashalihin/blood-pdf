@@ -20,12 +20,28 @@
     "tax_amount": "Rp16,225,000",
     "total": "Rp163,725,000",
     "payment_note": "Bank transfer to BCA 123-456-7890 in the name of PT Arus Nusantara Tbk before the due date. Please include the invoice number in the transfer reference.",
-    "note": "Thank you for your business. Goods/services were delivered per the handover report dated 20 December 2026."
+    "note": "Thank you for your business. Goods/services were delivered per the handover report dated 20 December 2026.",
+    "status": "PAID"
   },
   "items": [
-    { "description": "Cloud & Data subscription — Enterprise plan, December 2026", "qty": "1", "price": "Rp85,000,000", "amount": "Rp85,000,000" },
-    { "description": "API integration and data migration services", "qty": "2", "price": "Rp22,500,000", "amount": "Rp45,000,000" },
-    { "description": "Priority support (4-hour SLA) — December 2026", "qty": "1", "price": "Rp17,500,000", "amount": "Rp17,500,000" }
+    {
+      "description": "Cloud & Data subscription — Enterprise plan, December 2026",
+      "qty": "1",
+      "price": "Rp85,000,000",
+      "amount": "Rp85,000,000"
+    },
+    {
+      "description": "API integration and data migration services",
+      "qty": "2",
+      "price": "Rp22,500,000",
+      "amount": "Rp45,000,000"
+    },
+    {
+      "description": "Priority support (4-hour SLA) — December 2026",
+      "qty": "1",
+      "price": "Rp17,500,000",
+      "amount": "Rp17,500,000"
+    }
   ],
   "footnote": "This invoice is issued electronically and is valid without a wet signature. If there is any discrepancy, contact us within 7 business days of the issue date."
 }

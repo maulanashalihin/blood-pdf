@@ -13,7 +13,9 @@
         "Every city has a river that its official maps do not record. In Jakarta, that current flows beneath flyovers and office towers, carrying memories of the villages that once stood on the riverbanks. Its water is murky, but its current never lies: it always runs toward the lowest place, the most forgotten place.",
         "Cartographers call it missing data. Yet it is precisely there that the city's real life takes place — food stalls opening before dawn, children cycling to school with their shoes hung around their necks, and traders who read the weather from the color of the sky faster than any screen.",
         "This book attempts to record that current before it is sealed under concrete. It is not a technical report, but a collection of observations from a journey along the riverbank through one rainy season, from the upstream hills to the estuary where the river meets the sea."
-      ]
+      ],
+      "quote": "Its current never lies: it always runs toward the lowest place, the most forgotten place.",
+      "quote_attr": "Chapter 1"
     },
     {
       "number": "Chapter 2",
@@ -22,7 +24,9 @@
         "The first rain always arrives the same way: a shifting wind, the smell of wet earth rising from the drains, and a sky hanging lower than usual. For riverbank residents, that signal is enough. They know exactly which belongings to move onto shelves, and which children to pick up from school earlier than usual.",
         "It is in that season that the city shows its true character. Mutual aid stops being a slogan on a village banner and becomes a living schedule: who brings the pump, who guards the sluice gate, who cooks for the evacuation post. The most advanced flood-season technology is a bucket and a length of raffia rope.",
         "We recorded everything in a notebook whose edges were always damp. Its pages are now an unofficial archive, and precisely for that reason honest — no figure rounded, no river forcibly straightened on paper."
-      ]
+      ],
+      "quote": "Mutual aid becomes a living schedule: who brings the pump, who guards the gate, who cooks.",
+      "quote_attr": "Chapter 2"
     },
     {
       "number": "Chapter 3",
@@ -31,7 +35,9 @@
         "After the flood recedes, a city always leaves two things: mud and lessons. Mud is cleaned within days; lessons are often postponed for years. The same road floods the same way, and we all pretend to be surprised once again.",
         "Yet some things do change. In a few places, residents have begun planting vetiver along the banks, building recharge wells from old tires, and mapping flood points themselves with simple paint markers. Those small changes never make the news, but they outlast the ribbon-cutting megaprojects.",
         "In the end, water always finds its way home. Our only choice is whether it returns as a recurring disaster, or as a teacher finally listened to."
-      ]
+      ],
+      "quote": "Water always finds its way home. Our choice is whether it returns as disaster or as teacher.",
+      "quote_attr": "Chapter 3"
     }
   ]
 }

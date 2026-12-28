@@ -39,6 +39,20 @@
   .slide .stat-v { font-size: 40pt; font-weight: 800; color: #e0112e; line-height: 1; }
   .slide .stat-l { font-size: 10pt; color: #6e4a50; margin-top: 4px; }
   .slide .meta { font-size: 11pt; color: #ffb3bc; }
+  .slide .bl { max-width: 64%; }
+  .slide .cover-art { display: none; }
+  .slide.title-slide .cover-art {
+    display: block; position: absolute; right: 0; bottom: 6mm;
+    width: 150mm; opacity: 0.9;
+  }
+  .slide .ring { position: absolute; right: 20mm; top: 50mm; width: 34mm; height: 34mm; }
+  .slide .ring-bg { fill: none; stroke: #f7e3e6; stroke-width: 10; }
+  .slide .ring-fg { fill: none; stroke: #e0112e; stroke-width: 10; }
+  .slide .ring-val {
+    position: absolute; right: 20mm; top: 59mm; width: 34mm;
+    text-align: center; font-size: 17pt; font-weight: 800; color: #8f0e22;
+  }
+  .slide.title-slide .ring, .slide.title-slide .ring-val { display: none; }
   .slide.title-slide {
     background: #8f0e22; color: #ffffff;
     border-bottom: 6mm solid #e0112e;
@@ -57,6 +71,9 @@
   {{#each bullets}}<div class="bl"><span class="dot"></span><span>{{.}}</span></div>{{/each}}
   <div class="meta">{{meta}}</div>
   <div class="stat"><div class="stat-v">{{stat_value}}</div><div class="stat-l">{{stat_label}}</div></div>
+  <img class="cover-art" src="assets/cover-art.svg" alt="">
+  <svg class="ring" viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="54"/><circle class="ring-fg" cx="60" cy="60" r="54" stroke-dasharray="{{ring_dash}}" transform="rotate(-90 60 60)"/></svg>
+  <div class="ring-val">{{ring_value}}</div>
 </section>{{/each}}
 </body>
 </html>

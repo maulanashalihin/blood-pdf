@@ -1,5 +1,7 @@
 {
-  "company": { "name": "PT Arus Nusantara Tbk" },
+  "company": {
+    "name": "PT Arus Nusantara Tbk"
+  },
   "period": {
     "year": "2026",
     "prev_year": "2025",
@@ -10,72 +12,387 @@
     "unit": "IDR billions"
   },
   "kpis": [
-    { "label": "Revenue", "value": "4,280", "note": "+18.6% yoy", "note_class": "" },
-    { "label": "EBITDA", "value": "732", "note": "+35.6% yoy", "note_class": "" },
-    { "label": "Net profit", "value": "375", "note": "+61.6% yoy", "note_class": "" },
-    { "label": "EBITDA margin", "value": "17.1%", "note": "of revenue", "note_class": "neutral" }
+    {
+      "label": "Revenue",
+      "value": "4,280",
+      "note": "+18.6% yoy",
+      "note_class": "",
+      "spark": [
+        "6",
+        "8",
+        "7",
+        "10",
+        "9",
+        "12"
+      ]
+    },
+    {
+      "label": "EBITDA",
+      "value": "732",
+      "note": "+35.6% yoy",
+      "note_class": "",
+      "spark": [
+        "5",
+        "7",
+        "9",
+        "8",
+        "11",
+        "13"
+      ]
+    },
+    {
+      "label": "Net profit",
+      "value": "375",
+      "note": "+61.6% yoy",
+      "note_class": "",
+      "spark": [
+        "4",
+        "6",
+        "8",
+        "9",
+        "11",
+        "14"
+      ]
+    },
+    {
+      "label": "EBITDA margin",
+      "value": "17.1%",
+      "note": "of revenue",
+      "note_class": "neutral",
+      "spark": [
+        "15",
+        "13",
+        "14",
+        "12",
+        "13",
+        "12"
+      ]
+    }
   ],
   "bullets": [
-    { "lead": "Double-digit revenue growth", "rest": " of 18.6% yoy, driven by the Cloud & Data segment, up 24% on enterprise customer expansion." },
-    { "lead": "Gross margin improved to 37.0%", "rest": " (2025: 35.2%) thanks to cloud infrastructure efficiency and operational automation." },
-    { "lead": "Net profit jumped 61.6%", "rest": " to IDR 375 billion, supported by 45.0% operating income growth and lower finance costs." },
-    { "lead": "Cash position remains strong", "rest": " at IDR 1,142 billion after IDR 398 billion of capital expenditure on the second data center phase." }
+    {
+      "lead": "Double-digit revenue growth",
+      "rest": " of 18.6% yoy, driven by the Cloud & Data segment, up 24% on enterprise customer expansion."
+    },
+    {
+      "lead": "Gross margin improved to 37.0%",
+      "rest": " (2025: 35.2%) thanks to cloud infrastructure efficiency and operational automation."
+    },
+    {
+      "lead": "Net profit jumped 61.6%",
+      "rest": " to IDR 375 billion, supported by 45.0% operating income growth and lower finance costs."
+    },
+    {
+      "lead": "Cash position remains strong",
+      "rest": " at IDR 1,142 billion after IDR 398 billion of capital expenditure on the second data center phase."
+    }
   ],
-  "chart": { "unit_label": "IDR billions", "total_label": "IDR 4,280 billion" },
+  "chart": {
+    "unit_label": "IDR billions",
+    "total_label": "IDR 4,280 billion"
+  },
   "quarters": [
-    { "label": "Q1", "value": "980", "height_px": "128", "bar_class": "" },
-    { "label": "Q2", "value": "1,045", "height_px": "137", "bar_class": "" },
-    { "label": "Q3", "value": "1,102", "height_px": "144", "bar_class": "" },
-    { "label": "Q4", "value": "1,153", "height_px": "151", "bar_class": "last" }
+    {
+      "label": "Q1",
+      "value": "980",
+      "height_px": "128",
+      "bar_class": ""
+    },
+    {
+      "label": "Q2",
+      "value": "1,045",
+      "height_px": "137",
+      "bar_class": ""
+    },
+    {
+      "label": "Q3",
+      "value": "1,102",
+      "height_px": "144",
+      "bar_class": ""
+    },
+    {
+      "label": "Q4",
+      "value": "1,153",
+      "height_px": "151",
+      "bar_class": "last"
+    }
   ],
   "callout": "The company closed 2026 with revenue, profitability, and operating cash flow growth ahead of the prior year, while keeping a conservative capital structure (debt-to-equity ratio of 0.86x).",
   "income": [
-    { "label": "Revenue", "y2025": "3,610", "y2026": "4,280", "change": "+18.6%", "row_class": "", "y2025_class": "", "y2026_class": "", "change_class": "up" },
-    { "label": "Cost of revenue", "y2025": "(2,340)", "y2026": "(2,695)", "change": "+15.2%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
-    { "label": "Gross profit", "y2025": "1,270", "y2026": "1,585", "change": "+24.8%", "row_class": "subtotal", "y2025_class": "", "y2026_class": "", "change_class": "up" },
-    { "label": "Sales & marketing expenses", "y2025": "(420)", "y2026": "(498)", "change": "+18.6%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
-    { "label": "General & administrative expenses", "y2025": "(310)", "y2026": "(355)", "change": "+14.5%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
-    { "label": "Depreciation & amortization", "y2025": "(180)", "y2026": "(210)", "change": "+16.7%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
-    { "label": "Operating income (EBIT)", "y2025": "360", "y2026": "522", "change": "+45.0%", "row_class": "subtotal", "y2025_class": "", "y2026_class": "", "change_class": "up" },
-    { "label": "Finance income", "y2025": "45", "y2026": "62", "change": "+37.8%", "row_class": "", "y2025_class": "", "y2026_class": "", "change_class": "up" },
-    { "label": "Finance costs", "y2025": "(95)", "y2026": "(88)", "change": "-7.4%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "down" },
-    { "label": "Profit before tax", "y2025": "310", "y2026": "496", "change": "+60.0%", "row_class": "subtotal", "y2025_class": "", "y2026_class": "", "change_class": "up" },
-    { "label": "Income tax expense", "y2025": "(78)", "y2026": "(121)", "change": "+55.1%", "row_class": "", "y2025_class": "num-neg", "y2026_class": "num-neg", "change_class": "" },
-    { "label": "Profit for the year", "y2025": "232", "y2026": "375", "change": "+61.6%", "row_class": "grand", "y2025_class": "", "y2026_class": "", "change_class": "" },
-    { "label": "Basic earnings per share (full Rp)", "y2025": "27.3", "y2026": "44.1", "change": "+61.6%", "row_class": "", "y2025_class": "", "y2026_class": "", "change_class": "up" }
+    {
+      "label": "Revenue",
+      "y2025": "3,610",
+      "y2026": "4,280",
+      "change": "+18.6%",
+      "row_class": "",
+      "y2025_class": "",
+      "y2026_class": "",
+      "change_class": "up"
+    },
+    {
+      "label": "Cost of revenue",
+      "y2025": "(2,340)",
+      "y2026": "(2,695)",
+      "change": "+15.2%",
+      "row_class": "",
+      "y2025_class": "num-neg",
+      "y2026_class": "num-neg",
+      "change_class": ""
+    },
+    {
+      "label": "Gross profit",
+      "y2025": "1,270",
+      "y2026": "1,585",
+      "change": "+24.8%",
+      "row_class": "subtotal",
+      "y2025_class": "",
+      "y2026_class": "",
+      "change_class": "up"
+    },
+    {
+      "label": "Sales & marketing expenses",
+      "y2025": "(420)",
+      "y2026": "(498)",
+      "change": "+18.6%",
+      "row_class": "",
+      "y2025_class": "num-neg",
+      "y2026_class": "num-neg",
+      "change_class": ""
+    },
+    {
+      "label": "General & administrative expenses",
+      "y2025": "(310)",
+      "y2026": "(355)",
+      "change": "+14.5%",
+      "row_class": "",
+      "y2025_class": "num-neg",
+      "y2026_class": "num-neg",
+      "change_class": ""
+    },
+    {
+      "label": "Depreciation & amortization",
+      "y2025": "(180)",
+      "y2026": "(210)",
+      "change": "+16.7%",
+      "row_class": "",
+      "y2025_class": "num-neg",
+      "y2026_class": "num-neg",
+      "change_class": ""
+    },
+    {
+      "label": "Operating income (EBIT)",
+      "y2025": "360",
+      "y2026": "522",
+      "change": "+45.0%",
+      "row_class": "subtotal",
+      "y2025_class": "",
+      "y2026_class": "",
+      "change_class": "up"
+    },
+    {
+      "label": "Finance income",
+      "y2025": "45",
+      "y2026": "62",
+      "change": "+37.8%",
+      "row_class": "",
+      "y2025_class": "",
+      "y2026_class": "",
+      "change_class": "up"
+    },
+    {
+      "label": "Finance costs",
+      "y2025": "(95)",
+      "y2026": "(88)",
+      "change": "-7.4%",
+      "row_class": "",
+      "y2025_class": "num-neg",
+      "y2026_class": "num-neg",
+      "change_class": "down"
+    },
+    {
+      "label": "Profit before tax",
+      "y2025": "310",
+      "y2026": "496",
+      "change": "+60.0%",
+      "row_class": "subtotal",
+      "y2025_class": "",
+      "y2026_class": "",
+      "change_class": "up"
+    },
+    {
+      "label": "Income tax expense",
+      "y2025": "(78)",
+      "y2026": "(121)",
+      "change": "+55.1%",
+      "row_class": "",
+      "y2025_class": "num-neg",
+      "y2026_class": "num-neg",
+      "change_class": ""
+    },
+    {
+      "label": "Profit for the year",
+      "y2025": "232",
+      "y2026": "375",
+      "change": "+61.6%",
+      "row_class": "grand",
+      "y2025_class": "",
+      "y2026_class": "",
+      "change_class": ""
+    },
+    {
+      "label": "Basic earnings per share (full Rp)",
+      "y2025": "27.3",
+      "y2026": "44.1",
+      "change": "+61.6%",
+      "row_class": "",
+      "y2025_class": "",
+      "y2026_class": "",
+      "change_class": "up"
+    }
   ],
   "ebitda_note": "2026 EBITDA of IDR 732 billion (EBIT IDR 522 billion + depreciation & amortization IDR 210 billion), equivalent to a 17.1% margin.",
   "segments": [
-    { "name": "Cloud & Data", "width_pct": "100", "bar_class": "", "value_label": "1,820 · 42.5%" },
-    { "name": "Software", "width_pct": "72", "bar_class": "b2", "value_label": "1,310 · 30.6%" },
-    { "name": "Professional Services", "width_pct": "40", "bar_class": "b3", "value_label": "720 · 16.8%" },
-    { "name": "Other", "width_pct": "24", "bar_class": "b4", "value_label": "430 · 10.1%" }
+    {
+      "name": "Cloud & Data",
+      "width_pct": "100",
+      "bar_class": "",
+      "value_label": "1,820 · 42.5%"
+    },
+    {
+      "name": "Software",
+      "width_pct": "72",
+      "bar_class": "b2",
+      "value_label": "1,310 · 30.6%"
+    },
+    {
+      "name": "Professional Services",
+      "width_pct": "40",
+      "bar_class": "b3",
+      "value_label": "720 · 16.8%"
+    },
+    {
+      "name": "Other",
+      "width_pct": "24",
+      "bar_class": "b4",
+      "value_label": "430 · 10.1%"
+    }
   ],
   "segment_note": "Cloud & Data is the largest contributor, growing 24% yoy and accounting for nearly half of company revenue.",
   "balance": [
-    { "label": "Cash & cash equivalents", "y2025": "890", "y2026": "1,142", "row_class": "" },
-    { "label": "Trade receivables", "y2025": "640", "y2026": "728", "row_class": "" },
-    { "label": "Inventories & other current assets", "y2025": "310", "y2026": "356", "row_class": "" },
-    { "label": "Total current assets", "y2025": "1,840", "y2026": "2,226", "row_class": "subtotal" },
-    { "label": "Non-current assets", "y2025": "2,000", "y2026": "2,334", "row_class": "" },
-    { "label": "Total assets", "y2025": "3,840", "y2026": "4,560", "row_class": "grand" },
-    { "label": "Total liabilities", "y2025": "1,920", "y2026": "2,105", "row_class": "" },
-    { "label": "Total equity", "y2025": "1,920", "y2026": "2,455", "row_class": "" },
-    { "label": "Total liabilities & equity", "y2025": "3,840", "y2026": "4,560", "row_class": "subtotal" }
+    {
+      "label": "Cash & cash equivalents",
+      "y2025": "890",
+      "y2026": "1,142",
+      "row_class": ""
+    },
+    {
+      "label": "Trade receivables",
+      "y2025": "640",
+      "y2026": "728",
+      "row_class": ""
+    },
+    {
+      "label": "Inventories & other current assets",
+      "y2025": "310",
+      "y2026": "356",
+      "row_class": ""
+    },
+    {
+      "label": "Total current assets",
+      "y2025": "1,840",
+      "y2026": "2,226",
+      "row_class": "subtotal"
+    },
+    {
+      "label": "Non-current assets",
+      "y2025": "2,000",
+      "y2026": "2,334",
+      "row_class": ""
+    },
+    {
+      "label": "Total assets",
+      "y2025": "3,840",
+      "y2026": "4,560",
+      "row_class": "grand"
+    },
+    {
+      "label": "Total liabilities",
+      "y2025": "1,920",
+      "y2026": "2,105",
+      "row_class": ""
+    },
+    {
+      "label": "Total equity",
+      "y2025": "1,920",
+      "y2026": "2,455",
+      "row_class": ""
+    },
+    {
+      "label": "Total liabilities & equity",
+      "y2025": "3,840",
+      "y2026": "4,560",
+      "row_class": "subtotal"
+    }
   ],
   "ratios": [
-    { "label": "Debt / Equity", "y2025": "1.00x", "y2026": "0.86x" },
-    { "label": "ROE", "y2025": "12.1%", "y2026": "15.3%" },
-    { "label": "ROA", "y2025": "6.0%", "y2026": "8.2%" },
-    { "label": "Net profit margin", "y2025": "6.4%", "y2026": "8.8%" }
+    {
+      "label": "Debt / Equity",
+      "y2025": "1.00x",
+      "y2026": "0.86x"
+    },
+    {
+      "label": "ROE",
+      "y2025": "12.1%",
+      "y2026": "15.3%"
+    },
+    {
+      "label": "ROA",
+      "y2025": "6.0%",
+      "y2026": "8.2%"
+    },
+    {
+      "label": "Net profit margin",
+      "y2025": "6.4%",
+      "y2026": "8.8%"
+    }
   ],
   "cashflow": [
-    { "label": "Operating activities", "amount": "812", "row_class": "", "amount_class": "" },
-    { "label": "Investing activities", "amount": "(398)", "row_class": "", "amount_class": "num-neg" },
-    { "label": "Financing activities", "amount": "(162)", "row_class": "", "amount_class": "num-neg" },
-    { "label": "Net increase in cash", "amount": "252", "row_class": "subtotal", "amount_class": "" },
-    { "label": "Cash at beginning of year", "amount": "890", "row_class": "", "amount_class": "" },
-    { "label": "Cash at end of year", "amount": "1,142", "row_class": "grand", "amount_class": "" }
+    {
+      "label": "Operating activities",
+      "amount": "812",
+      "row_class": "",
+      "amount_class": ""
+    },
+    {
+      "label": "Investing activities",
+      "amount": "(398)",
+      "row_class": "",
+      "amount_class": "num-neg"
+    },
+    {
+      "label": "Financing activities",
+      "amount": "(162)",
+      "row_class": "",
+      "amount_class": "num-neg"
+    },
+    {
+      "label": "Net increase in cash",
+      "amount": "252",
+      "row_class": "subtotal",
+      "amount_class": ""
+    },
+    {
+      "label": "Cash at beginning of year",
+      "amount": "890",
+      "row_class": "",
+      "amount_class": ""
+    },
+    {
+      "label": "Cash at end of year",
+      "amount": "1,142",
+      "row_class": "grand",
+      "amount_class": ""
+    }
   ],
   "footnote": "Notes: Figures in IDR billions are rounded to the nearest billion; percentages are computed from unrounded figures. Based on Indonesian GAAP (PSAK), convergent with IFRS. This document is illustrative — all data is fictional example data and does not represent the financial statements of any actual issuer."
 }

@@ -12,6 +12,7 @@
     color: #ffffff;
   }
   .poster {
+    position: relative;
     background: #8f0e22;
     height: 398mm;
     padding: 18mm;
@@ -49,6 +50,9 @@
   }
   .speaker .nm { font-size: 21pt; font-weight: 800; }
   .speaker .rl { font-size: 12pt; color: #d8a7ae; margin-top: 2mm; }
+  .poster-art {
+    position: absolute; right: 0; bottom: 14mm; width: 115mm; opacity: 0.22;
+  }
   .foot {
     margin-top: auto;
     border-top: 1px solid #6e1220;
@@ -72,6 +76,7 @@
   <div class="speakers-h">Speakers</div>
   {{#each speakers}}<div class="speaker"><div class="nm">{{name}}</div><div class="rl">{{role}}</div></div>{{/each}}
 
+  <img class="poster-art" src="assets/cover-art.svg" alt="">
   <div class="foot">{{event.contact}}</div>
 </div>
 </body>

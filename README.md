@@ -17,7 +17,7 @@ Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any
 terminal agent):
 
 ```
-Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.3.0/SKILL.md and follow its Setup section exactly: download the v0.3.0 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
+Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.4.0/SKILL.md and follow its Setup section exactly: download the v0.4.0 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
 ```
 
 The agent executes every step itself — download, checksum verification,

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-28
+
+- Visual component vocabulary across templates: KPI sparklines (laporan),
+  SVG progress ring + cover art (slides), drop caps and pull-quotes (buku),
+  status stamp (invoice), background art (poster), book ornament asset
+- Template assets resolve relative to the template file (rendered HTML is
+  now written beside the template during rendering)
+- SKILL.md gains design guidance: hierarchy, component catalog, typography,
+  page rhythm, and print-craft rules for agents producing documents
+
 ## 0.3.0 — 2026-12-28
 
 - Rebrand to the Blood identity: the previous generic navy/teal palette is

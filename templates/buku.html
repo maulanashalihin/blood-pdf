@@ -53,6 +53,18 @@
     border-bottom: 2px solid #e0112e; padding-bottom: 8px; margin-bottom: 16px;
   }
   .chapter p { margin-bottom: 10px; text-align: justify; }
+  .chapter p:first-of-type::first-letter {
+    font-size: 26pt; font-weight: 800; color: #8f0e22; line-height: 1;
+  }
+  .chapter .quote {
+    border-left: 4px solid #e0112e; background: #fdecef;
+    padding: 10px 14px; margin: 14px 0; font-style: italic;
+  }
+  .chapter .quote .attr {
+    display: block; margin-top: 6px; font-size: 8.5pt; font-style: normal;
+    color: #6e4a50; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .cover .orn { width: 22mm; margin: 10mm auto; display: block; }
 </style>
 </head>
 <body>
@@ -60,7 +72,7 @@
 <section class="cover">
   <div class="ctitle">{{book.title}}</div>
   <div class="csub">{{book.subtitle}}</div>
-  <div class="rule"></div>
+  <img class="orn" src="assets/ornament.svg" alt="">
   <div class="cauthor">{{book.author}}</div>
   <div class="cpub">{{book.publisher}}</div>
 </section>
@@ -69,6 +81,7 @@
   <div class="cnum">{{number}}</div>
   <h1>{{title}}</h1>
   {{#each paragraphs}}<p>{{.}}</p>{{/each}}
+  <blockquote class="quote">{{quote}}<span class="attr">{{quote_attr}}</span></blockquote>
 </section>{{/each}}
 
 </body>
