@@ -46,9 +46,16 @@
     line-height: 1.63;
   }
 
-  /* ---------- cover ---------- */
+  /* ---------- cover ----------
+     The cover fills the entire content box (all @page margins).
+     True full-bleed to the paper edge is not possible in a single
+     render — the engine enforces @page margins on every page
+     (named pages and @page :first margin overrides are ignored).
+     For a bleed cover, render the cover alone with @page { margin: 0 }
+     and merge it with the body PDF (pdfunite cover.pdf body.pdf out.pdf).
+     See references/engine-limits.md, "Full-bleed cover pages". */
   .cover {
-    height: 173mm;
+    height: 175mm;
     background: linear-gradient(160deg, #5e0815 0%, #7a0c1f 58%, #8f0e22 100%);
     padding: 6mm;
     break-after: page;

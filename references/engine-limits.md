@@ -89,3 +89,24 @@ test files; respect them or a template will silently degrade.
 - No conditionals (`{{#if}}`), no partials, no expressions. For optional
   visual states, provide explicit CSS-class fields in the data
   (`bar_class`, `row_class`, `note_class`, `tag_class`).
+
+## Full-bleed cover pages
+
+A single render cannot bleed: `@page` margins apply to every page, and
+the engine ignores named pages (`page: cover`), `@page :first { margin: 0 }`,
+and negative margins (all three verified against the pinned engine).
+The built-in `buku` cover therefore fills the content box exactly
+(edge to edge within the page margins) — that is the maximum bleed in
+one pass.
+
+For a true edge-to-edge cover, render it separately and merge:
+
+1. Cover template: a one-page HTML whose `@page { size: A5; margin: 0 }`
+   and whose cover section is exactly `148mm x 210mm` (the full page),
+   with the same `{{book.*}}` placeholders if you like.
+2. Render body and cover separately:
+   `blood-pdf render cover.html --data data.json -o cover.pdf` and
+   `blood-pdf render buku.html --data data.json -o body.pdf` (the body
+   template without its cover section).
+3. Merge in order: `pdfunite cover.pdf body.pdf out.pdf`
+   (poppler's `pdfunite`, or PyMuPDF `insert_pdf`).
