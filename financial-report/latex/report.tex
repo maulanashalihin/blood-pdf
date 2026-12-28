@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=16mm,top=16mm,bottom=18mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{fontspec}
+\IfFontExistsTF{Helvetica Neue}{\setmainfont{Helvetica Neue}}{\setmainfont{Latin Modern Sans}}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+
+\definecolor{navy}{HTML}{0F2A44}
+\definecolor{teal}{HTML}{139487}
+\definecolor{lightbg}{HTML}{F2F6FA}
+\definecolor{subbg}{HTML}{E8F0F6}
+\definecolor{grandbg}{HTML}{D9E8E2}
+\definecolor{greytext}{HTML}{54687D}
+\definecolor{lightline}{HTML}{DBE4EE}
+\definecolor{upgreen}{HTML}{0D7A6E}
+\definecolor{downorange}{HTML}{B3541E}
+\definecolor{bandmuted}{HTML}{A9BCCD}
+\definecolor{bandaccent}{HTML}{8FD8CF}
+\definecolor{midblue}{HTML}{5B8DB8}
+\definecolor{paleblue}{HTML}{9DB8CC}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\footnotesize\color{greytext} PT Arus Nusantara Tbk · Laporan Keuangan 2026 · Halaman \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.12}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{navy}}
+  {\textcolor{teal}{\thesection} · }{0.35em}{}
+  [\vspace{1pt}{\color{teal}\rule{\textwidth}{1.2pt}}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\newcommand{\negnum}[1]{\textcolor{greytext}{(#1)}}
+\newcommand{\up}[1]{\textcolor{upgreen}{\textbf{#1}}}
+\newcommand{\down}[1]{\textcolor{downorange}{\textbf{#1}}}
+
+\begin{document}
+
+% ================= HEADER BAND =================
+\noindent\colorbox{navy}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep}{%
+    \vspace{4pt}%
+    {\color{bandaccent}\textbf{\footnotesize\textbf{PT ARUS NUSANTARA TBK}}}\\[4pt]
+    {\color{white}\textbf{\LARGE Laporan Keuangan Tahunan 2026}}\\[3pt]
+    {\color{bandmuted}Ringkasan kinerja untuk tahun buku yang berakhir 31 Desember 2026}\\[8pt]
+    {\color{bandmuted}\rule{\textwidth}{0.6pt}}\\[5pt]
+    \begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+      \footnotesize\color{bandmuted}Periode laporan & \footnotesize\color{bandmuted}Basis penyajian & \footnotesize\color{bandmuted}Mata uang & \footnotesize\color{bandmuted}Satuan angka\\[2pt]
+      \small\textbf{\color{white}Tahun buku 2026} & \small\textbf{\color{white}PSAK / IFRS} & \small\textbf{\color{white}Rupiah (Rp)} & \small\textbf{\color{white}Rp miliar}
+    \end{tabular}\vspace{4pt}%
+  }%
+}\\[0pt]
+\noindent{\color{teal}\rule{\textwidth}{3pt}}
+
+\vspace{8pt}
+
+% ================= KPI CARDS =================
+\newcommand{\kpi}[3]{%
+  \begin{minipage}[t]{0.23\textwidth}
+    \colorbox{lightbg}{%
+      \parbox{\dimexpr\textwidth-2\fboxsep}{%
+        \vspace{3pt}{\color{teal}\rule{\textwidth}{2.5pt}}\\[3pt]
+        {\footnotesize\textbf{\color{greytext}#1}}\\[2pt]
+        {\Large\textbf{\color{navy}#2}}\\[2pt]
+        {\small\textbf{\color{teal}#3}}\vspace{3pt}%
+      }%
+    }%
+  \end{minipage}\hfill
+}
+\kpi{PENDAPATAN}{4.280}{+18,6\% yoy}
+\kpi{EBITDA}{732}{+35,6\% yoy}
+\kpi{LABA BERSIH}{375}{+61,6\% yoy}
+\kpi{MARGIN EBITDA}{17,1\%}{\textcolor{greytext}{dari pendapatan}}
+
+% ================= SOROTAN =================
+\section{Sorotan Manajemen}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt,topsep=2pt]
+  \item \textbf{Pendapatan tumbuh double-digit} sebesar 18,6\% yoy, didorong segmen Cloud \& Data yang naik 24\% seiring ekspansi pelanggan enterprise.
+  \item \textbf{Margin kotor membaik ke 37,0\%} (2025: 35,2\%) berkat efisiensi infrastruktur cloud dan otomatisasi operasional.
+  \item \textbf{Laba bersih melonjak 61,6\%} menjadi Rp375 miliar, ditopang kenaikan laba usaha 45,0\% dan penurunan beban keuangan.
+  \item \textbf{Posisi kas tetap kuat} di Rp1.142 miliar setelah belanja modal Rp398 miliar untuk pembangunan pusat data tahap dua.
+\end{itemize}
+
+% ================= QUARTERLY CHART =================
+\vspace{4pt}
+\begin{center}
+\fboxsep=10pt
+\fcolorbox{lightline}{white}{%
+\begin{minipage}{0.96\textwidth}
+  \textbf{\color{navy}Pendapatan per Kuartal --- 2026}\\[1pt]
+  {\footnotesize\color{greytext}Rp miliar · total tahun buku 2026: Rp4.280 miliar}\\[6pt]
+  \centering
+  \begin{tikzpicture}[x=3.4cm,y=0.95cm]
+    \foreach \i/\v/\h/\lbl/\c in {0/980/2.06/Q1/teal,1/1.045/2.20/Q2/teal,2/1.102/2.32/Q3/teal,3/1.153/2.43/Q4/navy} {
+      \fill[\c] (\i-0.30,0) rectangle (\i+0.30,\h);
+      \node[above] at (\i,\h+0.06) {\small{\textbf{\color{navy}\v}}};
+      \node[below] at (\i,-0.08) {\small{\textbf{\color{greytext}\lbl}}};
+    }
+    \draw[navy,line width=1pt] (-0.55,0) -- (3.55,0);
+  \end{tikzpicture}
+\end{minipage}}
+\end{center}
+
+\vspace{4pt}
+\noindent\colorbox{grandbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep}{%
+    \vspace{3pt}\textbf{Intisari:} Perseroan menutup 2026 dengan pertumbuhan pendapatan, profitabilitas, dan arus kas operasi yang melampaui tahun sebelumnya, sambil tetap menjaga struktur permodalan yang konservatif (rasio utang terhadap ekuitas 0,86x).\vspace{3pt}%
+  }%
+}
+
+% ================= PAGE 2 =================
+\clearpage
+\section{Laporan Laba Rugi}
+{\footnotesize\color{greytext}Untuk tahun yang berakhir 31 Desember · dalam Rp miliar, kecuali laba per saham}\\[4pt]
+\renewcommand{\arraystretch}{1.25}
+\rowcolors{2}{white}{lightbg}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr}
+  \rowcolor{navy}\textbf{\color{white}Keterangan} & \textbf{\color{white}2025} & \textbf{\color{white}2026} & \textbf{\color{white}Perubahan}\\
+  Pendapatan & 3.610 & 4.280 & \up{+18,6\%}\\
+  Beban pokok pendapatan & \negnum{2.340} & \negnum{2.695} & +15,2\%\\
+  \rowcolor{subbg}\textbf{Laba kotor} & \textbf{1.270} & \textbf{1.585} & \up{+24,8\%}\\
+  Beban penjualan \& pemasaran & \negnum{420} & \negnum{498} & +18,6\%\\
+  Beban umum \& administrasi & \negnum{310} & \negnum{355} & +14,5\%\\
+  Penyusutan \& amortisasi & \negnum{180} & \negnum{210} & +16,7\%\\
+  \rowcolor{subbg}\textbf{Laba usaha (EBIT)} & \textbf{360} & \textbf{522} & \up{+45,0\%}\\
+  Pendapatan keuangan & 45 & 62 & \up{+37,8\%}\\
+  Beban keuangan & \negnum{95} & \negnum{88} & \down{-7,4\%}\\
+  \rowcolor{subbg}\textbf{Laba sebelum pajak} & \textbf{310} & \textbf{496} & \up{+60,0\%}\\
+  Beban pajak penghasilan & \negnum{78} & \negnum{121} & +55,1\%\\
+  \rowcolor{grandbg}\textbf{Laba tahun berjalan} & \textbf{232} & \textbf{375} & \textbf{+61,6\%}\\
+  Laba per saham dasar (Rp penuh) & 27,3 & 44,1 & \up{+61,6\%}\\
+\end{tabular*}
+\rowcolors{0}{}{}
+\vspace{2pt}
+{\footnotesize\color{greytext}EBITDA 2026 sebesar Rp732 miliar (EBIT Rp522 miliar + penyusutan \& amortisasi Rp210 miliar), setara margin 17,1\%.}
+
+\section{Pendapatan per Segmen}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.62cm]
+  \foreach \i/\nm/\v/\len/\c in {0/Cloud \& Data/1.820 - 42{,}5\%/7.2/teal,1/Perangkat Lunak/1.310 - 30{,}6\%/5.22/navy,2/Jasa Profesional/720 - 16{,}8\%/2.88/midblue,3/Lainnya/430 - 10{,}1\%/1.73/paleblue} {
+    \node[anchor=east] at (-0.2,-\i) {\small\nm};
+    \fill[subbg] (0,-\i-0.42) rectangle (7.2,-\i+0.42);
+    \fill[\c] (0,-\i-0.42) rectangle (\len,-\i+0.42);
+    \node[anchor=west] at (7.35,-\i) {\small{\textbf{\color{navy}\v}}};
+  }
+\end{tikzpicture}
+\end{center}
+{\footnotesize\color{greytext}Segmen Cloud \& Data menjadi kontributor terbesar dengan pertumbuhan 24\% yoy dan menyumbang hampir separuh pendapatan Perseroan.}
+
+% ================= PAGE 3 =================
+\clearpage
+\section{Neraca Ringkas}
+{\footnotesize\color{greytext}Per 31 Desember · dalam Rp miliar}\\[4pt]
+\rowcolors{2}{white}{lightbg}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr}
+  \rowcolor{navy}\textbf{\color{white}Keterangan} & \textbf{\color{white}2025} & \textbf{\color{white}2026}\\
+  Kas \& setara kas & 890 & 1.142\\
+  Piutang usaha & 640 & 728\\
+  Persediaan \& aset lancar lain & 310 & 356\\
+  \rowcolor{subbg}\textbf{Total aset lancar} & \textbf{1.840} & \textbf{2.226}\\
+  Aset tidak lancar & 2.000 & 2.334\\
+  \rowcolor{grandbg}\textbf{Total aset} & \textbf{3.840} & \textbf{4.560}\\
+  Total liabilitas & 1.920 & 2.105\\
+  Total ekuitas & 1.920 & 2.455\\
+  \rowcolor{subbg}\textbf{Total liabilitas \& ekuitas} & \textbf{3.840} & \textbf{4.560}\\
+\end{tabular*}
+\rowcolors{0}{}{}
+
+\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}
+  \section{Rasio Kunci}
+  \rowcolors{2}{white}{lightbg}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrr}
+    \rowcolor{navy}\textbf{\color{white}Rasio} & \textbf{\color{white}2025} & \textbf{\color{white}2026}\\
+    Utang / Ekuitas & 1,00x & 0,86x\\
+    ROE & 12,1\% & 15,3\%\\
+    ROA & 6,0\% & 8,2\%\\
+    Margin laba bersih & 6,4\% & 8,8\%\\
+  \end{tabular*}
+  \rowcolors{0}{}{}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \section{Arus Kas 2026}
+  \rowcolors{2}{white}{lightbg}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr}
+    \rowcolor{navy}\textbf{\color{white}Aktivitas} & \textbf{\color{white}Rp miliar}\\
+    Operasi & 812\\
+    Investasi & \negnum{398}\\
+    Pendanaan & \negnum{162}\\
+    \rowcolor{subbg}\textbf{Kenaikan kas bersih} & \textbf{252}\\
+    Kas awal tahun & 890\\
+    \rowcolor{grandbg}\textbf{Kas akhir tahun} & \textbf{1.142}\\
+  \end{tabular*}
+  \rowcolors{0}{}{}
+\end{minipage}
+
+\vspace{14pt}
+{\color{lightline}\rule{\textwidth}{0.8pt}}\\[4pt]
+{\footnotesize\color{greytext}
+Catatan: Angka dalam Rp miliar dibulatkan ke satuan terdekat; persentase dihitung dari angka yang tidak dibulatkan.
+Berbasis PSAK (Standar Akuntansi Keuangan Indonesia) yang konvergen dengan IFRS.
+\textbf{Dokumen ini bersifat ilustrasi — seluruh data merupakan contoh fiktif} dan bukan merupakan laporan keuangan sungguhan dari emiten mana pun.}
+
+\end{document}

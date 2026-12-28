@@ -1,0 +1,5 @@
+financial-report/.venv/
+node_modules/
+**/node_modules/
+*.pdf
+.DS_Store
