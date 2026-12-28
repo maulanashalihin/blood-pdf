@@ -232,6 +232,20 @@ identically everywhere. The README banner is drawn with
 [Bediz](https://github.com/code-a-man/bediz) from
 `scripts/draw_readme_banner.mjs`.
 
+## Security
+
+- **Reporting:** use GitHub's private
+  [vulnerability reporting](https://github.com/maulanashalihin/blood-pdf/security/advisories/new);
+  see [`SECURITY.md`](SECURITY.md). Engine issues belong to
+  [`blood-browser`](https://github.com/context-dot-dev/blood-browser).
+- **Process execution:** `blood-pdf` starts exactly one external program —
+  the pinned `blood-browser` engine binary (or the path given by `--engine`
+  / `BLOOD_BROWSER_BIN`). Arguments are fixed flags plus CLI-supplied paths;
+  template and JSON content are written to an HTML file and are never turned
+  into command-line arguments. No shell is invoked.
+- **Data handling:** substitutions are HTML-escaped by construction, and
+  rendering is local (no network calls from the CLI).
+
 ## Known limitations
 
 - Rendering uses the blood-browser CSS subset: rely on static CSS, flex,

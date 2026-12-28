@@ -1,4 +1,5 @@
 financial-report/.venv/
+.blood/
 node_modules/
 **/node_modules/
 *.pdf

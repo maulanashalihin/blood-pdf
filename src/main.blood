@@ -117,6 +117,9 @@ fn result_code(o: std.sys.Output) -> u64 {
     }
 }
 
+// The only external program is the pinned blood-browser engine. Arguments are
+// fixed flags plus CLI-supplied paths; template and JSON content never become
+// command-line arguments (the rendered HTML is passed as a file:// URL).
 fn run_cmd(program: str, args: Vec<str>, timeout_s: u64) -> RunResult needs { std.sys.Process } fails { std.sys.IoError } {
     let cmd = std.sys.command(program)
     for a in args {

@@ -14,7 +14,7 @@ jobs:
         # repo. Ubuntu covers the suite; Windows has its own job below.
         os: [ubuntu-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: install blood toolchain 0.0.25
         run: |
           asset=blood-0.0.25-linux-x86_64.tar.gz
@@ -61,7 +61,7 @@ jobs:
     name: windows build + terminal smoke
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: install blood toolchain 0.0.25
         shell: pwsh
         run: |
