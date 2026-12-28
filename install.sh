@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# blood-pdf installer.
+# blood-pdf installer. Optional Unix convenience: agents should follow
+# the Setup section in SKILL.md instead (it works on Windows too).
 #
-#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.5/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.6/install.sh | sh
 #
 # or, from a checkout / extracted release tarball:
 #
@@ -31,7 +32,7 @@
 #   -h, --help     show this help
 #
 # Environment overrides:
-#   BLOOD_PDF_VERSION       release version to install (default 0.6.5)
+#   BLOOD_PDF_VERSION       release version to install (default 0.6.6)
 #   BLOOD_PDF_RELEASE_BASE  base URL of release assets
 #                           (default: github releases of maulanashalihin/blood-pdf)
 #   BLOOD_BROWSER_BIN       path to an existing blood-browser binary to install from
@@ -40,7 +41,7 @@
 #                           a built-in pin exists for supported platforms)
 set -euo pipefail
 
-VERSION="${BLOOD_PDF_VERSION:-0.6.5}"
+VERSION="${BLOOD_PDF_VERSION:-0.6.6}"
 ENGINE_PINNED="0.1.12"
 ENGINE_RELEASE_BASE="https://github.com/context-dot-dev/blood-browser/releases/download/v${ENGINE_PINNED}"
 RELEASE_BASE="${BLOOD_PDF_RELEASE_BASE:-https://github.com/maulanashalihin/blood-pdf/releases/download/v${VERSION}}"
@@ -62,7 +63,7 @@ for arg in "$@"; do
     --force) FORCE=1 ;;
     --uninstall) UNINSTALL=1 ;;
     -h|--help)
-      sed -n '2,40p' "${BASH_SOURCE[0]:-}" 2>/dev/null | sed 's/^# \{0,1\}//'
+      sed -n '2,42p' "${BASH_SOURCE[0]:-}" 2>/dev/null | sed 's/^# \{0,1\}//'
       exit 0 ;;
     *) echo "error: unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac

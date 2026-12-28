@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.6 — 2026-12-28
+
+- **Markdown-driven setup; no installer script required.** The `SKILL.md`
+  Setup section is now self-contained instructions the agent executes with
+  its native shell: check-first (no reinstall of a healthy toolchain),
+  download + checksum-verify the release tarball and the pinned
+  blood-browser engine (per-platform assets and SHA-256 pins spelled
+  out), install CLI/share (plus a `blood-pdf.cmd` shim on Windows),
+  register the skill in detected agent skills directories (bash and
+  PowerShell loops), and verify with `blood-pdf doctor`. Windows is now
+  a first-class PowerShell path instead of Git-Bash-only. `install.sh`
+  remains as an optional, tested Unix convenience installer implementing
+  the same steps.
+
 ## 0.6.5 — 2026-12-28
 
 - **No reinstall when already installed:** `install.sh` fast-paths a

@@ -12,67 +12,157 @@ document they want.
 
 ## Setup (once per machine, executed by the agent)
 
-You execute setup yourself, non-interactively, and report the result.
+You execute setup yourself, non-interactively, and report the result. There
+is no installer script to rely on: do the steps below with your native
+shell — bash on macOS/Linux, PowerShell on Windows. (`install.sh` in the
+repo is an optional Unix convenience implementing the same steps; never
+require it, especially on Windows.) Two downloads, both checksum-verified:
+this project's release tarball, and the pinned `blood-browser` 0.1.12
+engine. Python ≥3.9 (standard library only) is the CLI runtime — check
+`python3 --version` (Windows: `py -3 --version` or `python --version`)
+first and stop with a clear message if it is missing.
 
 1. Check first — do not reinstall a healthy toolchain. If `blood-pdf` is
    on PATH, `blood-pdf version` shows the version pinned in this guide,
-   and `blood-pdf doctor` passes, the toolchain is already installed: skip
-   the download/install below. Only confirm the skill is registered for
-   your agent (the skills directories in step 2); if yours is missing,
-   run the installer from step 2 anyway — its fast path registers the
-   skill without reinstalling anything. Otherwise, download a release
-   tarball and its checksum, and verify before extracting:
-   ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.5
-   curl -fsSL -O $REL/blood-pdf-0.6.5.tar.gz -O $REL/blood-pdf-0.6.5.tar.gz.sha256
-   # verify: recomputed sha256 must equal the first field of the .sha256 file;
-   # on mismatch STOP and report — never install unverified bytes.
-   tar -xzf blood-pdf-0.6.5.tar.gz
-   ```
-   (A pre-existing checkout of the repo is equivalent — use its `install.sh`.)
-2. Run the installer from the extracted directory: `./install.sh`.
-   It ensures `blood-browser` 0.1.12 exists — using one already on PATH, or
-   downloading the pinned public release for this platform and verifying its
-   SHA-256 — then installs the CLI to `~/.local/bin/blood-pdf` and templates,
-   examples, gallery, references, and this guide to
-   `~/.local/share/blood-pdf/`. It also registers blood-pdf as a skill in
-   every detected agent skills directory (`~/.claude/skills`,
-   `~/.config/opencode/skills`, `${CODEX_HOME:-~/.codex}/skills`,
-   `~/.agents/skills` — only where that agent's config directory already
-   exists), assembling `SKILL.md` + `references/` + `gallery/` +
-   `examples/INDEX.md` there so future sessions load the skill
-   automatically. The installer is idempotent, and a healthy same-version
-   install takes its fast path (no download, no reinstall — skill
-   registration, PATH, and doctor still run); pass `--force` only when
-   the user asks for a reinstall or repair. It is safe to re-run. Never
-   invent your own download/install commands outside this script; for
-   platforms without a prebuilt engine, pass `BLOOD_BROWSER_BIN=/path` or
-   `BLOOD_BROWSER_URL=… BLOOD_BROWSER_SHA256=…`.
-3. Verify: `blood-pdf doctor` must print `PASS engine` and
-   `PASS smoke render`. On FAIL, report the doctor output as-is.
-4. Tell the user setup is done (or exactly what failed). PATH note: if
-   `~/.local/bin` is not on PATH, say so and give the one-line fix — or
-   re-run with `./install.sh --add-path` when they agree.
+   and `blood-pdf doctor` passes, the toolchain is already installed:
+   skip downloading/installing. Only confirm the skill is registered for
+   your agent (step 4); if yours is missing, do step 4 from the installed
+   share directory alone. Otherwise continue with step 2.
+2. Download and verify (stop and report on any checksum mismatch — never
+   install unverified bytes). A pre-existing checkout of this repo is
+   equivalent to the tarball: use it as the payload and skip its download.
 
-After setup, paths on disk:
+   macOS/Linux (bash):
+   ```bash
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.6
+   WORK="$(mktemp -d)"
+   curl -fsSL -o "$WORK/blood-pdf-0.6.6.tar.gz" "$REL/blood-pdf-0.6.6.tar.gz"
+   curl -fsSL -o "$WORK/blood-pdf-0.6.6.tar.gz.sha256" "$REL/blood-pdf-0.6.6.tar.gz.sha256"
+   got="$(shasum -a 256 "$WORK/blood-pdf-0.6.6.tar.gz" | awk '{print $1}')"   # sha256sum on Linux
+   want="$(awk '{print $1}' "$WORK/blood-pdf-0.6.6.tar.gz.sha256")"
+   [ "$got" = "$want" ] || { echo "checksum mismatch — STOP"; exit 1; }
+   tar -xzf "$WORK/blood-pdf-0.6.6.tar.gz" -C "$WORK"
+   PAYLOAD="$(find "$WORK" -maxdepth 2 -name blood-pdf -type f -exec dirname {} \; | head -1)"
+   ```
+   Engine (skip if `blood-browser version` already shows 0.1.12):
+   ```bash
+   ENG=https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12
+   # pick your row: asset + expected sha256 of the downloaded file
+   # darwin-arm64   blood-browser-macos-arm64.gz   e8fdd3185fa9eb95e19add2e6353cba49a078b5eebcf002f58f352f638d185bd
+   # linux-x64      blood-browser-linux-x64.gz    8671c280575f8b568869f02c2dc51c84338bcbe4a8cd6ff359641ea9d3a6fd2c
+   # linux-arm64    blood-browser-linux-arm64.gz  8280d911ca4b123d770bdae730066028b949377da358ce9e8a40d217397af449
+   curl -fsSL -o "$WORK/$ASSET" "$ENG/$ASSET"
+   echo "$SHA  $WORK/$ASSET" | shasum -a 256 -c -   # sha256sum -c on Linux
+   gunzip -c "$WORK/$ASSET" > "$WORK/blood-browser"; chmod +x "$WORK/blood-browser"
+   ```
+   (No prebuilt engine for your platform? Stop and report that; only the
+   user can supply one via `BLOOD_BROWSER_BIN`.)
+
+   Windows (PowerShell):
+   ```powershell
+   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.6"
+   $work = Join-Path $env:TEMP "blood-pdf-setup"; New-Item -ItemType Directory -Force $work | Out-Null
+   Invoke-WebRequest "$rel/blood-pdf-0.6.6.tar.gz" -OutFile "$work\blood-pdf-0.6.6.tar.gz"
+   Invoke-WebRequest "$rel/blood-pdf-0.6.6.tar.gz.sha256" -OutFile "$work\blood-pdf-0.6.6.tar.gz.sha256"
+   $want = ((Get-Content "$work\blood-pdf-0.6.6.tar.gz.sha256") -split '\s+')[0]
+   if ((Get-FileHash "$work\blood-pdf-0.6.6.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne $want) { throw "checksum mismatch" }
+   tar -xzf "$work\blood-pdf-0.6.6.tar.gz" -C $work
+   $payload = (Get-ChildItem $work -Recurse -Filter 'blood-pdf' -File | Select-Object -First 1).DirectoryName
+   ```
+   Engine (skip if `blood-browser version` already shows 0.1.12):
+   ```powershell
+   $eng = "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/blood-browser-windows-x64.exe"
+   Invoke-WebRequest $eng -OutFile "$work\blood-browser.exe"
+   $pin = "b83a2c8b4466dac694748d11e6264b6a1f3d762da2c1067ee7c26942cd97e499"
+   if ((Get-FileHash "$work\blood-browser.exe" -Algorithm SHA256).Hash.ToLower() -ne $pin) { throw "checksum mismatch" }
+   ```
+3. Install the files. Layout is the same everywhere —
+   `<bin>/` on PATH, `<share>/` holding data; replace `~` with
+   `$HOME` in PowerShell.
+
+   macOS/Linux (bash):
+   ```bash
+   BIN="$HOME/.local/bin"; SHARE="$HOME/.local/share/blood-pdf"
+   mkdir -p "$BIN" "$SHARE"
+   cp "$PAYLOAD/blood-pdf" "$BIN/blood-pdf"; chmod +x "$BIN/blood-pdf"
+   command -v blood-browser >/dev/null || cp "$WORK/blood-browser" "$BIN/blood-browser"
+   rm -rf "$SHARE/templates" "$SHARE/examples" "$SHARE/gallery" "$SHARE/references"
+   for d in templates examples gallery references; do cp -R "$PAYLOAD/$d" "$SHARE/$d"; done
+   cp "$PAYLOAD/SKILL.md" "$SHARE/SKILL.md"
+   ```
+   If `$BIN` is not on PATH, tell the user and offer the one-line fix for
+   their shell rc (`export PATH="$HOME/.local/bin:$PATH"`) — append it only
+   when they agree. For this session, invoke the CLI by full path.
+
+   Windows (PowerShell): same layout under `$HOME\.local\...`; the CLI is
+   a Python script, so install it as `blood-pdf.py` plus a `.cmd` shim:
+   ```powershell
+   $bin = "$HOME\.local\bin"; $share = "$HOME\.local\share\blood-pdf"
+   New-Item -ItemType Directory -Force $bin, $share | Out-Null
+   Copy-Item "$payload\blood-pdf" "$bin\blood-pdf.py" -Force
+   Set-Content "$bin\blood-pdf.cmd" @('@echo off', 'where py >nul 2>nul && (py -3 "%~dp0blood-pdf.py" %* & exit /b %ERRORLEVEL%)', 'python "%~dp0blood-pdf.py" %*')
+   if (-not (Get-Command blood-browser -ErrorAction SilentlyContinue)) { Copy-Item "$work\blood-browser.exe" "$bin\blood-browser.exe" }
+   foreach ($d in 'templates','examples','gallery','references') { Copy-Item "$payload\$d" "$share\$d" -Recurse -Force }
+   Copy-Item "$payload\SKILL.md" "$share\SKILL.md" -Force
+   $p = [Environment]::GetEnvironmentVariable('Path','User')
+   if ($p -notlike "*$bin*") { [Environment]::SetEnvironmentVariable('Path', "$p;$bin", 'User') }
+   ```
+   The User PATH change applies to new terminals; in this session invoke
+   `& "$bin\blood-pdf.cmd"` by full path.
+
+4. Register the skill for detected agents, so future sessions load it
+   automatically. For each candidate skills root whose parent config
+   directory already exists — `~/.claude/skills`,
+   `~/.config/opencode/skills`, `${CODEX_HOME:-~/.codex}/skills`,
+   `~/.agents/skills` — copy an assembled bundle (only these pieces) from
+   the installed share directory:
+   `SKILL.md`, `references/`, `gallery/`, and `examples/INDEX.md` (alone,
+   under `examples/`), into `<skills root>/blood-pdf/`. Bash loop:
+   ```bash
+   for root in "$HOME/.claude/skills" "$HOME/.config/opencode/skills" \
+               "${CODEX_HOME:-$HOME/.codex}/skills" "$HOME/.agents/skills"; do
+     [ -d "$(dirname "$root")" ] || continue
+     dest="$root/blood-pdf"; mkdir -p "$dest/examples"
+     cp "$SHARE/SKILL.md" "$dest/SKILL.md"
+     rm -rf "$dest/references" "$dest/gallery"
+     cp -R "$SHARE/references" "$dest/references"; cp -R "$SHARE/gallery" "$dest/gallery"
+     cp "$SHARE/examples/INDEX.md" "$dest/examples/INDEX.md"
+   done
+   ```
+   PowerShell equivalent: same candidate list (`$HOME\.claude\skills`,
+   `$HOME\.config\opencode\skills`, `$env:CODEX_HOME\skills` or
+   `$HOME\.codex\skills`, `$HOME\.agents\skills`), `Test-Path` on the
+   parent, then `Copy-Item` the same four pieces into
+   `<root>\blood-pdf\`. When no candidate exists, say so — the
+   plugin/zip/manual registration below is the fallback.
+5. Verify: `blood-pdf doctor` must print `PASS engine` and
+   `PASS smoke render`. On FAIL, report the doctor output as-is.
+6. Tell the user setup is done (or exactly what failed), including where
+   the CLI and the registered skill landed.
+
+After setup, paths on disk (Windows: same layout under
+`%USERPROFILE%\.local\...`, CLI as `blood-pdf.py` + `blood-pdf.cmd`):
 
 ```
-~/.local/bin/blood-pdf                       CLI
+~/.local/bin/blood-pdf                       CLI (Unix: executable script)
 ~/.local/share/blood-pdf/templates/          HTML templates + assets/
 ~/.local/share/blood-pdf/examples/           example JSON + rendered PDFs + INDEX.md
 ~/.local/share/blood-pdf/gallery/            page previews + overview.png
 ~/.local/share/blood-pdf/references/         craft, review, engine limits, recipes
 ~/.local/share/blood-pdf/SKILL.md            this guide
-<agent skills dir>/blood-pdf/                registered skill (where detected; installer prints the paths)
+<agent skills dir>/blood-pdf/                registered skill (where detected)
 ```
 
-When no agent skills directory was detected, the installer says so — then
-fall back to the plugin/zip/manual registration below. This repo is also
-packaged as an agent skill (Claude plugin manifest under
+Uninstall (only when the user asks): delete the CLI files in `<bin>`
+(`blood-pdf`, plus `blood-pdf.py`/`blood-pdf.cmd` on Windows), the whole
+`<share>` directory, and every registered `<skills root>/blood-pdf/`.
+Keep the `blood-browser` engine binary.
+
+This repo is also packaged as an agent skill (Claude plugin manifest under
 `.claude-plugin/` + `plugins/blood-pdf/`, and a zip release asset
-`blood-pdf-skill-<version>.zip`). When working from the skill folder before
-setup, read `references/`, `gallery/`, and `examples/INDEX.md` relative to
-this file.
+`blood-pdf-skill-<version>.zip`) for plugin/zip/manual registration.
+When working from the skill folder before setup, read `references/`,
+`gallery/`, and `examples/INDEX.md` relative to this file.
 
 ## Producing a PDF for the user
 
