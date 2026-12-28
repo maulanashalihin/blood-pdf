@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # blood-pdf installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.0/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.1/install.sh | sh
 #
 # or, from a checkout / extracted release tarball:
 #
@@ -22,7 +22,7 @@
 #   -h, --help     show this help
 #
 # Environment overrides:
-#   BLOOD_PDF_VERSION       release version to install (default 0.6.0)
+#   BLOOD_PDF_VERSION       release version to install (default 0.6.1)
 #   BLOOD_PDF_RELEASE_BASE  base URL of release assets
 #                           (default: github releases of maulanashalihin/blood-pdf)
 #   BLOOD_BROWSER_BIN       path to an existing blood-browser binary to install from
@@ -31,7 +31,7 @@
 #                           a built-in pin exists for supported platforms)
 set -euo pipefail
 
-VERSION="${BLOOD_PDF_VERSION:-0.6.0}"
+VERSION="${BLOOD_PDF_VERSION:-0.6.1}"
 ENGINE_PINNED="0.1.12"
 ENGINE_RELEASE_BASE="https://github.com/context-dot-dev/blood-browser/releases/download/v${ENGINE_PINNED}"
 RELEASE_BASE="${BLOOD_PDF_RELEASE_BASE:-https://github.com/maulanashalihin/blood-pdf/releases/download/v${VERSION}}"

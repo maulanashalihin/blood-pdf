@@ -155,6 +155,10 @@ class RepositoryConsistencyTests(unittest.TestCase):
         for ref in ("craft.md", "review.md", "engine-limits.md",
                     "document-types.md", "techniques/INDEX.md"):
             self.assertTrue((ROOT / "references" / ref).is_file(), ref)
+        for brand in ("logo.svg", "logo-dark.svg", "logo.png", "logo-dark.png",
+                      "mark.svg", "mark-dark.png", "wordmark.svg",
+                      "wordmark-dark.svg", "banner.png", "README.md"):
+            self.assertTrue((ROOT / "brand" / brand).is_file(), brand)
 
     def test_plugin_skill_bundle_is_synced(self):
         root = ROOT / "plugins" / "blood-pdf" / "skills" / "blood-pdf"

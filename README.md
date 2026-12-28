@@ -1,9 +1,11 @@
-# blood-pdf
+<p align="center">
+  <img src="brand/logo.png" alt="blood-pdf" width="470">
+</p>
 
-Render HTML templates + JSON data into beautiful, fast, deterministic PDFs —
-drawn by [`blood-browser`](https://github.com/context-dot-dev/blood-browser)
-0.1.12, the Blood ecosystem's own headless browser (a single ±24 MB binary,
-no Chrome, no Node, no Python graph).
+Beautiful, fast, deterministic PDFs from HTML templates + JSON data — drawn
+by [`blood-browser`](https://github.com/context-dot-dev/blood-browser) 0.1.12,
+the Blood ecosystem's own headless browser (a single ±24 MB binary, no
+Chrome, no Node, no Python graph).
 
 **The user describes the document; the AI agent does the rest.** Templates
 and data are plain text; the engine and CLI stay fixed. The research behind
@@ -23,7 +25,7 @@ Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any
 terminal agent):
 
 ```
-Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.0/SKILL.md and follow its Setup section exactly: download the v0.6.0 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
+Set up blood-pdf on this machine. Read https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.1/SKILL.md and follow its Setup section exactly: download the v0.6.1 release tarball, verify its SHA-256, run install.sh, then confirm with `blood-pdf doctor`. Report back only when the doctor checks pass.
 ```
 
 The agent executes every step itself — download, checksum verification,
@@ -48,7 +50,7 @@ This repository is also packaged as an agent skill:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.0.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.1.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into
@@ -133,6 +135,15 @@ references that make its output consistent:
 - [`references/document-types.md`](references/document-types.md) — when to
   use which template and how to adapt it
 - [`gallery/`](gallery/) — page previews and the full contact sheet
+
+## Brand
+
+The identity lives in [`brand/`](brand/README.md): horizontal and icon
+lockups for light and dark backgrounds (`logo.svg/png`, `mark.svg/png`,
+`wordmark.svg/png`), a 1280×640 social banner (`brand/banner.png`), and
+usage rules. The mark is a document page in ink with a deep-burgundy fold
+and a single blood-red drop; the wordmark is Inter ExtraBold with a red
+hyphen, outlined in the SVGs so it renders identically everywhere.
 
 ## Known limitations
 

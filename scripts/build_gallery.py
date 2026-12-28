@@ -99,18 +99,22 @@ def build_overview():
     # tile 14: brand / info card
     x, y = tile_origin(len(ORDER))
     draw.rectangle([x, y, x + tw, y + lh + fh], fill=INK)
-    draw.rectangle([x + 34, y + 40, x + 46, y + 52], fill=RED)
-    draw.text((x + 34, y + 74), "blood-pdf", fill=(255, 255, 255), font=font(46, bold=True))
-    draw.text((x + 34, y + 140), "HTML templates + JSON data", fill=(243, 198, 204), font=font(23))
-    draw.text((x + 34, y + 176), "to print-ready PDF", fill=(243, 198, 204), font=font(23))
-    draw.rectangle([x + 34, y + 232, x + 110, y + 236], fill=RED)
+    mark = Image.open(ROOT / "brand" / "mark-dark.png").convert("RGBA")
+    mh = 66
+    mw = int(mark.width * mh / mark.height)
+    mark = mark.resize((mw, mh), Image.LANCZOS)
+    sheet.paste(mark, (x + 34, y + 32), mark)
+    draw.text((x + 34, y + 110), "blood-pdf", fill=(255, 255, 255), font=font(46, bold=True))
+    draw.text((x + 34, y + 184), "HTML templates + JSON data", fill=(243, 198, 204), font=font(23))
+    draw.text((x + 34, y + 220), "to print-ready PDF", fill=(243, 198, 204), font=font(23))
+    draw.rectangle([x + 34, y + 270, x + 110, y + 274], fill=RED)
     lines = [
         "13 templates · 7 paper classes",
         "Editorial ink + blood-red system",
         "Tested recipes · review rubric",
         "One command: blood-pdf render",
     ]
-    yy = y + 268
+    yy = y + 304
     for line in lines:
         draw.text((x + 34, yy), line, fill=(255, 255, 255), font=font(21))
         yy += 38

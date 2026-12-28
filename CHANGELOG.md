@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.1 — 2026-12-28
+
+- **Brand identity:** new logo — a document page in ink with a deep-burgundy
+  fold and a single blood-red drop, paired with an Inter ExtraBold wordmark
+  (outlined to SVG paths) and red hyphen. Added `brand/` with light/dark
+  lockups (`logo`, `mark`, `wordmark` in SVG + transparent PNG), a 1280×640
+  social banner (`banner.html` source + `banner.png`), `OFL-Inter.txt`, and
+  usage rules in `brand/README.md`.
+- README now opens with the centered logo; gallery brand card uses the
+  real mark; release tarballs ship `brand/`.
+- Test suite checks brand assets exist; version consistency covers 0.6.1.
+
 ## 0.6.0 — 2026-12-28
 
 - **Self-contained installer:** `install.sh` now downloads the pinned
