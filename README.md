@@ -19,21 +19,13 @@ and 13 tested templates plus a craft reference let an agent go from
 description to print-ready pages without inventing a design system each
 time.
 
+![blood-pdf — 13 templates, 7 paper classes, one design system](video/blood-pdf-intro-poster.png)
+
 ![blood-pdf template gallery](gallery/overview.png)
 
 *13 built-in templates across 7 paper classes — editorial ink-and-blood
 design system. Open [`gallery/overview.png`](gallery/overview.png) or
 [`examples/INDEX.md`](examples/INDEX.md) for details.*
-
-## Watch the intro
-
-<p align="center">
-  <a href="video/blood-pdf-intro.mp4"><img src="video/blood-pdf-intro-poster.png" width="760" alt="Watch the 45-second blood-pdf intro video"></a>
-</p>
-
-*45 seconds, 1080p: 13 templates, the ink-and-blood design system, the
-workflow, and the engine. Voiceover by ElevenLabs (Eleven v4), motion
-graphics by Arteria; source and rebuild notes in [`video/`](video/README.md).*
 
 ## Installation
 
