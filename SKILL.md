@@ -328,8 +328,8 @@ Full list with verified behaviour in `references/engine-limits.md`. Key ones:
 
 ## Troubleshooting
 
-- `blood-browser not found` → run `./install.sh` (see Setup) or pass
-  `--engine` / `BLOOD_BROWSER_BIN`.
+- `blood-browser not found` → redo the Setup steps (download the pinned
+  engine) or pass `--engine` / `BLOOD_BROWSER_BIN`.
 - `missing data for placeholder: ...` → add those keys to the JSON; the list
   is complete, so fix all at once.
 - `template not found: ...` → check spelling with `blood-pdf templates`, or
