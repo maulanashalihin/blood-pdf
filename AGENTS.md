@@ -8,7 +8,8 @@ blood-pdf to produce documents for end users, see `SKILL.md` instead.)
 - **Product (v1, `main`):** HTML templates rendered to PDF by the
   `blood-browser` binary. CLI `blood-pdf` (Python ≥3.9, stdlib only),
   13 templates in `templates/`, examples in `examples/`, preview gallery in
-  `gallery/`, design references in `references/`, brand assets in `brand/`.
+  `gallery/`, design references in `references/`, brand assets in `brand/`,
+  intro-video source and renders in `video/`.
 - **Skill packaging:** canonical skill assets live at the repo root
   (`SKILL.md`, `references/`, `gallery/`, `examples/INDEX.md`) and are
   synced into the Claude plugin folder `plugins/blood-pdf/skills/blood-pdf/`

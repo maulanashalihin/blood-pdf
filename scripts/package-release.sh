@@ -3,7 +3,7 @@
 #   dist/blood-pdf-<version>-<os>-<arch>.tar.gz (+ .sha256)
 #   dist/blood-pdf-<version>.tar.gz             (platform-agnostic copy)
 #   dist/blood-pdf-skill-<version>.zip          (Claude / agent skill upload)
-# Tarball contents: blood-pdf CLI, templates/, examples/, gallery/, references/, brand/,
+# Tarball contents: blood-pdf CLI, templates/, examples/, gallery/, references/, brand/, video/,
 # install.sh, SKILL.md, README, LICENSE, CHANGELOG, VERSION
 set -euo pipefail
 
@@ -29,6 +29,9 @@ for extra in examples gallery references brand; do
     cp -R "$ROOT/$extra" "$STAGE/$extra"
   fi
 done
+if [ -d "$ROOT/video" ]; then
+  cp -R "$ROOT/video" "$STAGE/video"
+fi
 chmod +x "$STAGE/blood-pdf" "$STAGE/install.sh"
 
 tar -czf "$ROOT/dist/${PKG}.tar.gz" -C "$WORK" "$PKG"

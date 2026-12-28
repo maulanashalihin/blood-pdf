@@ -23,6 +23,16 @@ promoted to `main`.
 design system. Open [`gallery/overview.png`](gallery/overview.png) or
 [`examples/INDEX.md`](examples/INDEX.md) for details.*
 
+## Watch the intro
+
+<p align="center">
+  <a href="video/blood-pdf-intro.mp4"><img src="video/blood-pdf-intro-poster.png" width="760" alt="Watch the 45-second blood-pdf intro video"></a>
+</p>
+
+*45 seconds, 1080p: 13 templates, the ink-and-blood design system, the
+workflow, and the engine. Voiceover by ElevenLabs (Eleven v4), motion
+graphics by Arteria; source and rebuild notes in [`video/`](video/README.md).*
+
 ## Installation
 
 Copy-paste this prompt to your AI agent (Claude Code, OpenCode, or any

@@ -2,6 +2,20 @@
 
 ## 0.6.2 — 2026-12-28
 
+- **Intro video:** 44.9-second 1080p30 English film at
+  `video/blood-pdf-intro.mp4` (+ poster). Shows the logo, 13-template wall,
+  art-direction statement (ink, hairlines, blood red), JSON → one command →
+  page-QA workflow, engine stats (24 MB binary, 0.01 s invoice render) and
+  closing CTA. Voiceover generated with ElevenLabs CLI 1.21.0 (Eleven v4
+  model, word-level timestamps); motion graphics drawn by Arteria from
+  `video/intro/scene.json`; voiceover mixed with ffmpeg (`loudnorm -16 LUFS`).
+- Source committed under `video/intro/` (scene JSON, template card assets,
+  per-scene voice clips, mixed voiceover, script/timing notes); README gains
+  a clickable poster section; release tarball and GitHub release ship the
+  MP4 and poster.
+
+## 0.6.2 — 2026-12-28
+
 - **Theme-aware README hero banner:** replaced the single transparent logo
   header (illegible in GitHub dark mode) with a 1600×460 editorial banner
   drawn with [Bediz](https://github.com/code-a-man/bediz):
