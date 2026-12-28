@@ -9,10 +9,10 @@ PDF documents are produced from an HTML template + JSON data using the
 `blood-browser` binary (pinned version 0.1.1). You (the agent) handle every
 technical step; the user only describes the document they want.
 
-## Setup (once per machine — you run this, the user never does)
+## Setup (once per machine, executed by the agent)
 
-The user does not install anything by hand. You (the agent) execute the
-setup yourself, non-interactively, and report the result. Steps:
+You (the agent) execute the setup yourself, non-interactively, and
+report the result. Steps:
 
 1. Get a release tarball + its checksum and verify before extracting:
    ```bash

@@ -13,16 +13,15 @@ renderers benchmarked, three approaches prototyped as branches — lives in
 
 ## Installation
 
-Nobody installs this by hand. Give your terminal agent this repo's
-`SKILL.md` (or simply tell it: *"set up blood-pdf from
+Recommended setup: hand this repo's `SKILL.md` to your terminal agent
+(or simply tell it: *"set up blood-pdf from
 https://github.com/maulanashalihin/blood-pdf — read SKILL.md"*).
 The agent downloads the release tarball, verifies its SHA-256, installs
 the CLI + templates, ensures the blood-browser engine is present, and
-proves it with a smoke render — then reports back. Full auto-install is
-the product's one supported path for general users.
+proves it with a smoke render — then reports back.
 
-For developers working from a checkout, the same setup is one script
-(the agent runs it for you; shown here for reference):
+For developers working from a checkout, the equivalent setup is a
+single script:
 
 ```bash
 ./install.sh            # installs CLI + templates, ensures blood-browser, smoke-tests
