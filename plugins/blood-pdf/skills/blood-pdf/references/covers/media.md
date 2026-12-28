@@ -85,6 +85,27 @@ stock person as the author.
 Download URL pattern (use the id from the table):
 `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2400`
 
+## Other free stock sources
+
+When the Pexels shelf has nothing that fits, these are worth a look. Always
+check the licence on the photo's page before use; record the source URL.
+
+| Source | Licence | Good for | Notes |
+|---|---|---|---|
+| [Pexels](https://www.pexels.com) | Pexels License | people, city, nature, work | Free, no attribution; the shelf above is from here |
+| [Unsplash](https://unsplash.com) | Unsplash License | editorial, travel, moody landscapes | Free, no attribution; strong art-directed photos |
+| [Pixabay](https://pixabay.com) | Pixabay Content License | objects, textures, backgrounds | Free, no attribution |
+| [StockSnap.io](https://stocksnap.io) | CC0 | clean lifestyle, business | Free, no attribution |
+| [Burst (Shopify)](https://www.shopify.com/stock-photos) | Shopify free licence | commerce, products, store owners | Free, no attribution |
+| [Kaboompics](https://kaboompics.com) | Kaboompics licence | interiors, desk, minimal still life | Free; check per-photo restrictions |
+| [Openverse](https://openverse.org) | varies (CC0–CC BY) | broad search across open collections | Check each licence; CC BY needs credit |
+| [Wikimedia Commons](https://commons.wikimedia.org) | varies (public domain / CC) | historical, documentary, places | Check each licence; credit when required |
+
+Skip sources that demand attribution you cannot put on a book cover
+unless the user agrees to print the credit, and never use watermarked
+previews from any stock site. For an author portrait, use the author's
+own photograph — never a stock face.
+
 ## 3. Procedural art (no photo or generator)
 
 If neither a photo nor an image generator is available, draw an abstract
