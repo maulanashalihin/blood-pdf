@@ -32,7 +32,9 @@ design system. Open [`gallery/overview.png`](gallery/overview.png) or
 ## Installation
 
 Requirements: Python ≥3.9 (standard library only) on macOS, Linux, or
-Windows. There is no installer script to trust or run: the prompt below
+Windows (PowerShell setup installs `blood-pdf.cmd`/`.ps1` launchers, so
+`blood-pdf` runs in a native Windows terminal). There is no installer
+script to trust or run: the prompt below
 points your agent at `SKILL.md`, whose Setup section downloads and
 checksum-verifies everything with your shell's native commands (bash or
 PowerShell).
@@ -42,7 +44,7 @@ terminal agent):
 
 ```
 Set up blood-pdf on this machine.
-https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.6/SKILL.md
+https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.7/SKILL.md
 Follow its Setup section and report back only when `blood-pdf doctor` passes.
 ```
 
@@ -69,7 +71,7 @@ manual and plugin installs:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.6.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.7.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into

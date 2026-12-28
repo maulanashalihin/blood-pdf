@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.7 — 2026-12-28
+
+- **Windows terminal launchers:** the extensionless shebang CLI cannot run
+  in native PowerShell/cmd, so installs on Windows now also place
+  `blood-pdf.cmd`/`blood-pdf.ps1` shims (prefer `py -3`, fall back to
+  `python`, exit code preserved; the shims invoke the extensionless
+  script by path, no renamed copy) in the bin dir —
+  via the SKILL.md PowerShell setup and via `install.sh` on Windows.
+  Release tarballs ship the shims alongside the CLI; the Unix layout is unchanged.
+
 ## 0.6.6 — 2026-12-28
 
 - **Markdown-driven setup; no installer script required.** The `SKILL.md`

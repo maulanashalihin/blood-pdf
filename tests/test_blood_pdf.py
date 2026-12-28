@@ -175,6 +175,18 @@ class RepositoryConsistencyTests(unittest.TestCase):
                 self.assertEqual((ROOT / folder / rel).read_bytes(),
                                  (root / folder / rel).read_bytes(), str(rel))
 
+    def test_windows_launchers_exist(self):
+        cmd = (ROOT / "blood-pdf.cmd").read_text(encoding="utf-8")
+        ps1 = (ROOT / "blood-pdf.ps1").read_text(encoding="utf-8")
+        # Both launchers dispatch to the extensionless blood-pdf script beside them, preferring
+        # the py launcher and falling back to python, preserving exit code.
+        self.assertIn('"%~dp0blood-pdf"', cmd)
+        self.assertNotIn("blood-pdf.py", cmd + ps1)
+        self.assertIn("py -3", cmd)
+        self.assertIn("errorlevel", cmd)
+        self.assertIn('"$PSScriptRoot\\blood-pdf"', ps1)
+        self.assertIn("LASTEXITCODE", ps1)
+
     def test_version_is_consistent(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         self.assertRegex(version, r"^\d+\.\d+\.\d+$")

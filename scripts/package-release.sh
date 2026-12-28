@@ -3,7 +3,7 @@
 #   dist/blood-pdf-<version>-<os>-<arch>.tar.gz (+ .sha256)
 #   dist/blood-pdf-<version>.tar.gz             (platform-agnostic copy)
 #   dist/blood-pdf-skill-<version>.zip          (Claude / agent skill upload)
-# Tarball contents: blood-pdf CLI, templates/, examples/, gallery/, references/, brand/, video/,
+# Tarball contents: blood-pdf CLI (+ .cmd/.ps1 Windows launchers), templates/, examples/, gallery/, references/, brand/, video/,
 # install.sh, SKILL.md, README, LICENSE, CHANGELOG, VERSION
 set -euo pipefail
 
@@ -23,6 +23,10 @@ mkdir -p "$STAGE" "$ROOT/dist"
 
 cp "$ROOT/blood-pdf" "$ROOT/install.sh" "$ROOT/SKILL.md" "$ROOT/README.md" \
    "$ROOT/LICENSE" "$ROOT/CHANGELOG.md" "$ROOT/VERSION" "$STAGE/"
+# Windows launchers: cmd/PowerShell cannot run the extensionless script
+# directly, so ship .cmd/.ps1 shims that invoke it via py/python (same
+# layout the SKILL.md PowerShell setup and install.sh create on Windows).
+cp "$ROOT/blood-pdf.cmd" "$ROOT/blood-pdf.ps1" "$STAGE/"
 cp -R "$ROOT/templates" "$STAGE/templates"
 for extra in examples gallery references brand; do
   if [ -d "$ROOT/$extra" ]; then

@@ -34,14 +34,14 @@ first and stop with a clear message if it is missing.
 
    macOS/Linux (bash):
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.6
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.7
    WORK="$(mktemp -d)"
-   curl -fsSL -o "$WORK/blood-pdf-0.6.6.tar.gz" "$REL/blood-pdf-0.6.6.tar.gz"
-   curl -fsSL -o "$WORK/blood-pdf-0.6.6.tar.gz.sha256" "$REL/blood-pdf-0.6.6.tar.gz.sha256"
-   got="$(shasum -a 256 "$WORK/blood-pdf-0.6.6.tar.gz" | awk '{print $1}')"   # sha256sum on Linux
-   want="$(awk '{print $1}' "$WORK/blood-pdf-0.6.6.tar.gz.sha256")"
+   curl -fsSL -o "$WORK/blood-pdf-0.6.7.tar.gz" "$REL/blood-pdf-0.6.7.tar.gz"
+   curl -fsSL -o "$WORK/blood-pdf-0.6.7.tar.gz.sha256" "$REL/blood-pdf-0.6.7.tar.gz.sha256"
+   got="$(shasum -a 256 "$WORK/blood-pdf-0.6.7.tar.gz" | awk '{print $1}')"   # sha256sum on Linux
+   want="$(awk '{print $1}' "$WORK/blood-pdf-0.6.7.tar.gz.sha256")"
    [ "$got" = "$want" ] || { echo "checksum mismatch — STOP"; exit 1; }
-   tar -xzf "$WORK/blood-pdf-0.6.6.tar.gz" -C "$WORK"
+   tar -xzf "$WORK/blood-pdf-0.6.7.tar.gz" -C "$WORK"
    PAYLOAD="$(find "$WORK" -maxdepth 2 -name blood-pdf -type f -exec dirname {} \; | head -1)"
    ```
    Engine (skip if `blood-browser version` already shows 0.1.12):
@@ -60,13 +60,13 @@ first and stop with a clear message if it is missing.
 
    Windows (PowerShell):
    ```powershell
-   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.6"
+   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.7"
    $work = Join-Path $env:TEMP "blood-pdf-setup"; New-Item -ItemType Directory -Force $work | Out-Null
-   Invoke-WebRequest "$rel/blood-pdf-0.6.6.tar.gz" -OutFile "$work\blood-pdf-0.6.6.tar.gz"
-   Invoke-WebRequest "$rel/blood-pdf-0.6.6.tar.gz.sha256" -OutFile "$work\blood-pdf-0.6.6.tar.gz.sha256"
-   $want = ((Get-Content "$work\blood-pdf-0.6.6.tar.gz.sha256") -split '\s+')[0]
-   if ((Get-FileHash "$work\blood-pdf-0.6.6.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne $want) { throw "checksum mismatch" }
-   tar -xzf "$work\blood-pdf-0.6.6.tar.gz" -C $work
+   Invoke-WebRequest "$rel/blood-pdf-0.6.7.tar.gz" -OutFile "$work\blood-pdf-0.6.7.tar.gz"
+   Invoke-WebRequest "$rel/blood-pdf-0.6.7.tar.gz.sha256" -OutFile "$work\blood-pdf-0.6.7.tar.gz.sha256"
+   $want = ((Get-Content "$work\blood-pdf-0.6.7.tar.gz.sha256") -split '\s+')[0]
+   if ((Get-FileHash "$work\blood-pdf-0.6.7.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne $want) { throw "checksum mismatch" }
+   tar -xzf "$work\blood-pdf-0.6.7.tar.gz" -C $work
    $payload = (Get-ChildItem $work -Recurse -Filter 'blood-pdf' -File | Select-Object -First 1).DirectoryName
    ```
    Engine (skip if `blood-browser version` already shows 0.1.12):
@@ -95,12 +95,14 @@ first and stop with a clear message if it is missing.
    when they agree. For this session, invoke the CLI by full path.
 
    Windows (PowerShell): same layout under `$HOME\.local\...`; the CLI is
-   a Python script, so install it as `blood-pdf.py` plus a `.cmd` shim:
+   a Python script without an extension, so alongside it install the
+   shipped `.cmd`/`.ps1` launchers (they invoke the script via `py`/`python`):
    ```powershell
    $bin = "$HOME\.local\bin"; $share = "$HOME\.local\share\blood-pdf"
    New-Item -ItemType Directory -Force $bin, $share | Out-Null
-   Copy-Item "$payload\blood-pdf" "$bin\blood-pdf.py" -Force
-   Set-Content "$bin\blood-pdf.cmd" @('@echo off', 'where py >nul 2>nul && (py -3 "%~dp0blood-pdf.py" %* & exit /b %ERRORLEVEL%)', 'python "%~dp0blood-pdf.py" %*')
+   Copy-Item "$payload\blood-pdf" "$bin\blood-pdf" -Force
+   Copy-Item "$payload\blood-pdf.cmd" "$bin\blood-pdf.cmd" -Force
+   Copy-Item "$payload\blood-pdf.ps1" "$bin\blood-pdf.ps1" -Force
    if (-not (Get-Command blood-browser -ErrorAction SilentlyContinue)) { Copy-Item "$work\blood-browser.exe" "$bin\blood-browser.exe" }
    foreach ($d in 'templates','examples','gallery','references') { Copy-Item "$payload\$d" "$share\$d" -Recurse -Force }
    Copy-Item "$payload\SKILL.md" "$share\SKILL.md" -Force
@@ -141,7 +143,7 @@ first and stop with a clear message if it is missing.
    the CLI and the registered skill landed.
 
 After setup, paths on disk (Windows: same layout under
-`%USERPROFILE%\.local\...`, CLI as `blood-pdf.py` + `blood-pdf.cmd`):
+`%USERPROFILE%\.local\...`, CLI as `blood-pdf` + `blood-pdf.cmd`/`.ps1` launchers):
 
 ```
 ~/.local/bin/blood-pdf                       CLI (Unix: executable script)
@@ -154,7 +156,7 @@ After setup, paths on disk (Windows: same layout under
 ```
 
 Uninstall (only when the user asks): delete the CLI files in `<bin>`
-(`blood-pdf`, plus `blood-pdf.py`/`blood-pdf.cmd` on Windows), the whole
+(`blood-pdf` plus its `.cmd`/`.ps1` launchers on Windows), the whole
 `<share>` directory, and every registered `<skills root>/blood-pdf/`.
 Keep the `blood-browser` engine binary.
 

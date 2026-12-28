@@ -2,7 +2,7 @@
 # blood-pdf installer. Optional Unix convenience: agents should follow
 # the Setup section in SKILL.md instead (it works on Windows too).
 #
-#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.6/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.7/install.sh | sh
 #
 # or, from a checkout / extracted release tarball:
 #
@@ -32,7 +32,7 @@
 #   -h, --help     show this help
 #
 # Environment overrides:
-#   BLOOD_PDF_VERSION       release version to install (default 0.6.6)
+#   BLOOD_PDF_VERSION       release version to install (default 0.6.7)
 #   BLOOD_PDF_RELEASE_BASE  base URL of release assets
 #                           (default: github releases of maulanashalihin/blood-pdf)
 #   BLOOD_BROWSER_BIN       path to an existing blood-browser binary to install from
@@ -41,7 +41,7 @@
 #                           a built-in pin exists for supported platforms)
 set -euo pipefail
 
-VERSION="${BLOOD_PDF_VERSION:-0.6.6}"
+VERSION="${BLOOD_PDF_VERSION:-0.6.7}"
 ENGINE_PINNED="0.1.12"
 ENGINE_RELEASE_BASE="https://github.com/context-dot-dev/blood-browser/releases/download/v${ENGINE_PINNED}"
 RELEASE_BASE="${BLOOD_PDF_RELEASE_BASE:-https://github.com/maulanashalihin/blood-pdf/releases/download/v${VERSION}}"
@@ -285,6 +285,18 @@ fi
 step "Installing blood-pdf ${VERSION}"
 cp "$SRC_DIR/blood-pdf" "$BIN_DIR/blood-pdf"
 chmod +x "$BIN_DIR/blood-pdf"
+if [ "$OS" = windows ]; then
+  # Native Windows terminals cannot execute the extensionless shebang
+  # script directly: add .cmd/.ps1 launchers that invoke it via py/python
+  # (same layout the SKILL.md PowerShell setup creates).
+  if [ -f "$SRC_DIR/blood-pdf.cmd" ]; then
+    cp "$SRC_DIR/blood-pdf.cmd" "$BIN_DIR/blood-pdf.cmd"
+    cp "$SRC_DIR/blood-pdf.ps1" "$BIN_DIR/blood-pdf.ps1"
+  else
+    printf '@echo off\r\nwhere py >nul 2>nul\r\nif not errorlevel 1 goto pylaunch\r\npython "%%~dp0blood-pdf" %%*\r\nexit /b %%ERRORLEVEL%%\r\n:pylaunch\r\npy -3 "%%~dp0blood-pdf" %%*\r\nexit /b %%ERRORLEVEL%%\r\n' > "$BIN_DIR/blood-pdf.cmd"
+  fi
+  ok "windows launchers installed at $BIN_DIR/blood-pdf.cmd (calls the blood-pdf script via py/python)"
+fi
 rm -rf "$SHARE_DIR/templates" "$SHARE_DIR/examples" "$SHARE_DIR/gallery" "$SHARE_DIR/references"
 mkdir -p "$SHARE_DIR/templates"
 cp -R "$SRC_DIR/templates/." "$SHARE_DIR/templates/"
