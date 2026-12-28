@@ -1,81 +1,84 @@
 # blood-pdf
 
-Render template HTML menjadi PDF yang cantik, cepat, dan deterministik —
-digambar oleh [`blood-browser`](https://blood-lang.org) 0.1.1 (browser
-headless ekosistem Blood, satu binary ±24 MB, tanpa Chrome/Node/Python).
+Render HTML templates into beautiful, fast, deterministic PDFs —
+drawn by [`blood-browser`](https://blood-lang.org) 0.1.1 (the Blood
+ecosystem's own headless browser, a single ±24 MB binary, no Chrome,
+no Node, no Python).
 
-Filosofi produknya sederhana: **user mendeskripsikan dokumennya, AI agent
-yang mengerjakan sisanya.** Template dan data adalah dua file teks biasa;
-engine dan CLI-nya tetap. Latar belakang riset enam renderer dan tiga
-pendekatan (Canvas Bediz, HTML, writer murni Blood) ada di `RESEARCH.md`
-dan `APPROACHES.md`; v1 ini adalah jalur HTML yang dipromosikan ke `main`.
+The product philosophy is simple: **the user describes the document,
+the AI agent does the rest.** Template and data are two plain text files;
+the engine and CLI stay fixed. The research behind this choice — six
+renderers benchmarked, three approaches prototyped as branches — lives in
+`RESEARCH.md` and `APPROACHES.md`; v1 is the HTML path promoted to `main`.
 
-## Instalasi
+## Installation
 
-Cara agent (disarankan untuk user umum): berikan file `SKILL.md` repo ini
-kepada agent terminalmu — agent akan memasang semuanya dan memverifikasi
-dengan smoke test.
+Agent way (recommended for general users): give your terminal agent this
+repo's `SKILL.md` — the agent installs everything and verifies it with a
+smoke test.
 
-Manual, dari checkout repo ini:
+Manually, from a checkout of this repository:
 
 ```bash
-./install.sh            # memasang CLI + templates, memastikan blood-browser ada
-blood-pdf doctor        # verifikasi engine + smoke render
+./install.sh            # installs the CLI + templates, ensures blood-browser exists
+blood-pdf doctor        # verifies engine + smoke render
 ```
 
-`install.sh` tidak mengunduh apa pun secara diam-diam: bila `blood-browser`
-belum ada, sediakan lewat `BLOOD_BROWSER_BIN=/path/binary` atau
-`BLOOD_BROWSER_URL=… BLOOD_BROWSER_SHA256=… ./install.sh` (checksum diverifikasi).
+`install.sh` downloads nothing silently: if `blood-browser` is missing,
+provide it via `BLOOD_BROWSER_BIN=/path/to/binary` or
+`BLOOD_BROWSER_URL=… BLOOD_BROWSER_SHA256=… ./install.sh`
+(the checksum is verified before installing).
 
-## Pemakaian
+## Usage
 
 ```bash
 blood-pdf render invoice --data examples/invoice.json -o invoice.pdf
 blood-pdf render laporan --data examples/laporan.json -o laporan.pdf
 blood-pdf render surat   --data examples/surat.json   -o surat.pdf
-blood-pdf templates     # daftar template terpasang
-blood-pdf doctor        # cek engine + smoke render
+blood-pdf templates     # list installed templates
+blood-pdf doctor        # check engine + smoke render
 blood-pdf version
 ```
 
-Template bisa berupa nama bawaan (`laporan`, `invoice`, `surat`) atau path
-file `.html` sendiri.
+A template may be a built-in name (`laporan`, `invoice`, `surat`) or a
+path to your own `.html` file.
 
-### Format data
+### Data format
 
-Placeholder `{{dotted.path}}` diisi dari JSON dan **selalu di-escape HTML**
-(data tidak pernah menjadi kode). Loop disediakan untuk daftar:
+`{{dotted.path}}` placeholders are filled from JSON and are **always
+HTML-escaped** (data never becomes code). Loops are available for lists:
 
 ```html
 {{#each items}}<tr><td>{{@index}}</td><td>{{description}}</td><td>{{amount}}</td></tr>{{/each}}
 ```
 
-Di dalam loop, nama field dicari di item terlebih dahulu. Key yang hilang
-dilaporkan sekaligus dalam satu pesan — lengkapi JSON lalu render ulang.
+Inside a loop, field names resolve against the item first, then the root.
+Missing keys are reported all at once in a single message — complete the
+JSON and render again.
 
-## Template bawaan
+## Built-in templates
 
-| Nama | Isi | Contoh data |
+| Name | Contents | Example data |
 |---|---|---|
-| `laporan` | Laporan keuangan multi-halaman: KPI, sorotan, chart kuartal, laba rugi, segmen, neraca, rasio, arus kas | `examples/laporan.json` |
-| `invoice` | Faktur dengan daftar item, subtotal/PPN/total, instruksi pembayaran | `examples/invoice.json` |
-| `surat` | Surat resmi berkepala perusahaan dengan tanda tangan | `examples/surat.json` |
+| `laporan` | Multi-page financial report: KPIs, highlights, quarterly chart, income statement, segments, balance sheet, ratios, cash flow | `examples/laporan.json` |
+| `invoice` | Invoice with line items, subtotal/tax/total, payment instructions | `examples/invoice.json` |
+| `surat` | Formal letter with company letterhead and signature block | `examples/surat.json` |
 
-## Batasan yang diketahui
+## Known limitations
 
-- Rendering memakai subset engine blood-browser: andalkan CSS statis
-  (flex, tabel, `@page`, margin box untuk footer bernomor). Chart berbasis
-  JavaScript berat tidak didukung — gunakan bar/div atau SVG inline.
-- Font mengikuti stack sistem (`Helvetica Neue, Arial, sans-serif`).
-- PDF/A dan PDF ter-tag adalah roadmap engine, bukan janji v1.
+- Rendering uses the blood-browser engine subset: rely on static CSS
+  (flex, tables, `@page`, margin boxes for page-number footers).
+  JavaScript-heavy charts are not supported — use CSS bars or inline SVG.
+- Fonts follow the system stack (`Helvetica Neue, Arial, sans-serif`).
+- PDF/A and tagged PDF are engine roadmap items, not v1 promises.
 
 ## Roadmap
 
-- **v2:** engine Canvas Bediz (`exp/canvas-bediz`) sebagai backend presisi
-  (vektor asli, anotasi, PDF/A), berbagi inti layout yang sama.
-- Template tambahan dan binding data yang lebih kaya berdasarkan kebutuhan nyata.
+- **v2:** the Bediz Canvas engine (`exp/canvas-bediz`) as the precision
+  backend (native vectors, annotations, PDF/A), sharing the same layout core.
+- More templates and richer data binding, driven by real usage.
 
-## Lisensi
+## License
 
-MIT — lihat `LICENSE`. Engine rendering-nya adalah blood-browser (proyek
-terpisah, ekosistem Blood).
+MIT — see `LICENSE`. The rendering engine is blood-browser (a separate
+project in the Blood ecosystem).

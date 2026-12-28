@@ -2,15 +2,17 @@
 
 ## 0.1.0 — 2026-12-28
 
-Rilis pertama. Fondasi adalah pendekatan HTML via blood-browser yang
-dipromosikan dari branch riset `exp/html-blood-browser` (lihat `APPROACHES.md`).
+First release. The foundation is the HTML-via-blood-browser approach
+promoted from the `exp/html-blood-browser` research branch
+(see `APPROACHES.md`).
 
-- CLI `blood-pdf` (Python ≥3.9, stdlib saja): perintah `render`, `doctor`,
-  `templates`, `version`
-- Template engine bawaan: substitusi `{{dotted.path}}` ter-escape HTML,
-  loop `{{#each}}` dengan `{{@index}}`, error missing-key terdaftar sekaligus
-- Template `laporan`, `invoice`, `surat` + data contoh di `examples/`
-- `install.sh`: memasang CLI + templates dan memastikan engine
-  `blood-browser` 0.1.1 ada (lokal, dari PATH, atau unduhan terverifikasi checksum)
-- `SKILL.md`: petunjuk setup & pemakaian untuk AI agent
-- Test suite (`tests/`) dengan stub engine + smoke render engine asli bila tersedia
+- `blood-pdf` CLI (Python ≥3.9, stdlib only): `render`, `doctor`,
+  `templates`, `version` commands
+- Built-in template engine: HTML-escaped `{{dotted.path}}` substitution,
+  `{{#each}}` loops with `{{@index}}`, aggregated missing-key errors
+- `laporan`, `invoice`, and `surat` templates + example data in `examples/`
+- `install.sh`: installs the CLI + templates and ensures the
+  `blood-browser` 0.1.1 engine exists (already present, by path, or
+  checksum-verified download)
+- `SKILL.md`: setup and usage instructions for AI agents
+- Test suite (`tests/`) with a stub engine + real-engine smoke render when available

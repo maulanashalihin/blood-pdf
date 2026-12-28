@@ -5,62 +5,61 @@ description: Render HTML templates (invoice, laporan, surat) to PDF via blood-br
 
 # blood-pdf
 
-Dokumen PDF dibuat dari template HTML + data JSON memakai binary
-`blood-browser` (versi ter-pin 0.1.1). Kamu (agent) yang mengerjakan semua
-langkah teknis; user hanya mendeskripsikan dokumen yang diinginkan.
+PDF documents are produced from an HTML template + JSON data using the
+`blood-browser` binary (pinned version 0.1.1). You (the agent) handle every
+technical step; the user only describes the document they want.
 
-## Setup (sekali per mesin)
+## Setup (once per machine)
 
-1. Dari checkout repo blood-pdf, jalankan `./install.sh`.
-   Script ini memastikan `blood-browser` ada (harus sudah terpasang, atau
-   sediakan lewat `BLOOD_BROWSER_BIN`, atau `BLOOD_BROWSER_URL` +
-   `BLOOD_BROWSER_SHA256`), memasang CLI `blood-pdf` dan templates ke
-   `~/.local/bin` + `~/.local/share/blood-pdf/templates`, lalu smoke-test.
-2. Verifikasi: `blood-pdf doctor` harus mencetak `PASS engine` dan
-   `PASS smoke render`. Bila FAIL, laporkan apa adanya — jangan mengarang
-   perintah unduhan sendiri di luar install.sh.
-3. Jangan pernah menjalankan dua hal yang saling bertentangan: bila
-   `blood-browser` sudah ada di PATH, install.sh melewatinya dengan aman
-   (idempoten; jalankan kapan pun).
+1. From a checkout of the blood-pdf repository, run `./install.sh`.
+   The script ensures `blood-browser` exists (already installed, or provided
+   via `BLOOD_BROWSER_BIN`, or `BLOOD_BROWSER_URL` + `BLOOD_BROWSER_SHA256`),
+   installs the `blood-pdf` CLI and templates to
+   `~/.local/bin` + `~/.local/share/blood-pdf/templates`, then smoke-tests.
+2. Verify: `blood-pdf doctor` must print `PASS engine` and
+   `PASS smoke render`. On FAIL, report it as-is — never invent your own
+   download commands outside `install.sh`.
+3. The installer is idempotent: running it again when everything is already
+   in place is safe.
 
-## Membuat PDF untuk user
+## Producing a PDF for the user
 
-1. Pilih template: `blood-pdf templates` (bawaan: `laporan`, `invoice`, `surat`).
-2. Susun data JSON mengikuti placeholder di template. Sintaks:
-   - `{{company.name}}` — lookup dotted path, **selalu di-escape HTML**
-     (data user yang mengandung `<script>` menjadi teks inert, bukan kode).
-   - `{{#each items}} ... {{/each}}` — loop list; di dalamnya `{{field}}`
-     mencari field item dulu, lalu root; `{{@index}}` nomor urut 1-based.
-     Loop bersarang tidak didukung.
-   - Nilai yang ditampilkan apa adanya: format angka/rupiah/tanggal adalah
-     tanggung jawab data JSON (tulis string finalnya), bukan template.
+1. Pick a template: `blood-pdf templates` (built in: `laporan`, `invoice`, `surat`).
+2. Write the JSON data to match the template placeholders. Syntax:
+   - `{{company.name}}` — dotted-path lookup, **always HTML-escaped**
+     (user data containing `<script>` becomes inert text, never code).
+   - `{{#each items}} ... {{/each}}` — list loop; inside it, `{{field}}`
+     resolves against the item first, then the root; `{{@index}}` is the
+     1-based index. Nested loops are not supported.
+   - Values are displayed as-is: number/currency/date formatting is the
+     responsibility of the JSON data (write the final strings), not the template.
 3. Render: `blood-pdf render <template> --data <data.json> -o <out.pdf>`
-   - Kegagalan data hilang dilaporkan sebagai daftar semua key yang kurang
-     sekaligus — lengkapi data lalu render ulang (jangan menebak nilai).
-   - `--keep-html <path>` menyimpan HTML hasil substitusi untuk debugging.
-4. QA visual sebelum lapor selesai (wajib untuk dokumen user):
-   render preview halaman pertama, misalnya
-   `blood-browser screenshot --viewport 900x1200 -o /tmp/preview.png file://<html-render>`
-   (atau buka PDF-nya) dan periksa sendiri: tidak ada teks terpotong/bertumpuk,
-   tabel tidak melewati margin, nomor halaman footer benar.
-5. Laporkan ke user: path PDF, jumlah halaman/klaim ringkas, dan apa yang
-   masih berupa contoh (mis. data masih dummy) bila berlaku.
+   - Missing data keys are reported as one combined list — complete the
+     data file and render again (never guess values).
+   - `--keep-html <path>` saves the substituted HTML for debugging.
+4. Visual QA before reporting done (required for user documents):
+   render a preview of the first page, e.g.
+   `blood-browser screenshot --viewport 900x1200 -o /tmp/preview.png file://<rendered-html>`
+   (or open the PDF) and check it yourself: no clipped or overlapping text,
+   tables inside the margins, footer page numbers correct.
+5. Report back: PDF path, page count / short summary, and anything that is
+   still placeholder/example data, when applicable.
 
-## Batas engine yang harus diketahui
+## Engine limits you must know
 
-- `blood-browser` adalah subset interpreter JavaScript/CSS: template yang
-  bergantung pada JS berat (chart dari library JS), CSS Grid yang rumit,
-  atau animasi tidak reliabel. Gunakan CSS statis, flex, tabel HTML, dan
-  bar chart CSS/SVG inline untuk grafik.
-- Selalu render dengan `--print-background` (CLI sudah melakukannya);
-  latar navy/kartu hilang bila tidak.
-- Font: andalkan stack `Helvetica Neue, Arial, sans-serif`. Font kustom
-  via `@font-face` dengan file lokal adalah jalur lanjutan, uji dulu per kasus.
+- `blood-browser` is a JavaScript/CSS subset interpreter: templates that
+  depend on heavy JavaScript (chart libraries), complex CSS Grid, or
+  animations are unreliable. Use static CSS, flex, HTML tables, and
+  CSS-bar or inline-SVG charts.
+- Always render with `--print-background` (the CLI already does);
+  navy bands and cards lose their backgrounds without it.
+- Fonts: rely on the `Helvetica Neue, Arial, sans-serif` stack. Custom
+  fonts via `@font-face` with local files are a later path — test per case.
 
 ## Troubleshooting
 
-- `blood-browser tidak ditemukan` → jalankan `./install.sh` (lihat Setup).
-- `data hilang untuk placeholder: ...` → tambahkan key tersebut ke JSON.
-- PDF terpotong di kanan → lebar konten template melebihi margin;
-  perkecil font/gambar atau cek `--margin` CLI.
-- Halaman kosong di akhir → hapus spasi/`<br>` berlebih di akhir template.
+- `blood-browser not found` → run `./install.sh` (see Setup).
+- `missing data for placeholder: ...` → add those keys to the JSON.
+- PDF clipped on the right → template content wider than the margins;
+  shrink fonts/images or check the CLI `--margin`.
+- Blank trailing page → remove excess whitespace/`<br>` at the template end.
