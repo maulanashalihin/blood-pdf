@@ -17,6 +17,9 @@ TOOLS = [
     ("LaTeX (Tectonic)", OUTDIR / "laporan-keuangan-latex.pdf"),
     ("ReportLab", OUTDIR / "laporan-keuangan-reportlab.pdf"),
     ("PyMuPDF", OUTDIR / "laporan-keuangan-pymupdf.pdf"),
+    ("Bediz (Canvas)", OUTDIR / "laporan-keuangan-bediz.pdf"),
+    ("blood-browser (HTML)", OUTDIR / "laporan-keuangan-blood-browser.pdf"),
+    ("Blood writer", OUTDIR / "laporan-keuangan-blood.pdf"),
 ]
 
 DPI = 110
