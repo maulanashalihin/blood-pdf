@@ -5,85 +5,141 @@
 <title>{{book.title}} — {{book.author}}</title>
 <!-- blood-pdf:paper 148mm 210mm -->
 <style>
+  :root {
+    --ink: #1b1215;
+    --body: #2c1e24;
+    --muted: #7d626a;
+    --faint: #a98b92;
+    --line: #e7d5d9;
+    --red: #c8102e;
+    --deep: #7a0c1f;
+    --cream: #f7ede3;
+    --cream-dim: #e8bfc4;
+    --cream-faint: #d8a7ae;
+  }
   @page {
     size: A5;
-    margin: 16mm 14mm 18mm 20mm;
+    margin: 17mm 16mm 18mm 19mm;
     @bottom-left {
       content: "{{book.title}}";
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 8pt;
-      color: #8a6a6f;
+      font-style: italic;
+      font-size: 8.5pt;
+      color: #a98b92;
     }
     @bottom-right {
       content: counter(page);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 9pt;
-      color: #6e4a50;
+      font-size: 9.5pt;
+      color: #7d626a;
     }
   }
   @page :first {
-    counter-reset: page 0;
     @bottom-left { content: none; }
     @bottom-right { content: none; }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     font-family: Georgia, "Times New Roman", serif;
-    color: #2b1116;
+    color: var(--body);
     font-size: 10.5pt;
-    line-height: 1.65;
+    line-height: 1.63;
   }
+
+  /* ---------- cover ---------- */
   .cover {
-    background: #8f0e22;
-    height: 210mm;
-    margin: -16mm -14mm -18mm -20mm;
-    padding: 38mm 18mm 16mm 18mm;
+    height: 173mm;
+    background: linear-gradient(160deg, #5e0815 0%, #7a0c1f 58%, #8f0e22 100%);
+    padding: 6mm;
+    break-after: page;
+  }
+  .cover-inner {
+    border: 1px solid #d9b8b2;
+    height: 100%;
+    padding: 13mm 10mm 11mm 10mm;
+    display: flex; flex-direction: column; align-items: center;
     text-align: center;
   }
-  .cover .ctitle { font-size: 34pt; font-weight: 800; color: #ffffff; line-height: 1.2; }
-  .cover .csub { font-size: 13pt; color: #f3c6cc; margin-top: 8px; font-style: italic; }
-  .cover .rule { width: 34mm; height: 3px; background: #e0112e; margin: 14mm auto; }
-  .cover .cauthor { font-size: 13pt; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; }
-  .cover .cpub { margin-top: 62mm; font-size: 9pt; color: #ffb3bc; letter-spacing: 2px; text-transform: uppercase; }
+  .cover .orn { width: 34mm; display: block; }
+  .cover .ctitle {
+    font-size: 32pt; font-weight: 700; color: var(--cream);
+    line-height: 1.22; letter-spacing: 0.2px; margin-top: 9mm;
+  }
+  .cover .csub {
+    font-size: 12.5pt; font-style: italic; color: var(--cream-dim);
+    line-height: 1.55; margin-top: 6mm; max-width: 78mm;
+  }
+  .cover .spacer { flex: 1; }
+  .cover .cauthor {
+    font-size: 11.5pt; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--cream);
+  }
+  .cover .cpub {
+    font-size: 8.5pt; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--cream-faint); margin-top: 22mm;
+  }
+
+  /* ---------- chapters ---------- */
   .chapter { break-before: page; }
   .chapter .cnum {
-    font-size: 9pt; font-weight: 700; letter-spacing: 2.5px;
-    text-transform: uppercase; color: #e0112e; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5mm;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 9pt; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red);
   }
+  .chapter .cnum .cl-line { flex: 1; height: 1px; background: var(--line); }
   .chapter h1 {
-    font-size: 20pt; font-weight: 800; color: #8f0e22; line-height: 1.25;
-    border-bottom: 2px solid #e0112e; padding-bottom: 8px; margin-bottom: 16px;
+    font-size: 23pt; font-weight: 700; color: var(--ink);
+    line-height: 1.28; margin: 6mm 0 8mm 0;
   }
-  .chapter p { margin-bottom: 10px; text-align: justify; }
+  .chapter h1::after {
+    content: ""; display: block;
+    width: 14mm; height: 3px; background: var(--red); margin-top: 5mm;
+  }
+  .chapter p {
+    margin-bottom: 4mm;
+    text-align: justify;
+    hyphens: auto;
+  }
   .chapter p:first-of-type::first-letter {
-    font-size: 26pt; font-weight: 800; color: #8f0e22; line-height: 1;
+    font-size: 27pt; font-weight: 700; color: var(--red); line-height: 0.95;
   }
   .chapter .quote {
-    border-left: 4px solid #e0112e; background: #fdecef;
-    padding: 10px 14px; margin: 14px 0; font-style: italic;
+    margin-top: 4mm; padding: 5mm 5mm 3mm 5mm;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    text-align: center; break-inside: avoid;
   }
+  .chapter .quote::before {
+    content: "“"; display: block;
+    font-size: 22pt; line-height: 0.8; color: var(--red); margin-bottom: 1.5mm;
+  }
+  .chapter .quote-txt { font-style: italic; font-size: 12.5pt; line-height: 1.6; color: var(--ink); }
   .chapter .quote .attr {
-    display: block; margin-top: 6px; font-size: 8.5pt; font-style: normal;
-    color: #6e4a50; letter-spacing: 1px; text-transform: uppercase;
+    display: block; margin-top: 2.5mm;
+    font-family: "Helvetica Neue", Arial, sans-serif; font-style: normal;
+    font-size: 8pt; font-weight: 800; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--red);
   }
-  .cover .orn { width: 22mm; margin: 10mm auto; display: block; }
 </style>
 </head>
 <body>
 
 <section class="cover">
-  <div class="ctitle">{{book.title}}</div>
-  <div class="csub">{{book.subtitle}}</div>
-  <img class="orn" src="assets/ornament.svg" alt="">
-  <div class="cauthor">{{book.author}}</div>
-  <div class="cpub">{{book.publisher}}</div>
+  <div class="cover-inner">
+    <img class="orn" src="assets/ornament.svg" alt="">
+    <div class="ctitle">{{book.title}}</div>
+    <div class="csub">{{book.subtitle}}</div>
+    <div class="spacer"></div>
+    <div class="cauthor">{{book.author}}</div>
+    <div class="cpub">{{book.publisher}}</div>
+  </div>
 </section>
 
 {{#each chapters}}<section class="chapter">
-  <div class="cnum">{{number}}</div>
+  <div class="cnum">{{number}}<span class="cl-line"></span></div>
   <h1>{{title}}</h1>
   {{#each paragraphs}}<p>{{.}}</p>{{/each}}
-  <blockquote class="quote">{{quote}}<span class="attr">{{quote_attr}}</span></blockquote>
+  <blockquote class="quote"><span class="quote-txt">{{quote}}</span><span class="attr">{{quote_attr}}</span></blockquote>
 </section>{{/each}}
 
 </body>

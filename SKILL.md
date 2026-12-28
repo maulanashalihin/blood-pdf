@@ -16,11 +16,11 @@ report the result. Steps:
 
 1. Get a release tarball + its checksum and verify before extracting:
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.4.0
-   curl -fsSL -O $REL/blood-pdf-0.4.0.tar.gz -O $REL/blood-pdf-0.4.0.tar.gz.sha256
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.5.0
+   curl -fsSL -O $REL/blood-pdf-0.5.0.tar.gz -O $REL/blood-pdf-0.5.0.tar.gz.sha256
    # verify: recomputed sha256 must equal the first field of the .sha256 file;
    # on mismatch STOP and report — never install unverified bytes.
-   tar -xzf blood-pdf-0.4.0.tar.gz
+   tar -xzf blood-pdf-0.5.0.tar.gz
    ```
    (A pre-existing checkout of the repo is equivalent — use its `install.sh`.)
 2. Run the installer from the extracted directory: `./install.sh`
@@ -90,10 +90,11 @@ inventing raw CSS per page:
 - **Hierarchy first:** one focal point per page (a big number, a title, a
   chart). Kickers/eyebrows (small letter-spaced labels in accent red) announce
   sections; never let two elements compete at the same weight.
-- **Components:** KPI cards with sparklines, callout boxes, accounting
-  tables (navy→crimson header, zebra, ruled subtotals), CSS bar charts
-  for quarterly/segment data, an SVG progress ring for a single % goal,
-  a status stamp on invoices, pull-quotes in books, and cover art from
+- **Components:** KPI strips with sparklines, callout boxes, accounting
+  tables (uppercase header labels, hairline rules, zebra rows, an ink-dark
+  grand-total row), gridlined CSS bar charts for quarterly/segment data, a
+  hero-stat panel on slides (one number per slide), a circular status stamp
+  on invoices, centered pull-quotes in books, and cover art from
   `templates/assets/` for slides/posters. Copy the nearest template and
   recombine these instead of hand-drawing new primitives.
 - **Typography:** sans for data documents, serif for books; keep the

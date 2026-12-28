@@ -5,62 +5,104 @@
 <title>{{deck.title}} — {{company.name}}</title>
 <!-- blood-pdf:paper 338.7mm 190.5mm -->
 <style>
+  :root {
+    --ink: #1b1215;
+    --body: #43323a;
+    --muted: #7d626a;
+    --faint: #a98b92;
+    --line: #e7d5d9;
+    --red: #c8102e;
+    --deep: #7a0c1f;
+  }
   @page { size: 338.7mm 190.5mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     font-family: "Helvetica Neue", Arial, sans-serif;
-    color: #2b1116;
+    color: var(--body);
     font-size: 14pt;
     line-height: 1.45;
   }
   .slide {
     width: 338.7mm;
     height: 189mm;
-    padding: 16mm 20mm;
+    padding: 24mm 22mm 18mm 22mm;
     position: relative;
     overflow: hidden;
     background: #ffffff;
   }
   .slide + .slide { break-before: page; }
+
+  /* ---------- content slide ---------- */
   .slide .kicker {
-    font-size: 10pt; font-weight: 800; letter-spacing: 2.5px;
-    text-transform: uppercase; color: #e0112e; margin-bottom: 10px;
+    font-size: 11pt; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red);
+    border-left: 4px solid var(--red); padding-left: 5mm;
   }
-  .slide h1 { font-size: 38pt; font-weight: 800; color: #8f0e22; line-height: 1.12; margin-bottom: 12px; }
-  .slide .lead { font-size: 16pt; color: #6e4a50; margin-bottom: 18px; }
-  .slide .bl { display: flex; align-items: flex-start; margin-bottom: 10px; font-size: 15pt; }
+  .slide h1 {
+    font-size: 44pt; font-weight: 800; color: var(--ink);
+    line-height: 1.08; letter-spacing: -0.5px;
+    margin: 9mm 0 6mm 0; max-width: 212mm;
+  }
+  .slide .lead { font-size: 18pt; color: var(--muted); line-height: 1.45; max-width: 188mm; margin-bottom: 15mm; }
+  .slide .bl {
+    display: flex; align-items: flex-start; max-width: 182mm;
+    margin-bottom: 8mm; font-size: 17.5pt; line-height: 1.5;
+  }
   .slide .bl .dot {
-    flex: none; width: 9px; height: 9px; background: #e0112e;
-    margin-top: 8px; margin-right: 14px;
+    flex: none; width: 7mm; height: 3px; background: var(--red);
+    margin-top: 5mm; margin-right: 6mm;
   }
   .slide .stat {
-    position: absolute; right: 20mm; bottom: 14mm; text-align: right;
+    position: absolute; right: 22mm; top: 70mm; width: 84mm;
+    border-top: 3px solid var(--red); padding-top: 9mm;
   }
-  .slide .stat-v { font-size: 54pt; font-weight: 800; color: #e0112e; line-height: 1; }
-  .slide .stat-l { font-size: 10pt; color: #6e4a50; margin-top: 4px; }
-  .slide .meta { font-size: 11pt; color: #ffb3bc; }
-  .slide .bl { max-width: 64%; }
+  .slide .stat-v {
+    font-size: 60pt; font-weight: 800; color: var(--ink);
+    line-height: 1; letter-spacing: -1px;
+  }
+  .slide .stat-l { font-size: 13pt; color: var(--muted); line-height: 1.5; margin-top: 4mm; max-width: 76mm; }
   .slide .cover-art { display: none; }
-  .slide.title-slide .cover-art {
-    display: block; position: absolute; right: 0; bottom: 6mm;
-    width: 150mm; opacity: 0.9;
+  .slide .rule { display: none; }
+  .slide .meta { display: none; }
+  .slide .foot {
+    position: absolute; left: 22mm; right: 22mm; bottom: 10mm;
+    border-top: 1px solid var(--line); padding-top: 4mm;
+    display: flex; justify-content: space-between;
+    font-size: 9pt; font-weight: 700; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--faint);
   }
-  .slide .ring { position: absolute; right: 20mm; top: 46mm; width: 40mm; height: 40mm; }
-  .slide .ring-bg { fill: none; stroke: #f7e3e6; stroke-width: 10; }
-  .slide .ring-fg { fill: none; stroke: #e0112e; stroke-width: 10; }
-  .slide .ring-val {
-    position: absolute; right: 20mm; top: 56mm; width: 40mm;
-    text-align: center; font-size: 20pt; font-weight: 800; color: #8f0e22;
-  }
-  .slide.title-slide .ring, .slide.title-slide .ring-val { display: none; }
+
+  /* ---------- title slide ---------- */
   .slide.title-slide {
-    background: #8f0e22; color: #ffffff;
-    border-bottom: 6mm solid #e0112e;
+    background: linear-gradient(118deg, #3d060f 0%, #7a0c1f 52%, #9b1029 100%);
+    color: #ffffff;
   }
-  .slide.title-slide h1 { color: #ffffff; font-size: 54pt; margin-top: 34mm; }
-  .slide.title-slide .lead { color: #f3c6cc; font-size: 16pt; }
-  .slide.title-slide .meta { position: absolute; left: 20mm; bottom: 16mm; }
+  .slide.title-slide .kicker { display: none; }
+  .slide.title-slide .foot { display: none; }
   .slide.title-slide .stat { display: none; }
+  .slide.title-slide .bl { display: none; }
+  .slide.title-slide .rule {
+    display: block; width: 28mm; height: 4px; background: #e0112e;
+    margin-top: 11mm;
+  }
+  .slide.title-slide h1 {
+    color: #ffffff; font-size: 66pt; line-height: 1.05; letter-spacing: -1px;
+    margin-top: 32mm; max-width: 245mm;
+  }
+  .slide.title-slide .lead {
+    color: #f0c4cb; font-size: 20pt; line-height: 1.5;
+    margin-top: 10mm; margin-bottom: 0; max-width: 175mm;
+  }
+  .slide.title-slide .cover-art {
+    display: block; position: absolute; right: -14mm; bottom: 0;
+    width: 175mm; opacity: 0.85;
+  }
+  .slide.title-slide .meta {
+    display: block; position: absolute; left: 22mm; bottom: 15mm;
+    border-top: 1px solid #b44a5c; padding-top: 5mm; width: 125mm;
+    font-size: 11.5pt; font-weight: 700; letter-spacing: 1.8px;
+    text-transform: uppercase; color: #f3c6cc;
+  }
 </style>
 </head>
 <body>
@@ -68,12 +110,12 @@
   <div class="kicker">{{kicker}}</div>
   <h1>{{heading}}</h1>
   <p class="lead">{{lead}}</p>
+  <div class="rule"></div>
   {{#each bullets}}<div class="bl"><span class="dot"></span><span>{{.}}</span></div>{{/each}}
   <div class="meta">{{meta}}</div>
   <div class="stat"><div class="stat-v">{{stat_value}}</div><div class="stat-l">{{stat_label}}</div></div>
   <img class="cover-art" src="assets/cover-art.svg" alt="">
-  <svg class="ring" viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="54"/><circle class="ring-fg" cx="60" cy="60" r="54" stroke-dasharray="{{ring_dash}}" transform="rotate(-90 60 60)"/></svg>
-  <div class="ring-val">{{ring_value}}</div>
+  <div class="foot"><span>{{company.name}}</span><span>{{deck.title}}</span></div>
 </section>{{/each}}
 </body>
 </html>

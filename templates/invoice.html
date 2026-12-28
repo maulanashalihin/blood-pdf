@@ -4,100 +4,165 @@
 <meta charset="utf-8">
 <title>Invoice {{invoice.number}} — {{company.name}}</title>
 <style>
+  :root {
+    --ink: #1b1215;
+    --body: #43323a;
+    --muted: #7d626a;
+    --faint: #a98b92;
+    --line: #e7d5d9;
+    --line-soft: #f1e4e7;
+    --red: #c8102e;
+    --tint: #fbf2f3;
+  }
   @page {
     margin: 16mm 16mm 18mm 16mm;
     @bottom-center {
-      content: "{{company.name}} · Invoice {{invoice.number}} · Page " counter(page) " of " counter(pages);
+      content: "{{company.name}}  ·  Invoice {{invoice.number}}  ·  Page " counter(page) " of " counter(pages);
       font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 8pt;
-      color: #8a6a6f;
+      font-size: 7.5pt;
+      letter-spacing: 0.4px;
+      color: #a98b92;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     font-family: "Helvetica Neue", Arial, sans-serif;
-    color: #2b1116;
+    color: var(--body);
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 1.5;
   }
-  .band {
-    background: #8f0e22; color: #ffffff;
-    padding: 20px 26px 16px 26px;
-    border-bottom: 5px solid #e0112e;
-    margin-bottom: 20px;
+
+  /* ---------- header ---------- */
+  .header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 14px; border-bottom: 5px double var(--ink);
   }
-  .band .company {
-    font-size: 9pt; letter-spacing: 2.5px; text-transform: uppercase;
-    color: #ffb3bc; font-weight: 700; margin-bottom: 4px;
+  .brand { display: flex; align-items: center; padding-top: 4px; }
+  .brand .mark { flex: none; width: 10px; height: 10px; background: var(--red); margin-right: 10px; }
+  .brand .bname {
+    font-size: 12pt; font-weight: 800; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--ink); line-height: 1.3;
   }
-  .band h1 { font-size: 34pt; font-weight: 800; line-height: 1.05; display: inline-block; }
-  .band .invno { float: right; text-align: right; font-size: 10pt; color: #f3c6cc; }
-  .band .invno b { display: block; color: #ffffff; font-size: 16pt; margin-top: 2px; }
-  .band .meta { display: table; width: 100%; margin-top: 14px; border-top: 1px solid #6e1220; padding-top: 10px; }
-  .band .meta div { display: table-cell; font-size: 8.5pt; color: #d8a7ae; }
-  .band .meta b { display: block; color: #ffffff; font-size: 9.5pt; margin-top: 2px; }
-  .parties { display: flex; margin-bottom: 6px; }
+  .head-right { text-align: right; }
+  .head-right .kind {
+    font-size: 26pt; font-weight: 800; letter-spacing: 2px;
+    color: var(--ink); line-height: 1;
+  }
+  .head-right .no { font-size: 12pt; font-weight: 800; letter-spacing: 0.5px; color: var(--red); margin-top: 5px; }
+  .head-right .no-lbl {
+    font-size: 7.5pt; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--faint); margin-top: 2px;
+  }
+
+  /* ---------- meta strip ---------- */
+  .meta { display: flex; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .meta div { flex: 1; padding-right: 14px; }
+  .meta .mk {
+    display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--faint); margin-bottom: 4px;
+  }
+  .meta .mv { font-size: 10pt; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .meta .mv.due { color: var(--red); }
+
+  /* ---------- parties ---------- */
+  .parties { display: flex; gap: 34px; margin: 22px 0 4px 0; }
   .party { flex: 1; }
-  .party:first-child { margin-right: 22px; }
   .party .ph {
-    font-size: 8pt; letter-spacing: 1.4px; text-transform: uppercase;
-    color: #7a5560; font-weight: 700; margin-bottom: 5px;
+    font-size: 8pt; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
   }
-  .party .pname { font-size: 12pt; font-weight: 800; color: #8f0e22; margin-bottom: 3px; }
-  .party .paddr { font-size: 9.5pt; color: #6e4a50; line-height: 1.5; }
-  h2 {
-    font-size: 13pt; font-weight: 800; color: #8f0e22;
-    border-bottom: 2px solid #e0112e; padding-bottom: 4px; margin: 20px 0 10px 0;
+  .party .ph::before { content: "—  "; color: var(--red); }
+  .party .pname { font-size: 12.5pt; font-weight: 800; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
+  .party .paddr { font-size: 9.5pt; color: var(--muted); line-height: 1.6; }
+
+  /* ---------- items ---------- */
+  .sec {
+    font-size: 10pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ink); margin: 28px 0 0 0; break-after: avoid;
   }
-  table.data { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+  table.data { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10.5pt; }
   table.data th {
-    background: #8f0e22; color: #ffffff; text-align: right;
-    padding: 8px 10px; font-weight: 700;
+    font-size: 8pt; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--muted); text-align: right; padding: 8px 10px;
+    border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
   }
-  table.data th:first-child, table.data th:nth-child(2) { text-align: left; }
-  table.data th:nth-child(3) { text-align: right; }
-  table.data td { padding: 7px 10px; text-align: right; border-bottom: 1px solid #ead3d7; }
-  table.data td:first-child, table.data td:nth-child(2) { text-align: left; }
-  table.data tr:nth-child(even) td { background: #fdf3f4; }
-  table.data tr.grand td {
-    font-weight: 800; color: #8f0e22; background: #f6d5db !important;
-    border-top: 2px solid #e0112e;
+  table.data th:first-child { text-align: center; width: 30px; }
+  table.data th:nth-child(2) { text-align: left; }
+  table.data th:nth-child(3) { text-align: center; width: 44px; }
+  table.data td {
+    padding: 11px 10px; text-align: right; color: var(--body);
+    border-bottom: 1px solid var(--line-soft); vertical-align: top;
   }
-  .totals { width: 300px; margin-left: auto; margin-bottom: 16px; position: relative; }
+  table.data td:first-child { text-align: center; color: var(--faint); font-size: 9.5pt; }
+  table.data td:nth-child(2) { text-align: left; color: var(--ink); line-height: 1.5; }
+  table.data td:nth-child(3) { text-align: center; }
+  table.data td:nth-child(5) { font-weight: 700; color: var(--ink); }
+  table.data tbody tr { break-inside: avoid; }
+
+  /* ---------- totals & stamp ---------- */
+  .totals-wrap { display: flex; justify-content: flex-end; margin-top: 18px; break-inside: avoid; }
+  .totals { width: 330px; position: relative; }
+  .totals .row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 6px 2px; font-size: 10.5pt; color: var(--muted);
+  }
+  .totals .row span:last-child { font-weight: 700; color: var(--ink); }
+  .totals .grand {
+    background: var(--ink); border-radius: 3px;
+    padding: 13px 16px; margin-top: 8px;
+    font-size: 11pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #ffffff;
+  }
+  .totals .grand span { color: #ffffff; }
+  .totals .grand span:last-child { color: #ffffff; font-size: 15pt; font-weight: 800; letter-spacing: 0.2px; }
   .stamp {
-    position: absolute; left: -122px; top: 26px; transform: rotate(-8deg);
-    border: 3px solid #e0112e; color: #e0112e; background: #ffffff;
-    font-weight: 800; letter-spacing: 3px; font-size: 15pt;
-    padding: 5px 14px; border-radius: 4px; opacity: 0.92;
+    position: absolute; left: -122px; top: 30px;
+    width: 98px; height: 98px; border-radius: 50%;
+    border: 2.5px solid var(--red); color: var(--red);
+    transform: rotate(-12deg); opacity: 0.92;
+    display: flex; align-items: center; justify-content: center;
   }
-  .totals .row { display: flex; justify-content: space-between; padding: 5px 2px; font-size: 10pt; }
-  .totals .row span:last-child { font-weight: 600; }
-  .totals .row.grand {
-    border-top: 2px solid #e0112e; background: #f6d5db;
-    font-weight: 800; color: #8f0e22; font-size: 14pt; padding: 10px 12px;
+  .stamp i {
+    font-style: normal; width: 80px; height: 80px; border-radius: 50%;
+    border: 1px solid var(--red);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-weight: 800; font-size: 13pt; letter-spacing: 2.5px; line-height: 1.25; padding: 6px;
   }
-  .note-box {
-    background: #fdecef; border-left: 5px solid #e0112e;
-    padding: 12px 16px; margin: 14px 0 6px 0; font-size: 9.5pt;
+
+  /* ---------- payment & notes ---------- */
+  .pay {
+    margin-top: 24px; background: var(--tint);
+    border: 1px solid var(--line); border-left: 3px solid var(--red);
+    padding: 14px 16px; break-inside: avoid;
   }
-  .note-box b { color: #8f0e22; }
-  .small { font-size: 9pt; color: #6e4a50; }
-  .footnote { font-size: 8.5pt; color: #8a6a6f; border-top: 1px solid #ead3d7; padding-top: 8px; margin-top: 16px; }
+  .pay .pk {
+    font-size: 8pt; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+  }
+  .pay p { font-size: 10pt; line-height: 1.6; margin: 0; }
+  .note { margin-top: 14px; font-size: 9.5pt; color: var(--muted); line-height: 1.65; }
+  .footnote {
+    font-size: 8.5pt; line-height: 1.55; color: var(--faint);
+    border-top: 1px solid var(--line); padding-top: 10px; margin-top: 18px;
+  }
   .avoid-break { break-inside: avoid; }
 </style>
 </head>
 <body>
 
-<div class="band">
-  <div class="company">{{company.name}}</div>
-  <h1>INVOICE</h1>
-  <div class="invno">Number<b>{{invoice.number}}</b></div>
-  <div class="meta">
-    <div>Issue date<b>{{invoice.date}}</b></div>
-    <div>Due date<b>{{invoice.due_date}}</b></div>
-    <div>Currency<b>{{invoice.currency}}</b></div>
-    <div>Reference<b>{{invoice.reference}}</b></div>
+<div class="header">
+  <div class="brand"><span class="mark"></span><span class="bname">{{company.name}}</span></div>
+  <div class="head-right">
+    <div class="kind">INVOICE</div>
+    <div class="no">{{invoice.number}}</div>
+    <div class="no-lbl">Invoice number</div>
   </div>
+</div>
+
+<div class="meta">
+  <div><span class="mk">Issue date</span><span class="mv">{{invoice.date}}</span></div>
+  <div><span class="mk">Due date</span><span class="mv due">{{invoice.due_date}}</span></div>
+  <div><span class="mk">Currency</span><span class="mv">{{invoice.currency}}</span></div>
+  <div><span class="mk">Reference</span><span class="mv">{{invoice.reference}}</span></div>
 </div>
 
 <div class="parties">
@@ -113,24 +178,27 @@
   </div>
 </div>
 
-<h2>Invoice Details</h2>
+<div class="sec">Invoice Details</div>
 <table class="data avoid-break">
-  <tr><th style="width:6%">No</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr>
-  {{#each items}}<tr><td>{{@index}}</td><td>{{description}}</td><td>{{qty}}</td><td>{{price}}</td><td>{{amount}}</td></tr>{{/each}}
+  <thead><tr><th>No</th><th>Description</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr></thead>
+  <tbody>{{#each items}}<tr><td>{{@index}}</td><td>{{description}}</td><td>{{qty}}</td><td>{{price}}</td><td>{{amount}}</td></tr>{{/each}}</tbody>
 </table>
 
-<div class="totals avoid-break">
-  <div class="row"><span>Subtotal</span><span>{{invoice.subtotal}}</span></div>
-  <div class="row"><span>{{invoice.tax_label}}</span><span>{{invoice.tax_amount}}</span></div>
-  <div class="row grand"><span>Total Due</span><span>{{invoice.total}}</span></div>
-  <div class="stamp">{{invoice.status}}</div>
+<div class="totals-wrap">
+  <div class="totals">
+    <div class="row"><span>Subtotal</span><span>{{invoice.subtotal}}</span></div>
+    <div class="row"><span>{{invoice.tax_label}}</span><span>{{invoice.tax_amount}}</span></div>
+    <div class="row grand"><span>Total Due</span><span>{{invoice.total}}</span></div>
+    <div class="stamp"><i>{{invoice.status}}</i></div>
+  </div>
 </div>
 
-<div class="note-box avoid-break">
-  <b>Payment:</b> {{invoice.payment_note}}
+<div class="pay avoid-break">
+  <div class="pk">Payment Instructions</div>
+  <p>{{invoice.payment_note}}</p>
 </div>
 
-<p class="small">{{invoice.note}}</p>
+<p class="note">{{invoice.note}}</p>
 
 <div class="footnote">{{footnote}}</div>
 

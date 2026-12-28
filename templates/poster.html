@@ -5,7 +5,13 @@
 <title>{{event.title}} — {{event.date}}</title>
 <!-- blood-pdf:paper 297mm 420mm -->
 <style>
-  @page { size: A3; margin: 10mm; }
+  :root {
+    --red-bright: #e0112e;
+    --pink: #ffb3bc;
+    --pink-soft: #f3c6cc;
+    --line: rgba(255, 255, 255, 0.28);
+  }
+  @page { size: A3; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     font-family: "Helvetica Neue", Arial, sans-serif;
@@ -13,76 +19,99 @@
   }
   .poster {
     position: relative;
-    background: #8f0e22;
-    height: 398mm;
-    padding: 18mm;
-    border-bottom: 5mm solid #e0112e;
+    overflow: hidden;
+    width: 297mm;
+    height: 418mm;
+    padding: 20mm 22mm 16mm 22mm;
+    background: linear-gradient(155deg, #9b1029 0%, #7a0c1f 48%, #4a0813 100%);
     display: flex;
     flex-direction: column;
   }
+
+  /* ---------- top ---------- */
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--line); padding-bottom: 7mm;
+  }
   .eyebrow {
-    font-size: 13pt; font-weight: 800; letter-spacing: 4px;
-    text-transform: uppercase; color: #ffb3bc; margin-bottom: 10mm;
+    font-size: 12pt; font-weight: 800; letter-spacing: 4.5px;
+    text-transform: uppercase; color: var(--pink);
   }
+  .top .mark { width: 12px; height: 12px; background: var(--red-bright); }
+
+  /* ---------- title ---------- */
   h1 {
-    font-size: 66pt; font-weight: 800; line-height: 1.02;
-    text-transform: uppercase; margin-bottom: 8mm;
+    font-size: 88pt; font-weight: 800; color: #ffffff;
+    line-height: 0.98; letter-spacing: -1px;
+    text-transform: uppercase; margin-top: 15mm;
+    max-width: 255mm;
   }
-  .tagline { font-size: 17pt; color: #f3c6cc; line-height: 1.4; margin-bottom: 14mm; }
-  .info-row { display: flex; margin-bottom: 16mm; }
-  .info-card {
-    flex: 1; background: #701222;
-    padding: 10mm 8mm; margin-right: 6mm;
+  .bar { width: 34mm; height: 5px; background: var(--red-bright); margin: 11mm 0 9mm 0; }
+  .tagline { font-size: 19pt; color: var(--pink-soft); line-height: 1.5; max-width: 195mm; }
+
+  /* ---------- info rows ---------- */
+  .info { margin-top: 15mm; border-top: 1px solid var(--line); }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 6.5mm 0; border-bottom: 1px solid var(--line);
   }
-  .info-card:last-child { margin-right: 0; }
-  .info-card .k {
-    font-size: 9pt; font-weight: 800; letter-spacing: 2.5px;
-    text-transform: uppercase; color: #ffb3bc; margin-bottom: 4mm;
+  .info-row .k {
+    font-size: 10pt; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--pink);
   }
-  .info-card .v { font-size: 16pt; font-weight: 800; color: #ffffff; line-height: 1.3; }
+  .info-row .v { font-size: 20pt; font-weight: 800; color: #ffffff; text-align: right; line-height: 1.3; }
+
+  /* ---------- speakers ---------- */
   .speakers-h {
-    font-size: 11pt; font-weight: 800; letter-spacing: 3px;
-    text-transform: uppercase; color: #ffb3bc; margin-bottom: 7mm;
+    font-size: 10pt; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--pink); margin-top: 15mm;
   }
   .speaker {
-    border-left: 4px solid #e0112e;
-    padding-left: 6mm; margin-bottom: 8mm;
+    display: flex; align-items: baseline; gap: 8mm;
+    padding: 6mm 0; border-bottom: 1px solid var(--line);
   }
-  .speaker .nm { font-size: 21pt; font-weight: 800; }
-  .speaker .rl { font-size: 12pt; color: #d8a7ae; margin-top: 2mm; }
-  .poster-art {
-    position: absolute; right: 0; bottom: 14mm; width: 115mm; opacity: 0.22;
-  }
+  .speaker .sp-no { flex: none; width: 12mm; font-size: 13pt; font-weight: 800; color: #ff5c74; }
+  .speaker .nm { font-size: 24pt; font-weight: 800; color: #ffffff; line-height: 1.15; }
+  .speaker .rl { font-size: 12.5pt; color: #e8bfc4; margin-top: 1.5mm; line-height: 1.45; }
+
+  /* ---------- watermark & footer ---------- */
   .poster .watermark {
-    position: absolute; right: 8mm; bottom: 30mm; line-height: 1;
-    font-size: 110pt; font-weight: 800; color: #ffffff; opacity: 0.10;
+    position: absolute; right: 4mm; bottom: 26mm; line-height: 1;
+    font-size: 148pt; font-weight: 800; letter-spacing: 2px;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.30);
   }
   .foot {
-    margin-top: auto;
-    border-top: 1px solid #6e1220;
-    padding-top: 7mm;
-    font-size: 12pt; color: #d8a7ae;
+    margin-top: auto; position: relative;
+    border-top: 1px solid var(--line); padding-top: 7mm;
+    display: flex; justify-content: space-between; align-items: center;
   }
+  .foot .contact { font-size: 13.5pt; font-weight: 700; color: #ffe3e7; letter-spacing: 0.3px; }
+  .foot .mark { flex: none; width: 12px; height: 12px; background: var(--red-bright); margin-left: 8mm; }
 </style>
 </head>
 <body>
 <div class="poster">
-  <div class="eyebrow">{{event.eyebrow}}</div>
+  <div class="top">
+    <div class="eyebrow">{{event.eyebrow}}</div>
+    <span class="mark"></span>
+  </div>
+
   <h1>{{event.title}}</h1>
+  <div class="bar"></div>
   <p class="tagline">{{event.tagline}}</p>
 
-  <div class="info-row">
-    <div class="info-card"><div class="k">Date</div><div class="v">{{event.date}}</div></div>
-    <div class="info-card"><div class="k">Time</div><div class="v">{{event.time}}</div></div>
-    <div class="info-card"><div class="k">Venue</div><div class="v">{{event.venue}}</div></div>
+  <div class="info">
+    <div class="info-row"><span class="k">Date</span><span class="v">{{event.date}}</span></div>
+    <div class="info-row"><span class="k">Time</span><span class="v">{{event.time}}</span></div>
+    <div class="info-row"><span class="k">Venue</span><span class="v">{{event.venue}}</span></div>
   </div>
 
   <div class="speakers-h">Speakers</div>
-  {{#each speakers}}<div class="speaker"><div class="nm">{{name}}</div><div class="rl">{{role}}</div></div>{{/each}}
+  {{#each speakers}}<div class="speaker"><span class="sp-no">{{@index}}</span><span><span class="nm">{{name}}</span><div class="rl">{{role}}</div></span></div>{{/each}}
 
   <div class="watermark">{{event.watermark}}</div>
-  <img class="poster-art" src="assets/cover-art.svg" alt="">
-  <div class="foot">{{event.contact}}</div>
+  <div class="foot"><span class="contact">{{event.contact}}</span><span class="mark"></span></div>
 </div>
 </body>
 </html>

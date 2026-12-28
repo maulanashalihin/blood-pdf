@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.0 — 2026-12-28
+
+- Full visual redesign of all six templates around an editorial
+  ink-and-blood system: warm-black ink and hairline rules carry the pages,
+  blood red is reserved as accent, and each document class follows its own
+  genre conventions — annual-report tables with ink-dark grand-total rows
+  (laporan), a fintech-style invoice with circular status stamp and dark
+  total panel, law-firm letter typography with signature line (surat),
+  keynote slides with one hero statistic per slide and a gradient title
+  slide with arc cover art, a framed book cover with centered pull-quotes
+  (buku), and a Swiss-style A3 poster with ruled info rows and an outline
+  watermark (poster)
+- Slides: decorative progress rings removed (they duplicated the hero
+  stat); example data cleaned accordingly (`ring_dash`/`ring_value` dropped)
+- Print-craft fixes: book pull-quotes no longer spill onto a blank page,
+  invoice grand-total contrast fixed, example PDFs and product gallery
+  re-rendered from the new templates
+
 ## 0.4.0 — 2026-12-28
 
 - Visual component vocabulary across templates: KPI sparklines (laporan),
