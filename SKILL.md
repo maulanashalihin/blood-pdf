@@ -14,13 +14,20 @@ document they want.
 
 You execute setup yourself, non-interactively, and report the result.
 
-1. Download a release tarball and its checksum, and verify before extracting:
+1. Check first — do not reinstall a healthy toolchain. If `blood-pdf` is
+   on PATH, `blood-pdf version` shows the version pinned in this guide,
+   and `blood-pdf doctor` passes, the toolchain is already installed: skip
+   the download/install below. Only confirm the skill is registered for
+   your agent (the skills directories in step 2); if yours is missing,
+   run the installer from step 2 anyway — its fast path registers the
+   skill without reinstalling anything. Otherwise, download a release
+   tarball and its checksum, and verify before extracting:
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.4
-   curl -fsSL -O $REL/blood-pdf-0.6.4.tar.gz -O $REL/blood-pdf-0.6.4.tar.gz.sha256
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.5
+   curl -fsSL -O $REL/blood-pdf-0.6.5.tar.gz -O $REL/blood-pdf-0.6.5.tar.gz.sha256
    # verify: recomputed sha256 must equal the first field of the .sha256 file;
    # on mismatch STOP and report — never install unverified bytes.
-   tar -xzf blood-pdf-0.6.4.tar.gz
+   tar -xzf blood-pdf-0.6.5.tar.gz
    ```
    (A pre-existing checkout of the repo is equivalent — use its `install.sh`.)
 2. Run the installer from the extracted directory: `./install.sh`.
@@ -34,7 +41,10 @@ You execute setup yourself, non-interactively, and report the result.
    `~/.agents/skills` — only where that agent's config directory already
    exists), assembling `SKILL.md` + `references/` + `gallery/` +
    `examples/INDEX.md` there so future sessions load the skill
-   automatically. It is idempotent and safe to re-run. Never
+   automatically. The installer is idempotent, and a healthy same-version
+   install takes its fast path (no download, no reinstall — skill
+   registration, PATH, and doctor still run); pass `--force` only when
+   the user asks for a reinstall or repair. It is safe to re-run. Never
    invent your own download/install commands outside this script; for
    platforms without a prebuilt engine, pass `BLOOD_BROWSER_BIN=/path` or
    `BLOOD_BROWSER_URL=… BLOOD_BROWSER_SHA256=…`.

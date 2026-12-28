@@ -39,7 +39,7 @@ terminal agent):
 
 ```
 Set up blood-pdf on this machine.
-https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.4/SKILL.md
+https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.5/SKILL.md
 Follow its Setup section and report back only when `blood-pdf doctor` passes.
 ```
 
@@ -66,7 +66,7 @@ manual and plugin installs:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.4.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.5.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into

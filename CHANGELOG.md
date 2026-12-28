@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.5 — 2026-12-28
+
+- **No reinstall when already installed:** `install.sh` fast-paths a
+  healthy same-version install — no tarball/engine download, no payload
+  copy — while still ensuring skill registration, PATH, and the doctor
+  check. `--force` reinstalls anyway. The `SKILL.md` Setup now starts
+  with the same check (`blood-pdf version` + `blood-pdf doctor`) before
+  downloading anything, so re-running the setup prompt on a set-up
+  machine is a no-op apart from skill registration.
+
 ## 0.6.4 — 2026-12-28
 
 - **Setup now registers the skill:** the agent setup prompt (and any

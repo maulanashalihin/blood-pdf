@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # blood-pdf installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.4/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.5/install.sh | sh
 #
 # or, from a checkout / extracted release tarball:
 #
@@ -19,15 +19,19 @@
 #      ${CODEX_HOME:-~/.codex}/skills, ~/.agents/skills) whose agent config
 #      already exists on this machine, so future agent sessions load it
 #      automatically.
-#   3. Runs `blood-pdf doctor` as a smoke test.
+#   3. Runs `blood-pdf doctor` as a smoke test. If the same version is
+#      already installed and healthy, steps 1-2 are skipped (no download,
+#      no reinstall) — skill registration, PATH, and doctor still run.
+#      Pass --force to reinstall anyway.
 #
 # Options:
 #   --add-path     append ~/.local/bin to your shell rc if it is missing from PATH
+#   --force        reinstall even when the same version is already installed
 #   --uninstall    remove blood-pdf + its data (blood-browser is kept)
 #   -h, --help     show this help
 #
 # Environment overrides:
-#   BLOOD_PDF_VERSION       release version to install (default 0.6.4)
+#   BLOOD_PDF_VERSION       release version to install (default 0.6.5)
 #   BLOOD_PDF_RELEASE_BASE  base URL of release assets
 #                           (default: github releases of maulanashalihin/blood-pdf)
 #   BLOOD_BROWSER_BIN       path to an existing blood-browser binary to install from
@@ -36,7 +40,7 @@
 #                           a built-in pin exists for supported platforms)
 set -euo pipefail
 
-VERSION="${BLOOD_PDF_VERSION:-0.6.4}"
+VERSION="${BLOOD_PDF_VERSION:-0.6.5}"
 ENGINE_PINNED="0.1.12"
 ENGINE_RELEASE_BASE="https://github.com/context-dot-dev/blood-browser/releases/download/v${ENGINE_PINNED}"
 RELEASE_BASE="${BLOOD_PDF_RELEASE_BASE:-https://github.com/maulanashalihin/blood-pdf/releases/download/v${VERSION}}"
@@ -51,12 +55,14 @@ SHA256_BLOOD_BROWSER_WINDOWS_X64="b83a2c8b4466dac694748d11e6264b6a1f3d762da2c106
 
 ADD_PATH=0
 UNINSTALL=0
+FORCE=0
 for arg in "$@"; do
   case "$arg" in
     --add-path) ADD_PATH=1 ;;
+    --force) FORCE=1 ;;
     --uninstall) UNINSTALL=1 ;;
     -h|--help)
-      sed -n '2,33p' "${BASH_SOURCE[0]:-}" 2>/dev/null | sed 's/^# \{0,1\}//'
+      sed -n '2,40p' "${BASH_SOURCE[0]:-}" 2>/dev/null | sed 's/^# \{0,1\}//'
       exit 0 ;;
     *) echo "error: unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
@@ -120,6 +126,28 @@ register_skill() { # skills_root — assemble the plugin bundle layout from $SHA
   ok "skill registered for your agent at $dest"
 }
 
+ensure_path() {
+  case ":$PATH:" in
+    *":$BIN_DIR:"*) : ;;
+    *)
+      warn "$BIN_DIR is not on PATH"
+      case "${SHELL:-}" in
+        *zsh) RC_LINE="export PATH=\"$BIN_DIR:\$PATH\""; RC_FILE="$HOME/.zshrc" ;;
+        *bash) RC_LINE="export PATH=\"$BIN_DIR:\$PATH\""; RC_FILE="$HOME/.bashrc" ;;
+        *) RC_LINE="export PATH=\"$BIN_DIR:\$PATH\""; RC_FILE="" ;;
+      esac
+      if [ "$ADD_PATH" = 1 ] && [ -n "$RC_FILE" ]; then
+        touch "$RC_FILE"
+        grep -Fqx "$RC_LINE" "$RC_FILE" 2>/dev/null || echo "$RC_LINE" >> "$RC_FILE"
+        ok "$RC_LINE added to $RC_FILE (open a new terminal to load it)"
+      else
+        echo "  add this to your shell rc (or re-run with --add-path):"
+        echo "    $RC_LINE"
+      fi
+      ;;
+  esac
+}
+
 # --- uninstall -------------------------------------------------------------
 if [ "$UNINSTALL" = 1 ]; then
   step "Removing blood-pdf"
@@ -133,6 +161,39 @@ if [ "$UNINSTALL" = 1 ]; then
   fi
   ok "blood-pdf removed from $BIN_DIR and $SHARE_DIR (blood-browser was kept)"
   exit 0
+fi
+
+# --- already installed? fast path --------------------------------------------
+# Same version + healthy doctor = nothing to (re)install. Still ensure the
+# skill is registered for detected agents and PATH is sane, then exit.
+if [ "$FORCE" != 1 ] && [ -x "$BIN_DIR/blood-pdf" ] && [ -f "$SHARE_DIR/SKILL.md" ] && [ -d "$SHARE_DIR/templates" ]; then
+  INSTALLED_VERSION="$("$BIN_DIR/blood-pdf" version 2>/dev/null | awk '{print $2}')"
+  if [ "$INSTALLED_VERSION" = "$VERSION" ]; then
+    step "blood-pdf ${VERSION} is already installed — skipping download and reinstall"
+    if [ -f "$BIN_DIR/blood-browser" ]; then
+      export BLOOD_BROWSER_BIN="$BIN_DIR/blood-browser"
+    elif [ -f "$BIN_DIR/blood-browser.exe" ]; then
+      export BLOOD_BROWSER_BIN="$BIN_DIR/blood-browser.exe"
+    else
+      unset BLOOD_BROWSER_BIN
+    fi
+    if "$BIN_DIR/blood-pdf" doctor; then
+      skill_roots="$(skill_dirs)"
+      if [ -n "$skill_roots" ]; then
+        printf '%s\n' "$skill_roots" | while IFS= read -r root; do
+          if [ -f "$root/blood-pdf/SKILL.md" ] && cmp -s "$SHARE_DIR/SKILL.md" "$root/blood-pdf/SKILL.md"; then
+            ok "skill already registered at $root/blood-pdf"
+          else
+            register_skill "$root"
+          fi
+        done
+      fi
+      ensure_path
+      ok "toolchain already installed (${VERSION}) at $BIN_DIR/blood-pdf and $SHARE_DIR — nothing to do (use --force to reinstall)"
+      exit 0
+    fi
+    warn "existing installation failed the doctor check — reinstalling"
+  fi
 fi
 
 # --- locate payload (checkout, extracted tarball, or download) -------------
@@ -248,25 +309,7 @@ else
 fi
 
 # --- 3. PATH ----------------------------------------------------------------
-case ":$PATH:" in
-  *":$BIN_DIR:"*) : ;;
-  *)
-    warn "$BIN_DIR is not on PATH"
-    case "${SHELL:-}" in
-      *zsh) RC_LINE="export PATH=\"$BIN_DIR:\$PATH\""; RC_FILE="$HOME/.zshrc" ;;
-      *bash) RC_LINE="export PATH=\"$BIN_DIR:\$PATH\""; RC_FILE="$HOME/.bashrc" ;;
-      *) RC_LINE="export PATH=\"$BIN_DIR:\$PATH\""; RC_FILE="" ;;
-    esac
-    if [ "$ADD_PATH" = 1 ] && [ -n "$RC_FILE" ]; then
-      touch "$RC_FILE"
-      grep -Fqx "$RC_LINE" "$RC_FILE" 2>/dev/null || echo "$RC_LINE" >> "$RC_FILE"
-      ok "$RC_LINE added to $RC_FILE (open a new terminal to load it)"
-    else
-      echo "  add this to your shell rc (or re-run with --add-path):"
-      echo "    $RC_LINE"
-    fi
-    ;;
-esac
+ensure_path
 
 # --- 4. smoke test ------------------------------------------------------------
 step "Smoke test"
