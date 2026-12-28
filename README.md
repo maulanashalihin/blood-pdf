@@ -31,11 +31,10 @@ design system. Open [`gallery/overview.png`](gallery/overview.png) or
 
 ## Installation
 
-Requirements: Python ≥3.9 (standard library only) on macOS, Linux, or
-Windows (PowerShell setup installs `blood-pdf.cmd`/`.ps1` launchers, so
-`blood-pdf` runs in a native Windows terminal). There is no installer
-script to trust or run: the prompt below
-points your agent at `SKILL.md`, whose Setup section downloads and
+Requirements: none at runtime — native binaries for macOS (Apple
+Silicon), Linux (x64/arm64), and Windows (x64), plus plain-text templates
+and JSON data. There is no installer script to trust or run: the prompt
+below points your agent at `SKILL.md`, whose Setup section downloads and
 checksum-verifies everything with your shell's native commands (bash or
 PowerShell).
 
@@ -44,7 +43,7 @@ terminal agent):
 
 ```
 Set up blood-pdf on this machine.
-https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.7/SKILL.md
+https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.6.8/SKILL.md
 Follow its Setup section and report back only when `blood-pdf doctor` passes.
 ```
 
@@ -52,12 +51,12 @@ The prompt stays short on purpose: the Setup section in `SKILL.md` is the
 single source of truth — check-first (no reinstall of a healthy toolchain),
 verified downloads, install, skill registration, and the doctor check.
 
-For developers working from a checkout on macOS/Linux, the same steps are
-also packaged as one optional script:
+For developers working from a checkout, build the CLI from source with
+the [Blood toolchain](https://github.com/anomalyco/blood) (0.0.25):
 
 ```bash
-./install.sh      # install CLI, templates, examples, gallery, references + engine
-blood-pdf doctor  # verify any time
+blood build --release -o blood-pdf   # native binary (blood-pdf.exe on Windows)
+./blood-pdf doctor                   # verify any time
 ```
 
 ### As an agent skill (Claude plugin / zip)
@@ -71,7 +70,7 @@ manual and plugin installs:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.7.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.6.8.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into
@@ -213,6 +212,9 @@ identically everywhere. The README banner is drawn with
 - Fonts follow the system stacks (`Helvetica Neue, Arial, sans-serif` and
   `Georgia, "Times New Roman", serif`).
 - PDF/A and tagged PDF are engine roadmap items, not v1 promises.
+- Prebuilt binaries exist for macOS arm64, Linux x64/arm64, and Windows
+  x64 only. On other platforms, build `blood-pdf` from source with the
+  Blood toolchain and supply the engine via `BLOOD_BROWSER_BIN`.
 
 ## Roadmap
 

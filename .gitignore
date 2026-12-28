@@ -6,5 +6,7 @@ node_modules/
 .DS_Store
 /prototype/blood-writer
 dist/
+/blood-pdf
+/blood-pdf.exe
 
 .playwright-cli/

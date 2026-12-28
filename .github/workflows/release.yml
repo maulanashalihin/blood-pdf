@@ -1,0 +1,129 @@
+name: Release binaries
+
+# Builds per-platform blood-pdf tarballs on native runners and attaches
+# them (with SHA-256) to the GitHub release for the tag. The macOS
+# tarball + skill zip are built locally by scripts/package-release.sh
+# and uploaded by the maintainer (macOS runners queue too long here).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  linux-x64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install blood toolchain 0.0.25
+        run: |
+          asset=blood-0.0.25-linux-x86_64.tar.gz
+          rel=https://github.com/anomalyco/blood/releases/download/v0.0.25
+          curl -fsSL -o "$RUNNER_TEMP/$asset" "$rel/$asset"
+          curl -fsSL -o "$RUNNER_TEMP/SHA256SUMS.txt" "$rel/SHA256SUMS.txt"
+          want="$(grep " $asset\$" "$RUNNER_TEMP/SHA256SUMS.txt" | awk '{print $1}')"
+          got="$(sha256sum "$RUNNER_TEMP/$asset" | awk '{print $1}')"
+          [ "$got" = "$want" ] || { echo "blood compiler checksum mismatch"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blood"
+          tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/blood"
+          bindir="$(find "$RUNNER_TEMP/blood" -name blood -type f -exec dirname {} \; | head -1)"
+          echo "$bindir" >> "$GITHUB_PATH"
+          blood version
+      - name: build, package, upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          pkg="blood-pdf-${ver}-linux-x64"
+          stage="$RUNNER_TEMP/stage/$pkg"
+          mkdir -p "$stage"
+          blood build --release -o "$stage/blood-pdf" blood_pdf.main
+          cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md VERSION "$stage/"
+          [ -d video ] && cp -R video "$stage/" || true
+          mkdir -p dist
+          tar -czf "dist/${pkg}.tar.gz" -C "$RUNNER_TEMP/stage" "$pkg"
+          (cd dist && sha256sum "${pkg}.tar.gz" > "${pkg}.tar.gz.sha256")
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "blood-pdf $GITHUB_REF_NAME" --target "$GITHUB_SHA" || true
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+
+  linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: install blood toolchain 0.0.25
+        run: |
+          asset=blood-0.0.25-linux-arm64.tar.gz
+          rel=https://github.com/anomalyco/blood/releases/download/v0.0.25
+          curl -fsSL -o "$RUNNER_TEMP/$asset" "$rel/$asset"
+          curl -fsSL -o "$RUNNER_TEMP/SHA256SUMS.txt" "$rel/SHA256SUMS.txt"
+          want="$(grep " $asset\$" "$RUNNER_TEMP/SHA256SUMS.txt" | awk '{print $1}')"
+          got="$(sha256sum "$RUNNER_TEMP/$asset" | awk '{print $1}')"
+          [ "$got" = "$want" ] || { echo "blood compiler checksum mismatch"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blood"
+          tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/blood"
+          bindir="$(find "$RUNNER_TEMP/blood" -name blood -type f -exec dirname {} \; | head -1)"
+          echo "$bindir" >> "$GITHUB_PATH"
+          blood version
+      - name: build, package, upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          pkg="blood-pdf-${ver}-linux-arm64"
+          stage="$RUNNER_TEMP/stage/$pkg"
+          mkdir -p "$stage"
+          blood build --release -o "$stage/blood-pdf" blood_pdf.main
+          cp -R templates examples gallery references brand SKILL.md README.md LICENSE CHANGELOG.md VERSION "$stage/"
+          [ -d video ] && cp -R video "$stage/" || true
+          mkdir -p dist
+          tar -czf "dist/${pkg}.tar.gz" -C "$RUNNER_TEMP/stage" "$pkg"
+          (cd dist && sha256sum "${pkg}.tar.gz" > "${pkg}.tar.gz.sha256")
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "blood-pdf $GITHUB_REF_NAME" --target "$GITHUB_SHA" || true
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install blood toolchain 0.0.25
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $asset = 'blood-0.0.25-windows-x86_64.zip'
+          $rel = 'https://github.com/anomalyco/blood/releases/download/v0.0.25'
+          Invoke-WebRequest "$rel/$asset" -OutFile "$env:RUNNER_TEMP\$asset"
+          Invoke-WebRequest "$rel/SHA256SUMS.txt" -OutFile "$env:RUNNER_TEMP\SHA256SUMS.txt"
+          $line = Get-Content "$env:RUNNER_TEMP\SHA256SUMS.txt" | Where-Object { $_ -match [regex]::Escape($asset) } | Select-Object -First 1
+          $want = ($line -split '\s+')[0]
+          $got = (Get-FileHash "$env:RUNNER_TEMP\$asset" -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "blood compiler checksum mismatch: $got" }
+          Expand-Archive "$env:RUNNER_TEMP\$asset" -DestinationPath "$env:RUNNER_TEMP\blood" -Force
+          $bindir = (Get-ChildItem "$env:RUNNER_TEMP\blood" -Recurse -Filter 'blood.exe' -File | Select-Object -First 1).DirectoryName
+          $bindir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding ascii
+          blood version
+      - name: build, package, upload
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ver = $env:GITHUB_REF_NAME -replace '^v', ''
+          $pkg = "blood-pdf-$ver-windows-x64"
+          $stageRoot = Join-Path $env:RUNNER_TEMP 'stage'
+          $stage = Join-Path $stageRoot $pkg
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          blood build --release -o (Join-Path $stage 'blood-pdf.exe') blood_pdf.main
+          if ($LASTEXITCODE -ne 0) { throw "blood build failed: $LASTEXITCODE" }
+          foreach ($d in 'templates','examples','gallery','references','brand') { Copy-Item $d (Join-Path $stage $d) -Recurse }
+          foreach ($f in 'SKILL.md','README.md','LICENSE','CHANGELOG.md','VERSION') { Copy-Item $f (Join-Path $stage $f) }
+          if (Test-Path video) { Copy-Item video (Join-Path $stage 'video') -Recurse }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          tar -czf "dist\$pkg.tar.gz" -C $stageRoot $pkg
+          $hash = (Get-FileHash "dist\$pkg.tar.gz" -Algorithm SHA256).Hash.ToLower()
+          Set-Content "dist\$pkg.tar.gz.sha256" "$hash  $pkg.tar.gz"
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -ne 0) { gh release create $env:GITHUB_REF_NAME --title "blood-pdf $env:GITHUB_REF_NAME" --target $env:GITHUB_SHA }
+          gh release upload $env:GITHUB_REF_NAME dist/* --clobber
+          if ($LASTEXITCODE -ne 0) { throw "release upload failed: $LASTEXITCODE" }

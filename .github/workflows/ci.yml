@@ -6,42 +6,77 @@ on:
 
 jobs:
   test:
-    name: unittest (${{ matrix.os }})
+    name: blood test + build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         # macOS runners dropped: they queue for a very long time on this
-        # repo. Ubuntu covers the test suite; Windows has its own job.
+        # repo. Ubuntu covers the suite; Windows has its own job below.
         os: [ubuntu-latest]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      # Unit + stub-engine integration tests always run.
-      # The real-engine smoke render runs automatically when a
-      # blood-browser binary is present on the runner (skipped otherwise).
-      - name: run tests
-        run: python -m unittest discover -s tests -v
-      - name: installer smoke (checkout + standalone modes, stub engine)
-        run: bash tests/install_smoke.sh
-      - name: report engine presence
+      - name: install blood toolchain 0.0.25
         run: |
-          if command -v blood-browser >/dev/null 2>&1; then
-            blood-browser version
-          else
-            echo "blood-browser tidak ada di runner ini; smoke render engine asli dilewati"
-          fi
+          asset=blood-0.0.25-linux-x86_64.tar.gz
+          rel=https://github.com/anomalyco/blood/releases/download/v0.0.25
+          curl -fsSL -o "$RUNNER_TEMP/$asset" "$rel/$asset"
+          curl -fsSL -o "$RUNNER_TEMP/SHA256SUMS.txt" "$rel/SHA256SUMS.txt"
+          want="$(grep " $asset\$" "$RUNNER_TEMP/SHA256SUMS.txt" | awk '{print $1}')"
+          got="$(sha256sum "$RUNNER_TEMP/$asset" | awk '{print $1}')"
+          [ "$got" = "$want" ] || { echo "blood compiler checksum mismatch"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blood"
+          tar -xzf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/blood"
+          bindir="$(find "$RUNNER_TEMP/blood" -name blood -type f -exec dirname {} \; | head -1)"
+          echo "$bindir" >> "$GITHUB_PATH"
+          blood version
+      - name: blood test
+        run: blood test
+      - name: download pinned engine and verify sha256
+        run: |
+          asset=blood-browser-linux-x64.gz
+          pin=8671c280575f8b568869f02c2dc51c84338bcbe4a8cd6ff359641ea9d3a6fd2c
+          curl -fsSL -o "$RUNNER_TEMP/$asset" \
+            "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/$asset"
+          echo "$pin  $RUNNER_TEMP/$asset" | sha256sum -c -
+          gunzip -c "$RUNNER_TEMP/$asset" > "$RUNNER_TEMP/blood-browser"
+          chmod +x "$RUNNER_TEMP/blood-browser"
+          "$RUNNER_TEMP/blood-browser" version
+      - name: build and smoke render (real Linux engine)
+        env:
+          BLOOD_BROWSER_BIN: ${{ runner.temp }}/blood-browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          blood build --release -o "$RUNNER_TEMP/bin/blood-pdf" blood_pdf.main
+          BIN="$RUNNER_TEMP/bin/blood-pdf"
+          "$BIN" version
+          "$BIN" templates
+          for t in invoice laporan slides buku; do
+            "$BIN" render "$t" --data "examples/$t.json" -o "$RUNNER_TEMP/$t.pdf"
+            head -c 4 "$RUNNER_TEMP/$t.pdf" | grep -q '%PDF' || { echo "$t: not a PDF"; exit 1; }
+          done
+          "$BIN" doctor
 
   windows-smoke:
-    name: windows terminal smoke
+    name: windows build + terminal smoke
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      # Same engine pin as SKILL.md / install.sh.
+      - name: install blood toolchain 0.0.25
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $asset = 'blood-0.0.25-windows-x86_64.zip'
+          $rel = 'https://github.com/anomalyco/blood/releases/download/v0.0.25'
+          Invoke-WebRequest "$rel/$asset" -OutFile "$env:RUNNER_TEMP\$asset"
+          Invoke-WebRequest "$rel/SHA256SUMS.txt" -OutFile "$env:RUNNER_TEMP\SHA256SUMS.txt"
+          $line = Get-Content "$env:RUNNER_TEMP\SHA256SUMS.txt" | Where-Object { $_ -match [regex]::Escape($asset) } | Select-Object -First 1
+          $want = ($line -split '\s+')[0]
+          $got = (Get-FileHash "$env:RUNNER_TEMP\$asset" -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "blood compiler checksum mismatch: $got" }
+          Expand-Archive "$env:RUNNER_TEMP\$asset" -DestinationPath "$env:RUNNER_TEMP\blood" -Force
+          $bindir = (Get-ChildItem "$env:RUNNER_TEMP\blood" -Recurse -Filter 'blood.exe' -File | Select-Object -First 1).DirectoryName
+          $bindir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding ascii
+          blood version
       - name: download pinned engine and verify sha256
         shell: pwsh
         run: |
@@ -53,29 +88,19 @@ jobs:
           $got = (Get-FileHash $engine -Algorithm SHA256).Hash.ToLower()
           if ($got -ne $pin) { throw "engine checksum mismatch: $got" }
           & $engine version
-      # Installed layout, as the SKILL.md PowerShell setup creates it:
-      # extensionless CLI script plus .cmd/.ps1 launchers in one bin dir.
-      - name: assemble installed layout (cli + launchers)
+      - name: build and smoke render (real Windows engine)
         shell: pwsh
         run: |
-          $bin = Join-Path $env:RUNNER_TEMP 'bin'
-          New-Item -ItemType Directory -Force $bin | Out-Null
-          Copy-Item blood-pdf, blood-pdf.cmd, blood-pdf.ps1 $bin
-          Get-ChildItem $bin | Select-Object Name
-      - name: version via cmd shim
-        shell: cmd
-        run: '"%RUNNER_TEMP%\bin\blood-pdf.cmd" version'
-      - name: version via PowerShell shim
-        shell: pwsh
-        run: pwsh -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\bin\blood-pdf.ps1" version
-      - name: render invoice and doctor (real Windows engine)
-        shell: pwsh
-        run: |
+          $bin = Join-Path $env:RUNNER_TEMP 'bin\blood-pdf.exe'
+          blood build --release -o $bin blood_pdf.main
+          if ($LASTEXITCODE -ne 0) { throw "blood build failed: $LASTEXITCODE" }
           $env:BLOOD_BROWSER_BIN = Join-Path $env:RUNNER_TEMP 'blood-browser.exe'
           $env:BLOOD_PDF_TEMPLATES = Join-Path $PWD 'templates'
-          & "$env:RUNNER_TEMP\bin\blood-pdf.cmd" render invoice --data "$PWD\examples\invoice.json" -o "$env:RUNNER_TEMP\invoice.pdf"
-          if ($LASTEXITCODE -ne 0) { throw "render failed with exit code $LASTEXITCODE" }
+          & $bin version
+          if ($LASTEXITCODE -ne 0) { throw "version failed: $LASTEXITCODE" }
+          & $bin render invoice --data "$PWD\examples\invoice.json" -o "$env:RUNNER_TEMP\invoice.pdf"
+          if ($LASTEXITCODE -ne 0) { throw "render failed: $LASTEXITCODE" }
           $bytes = [System.IO.File]::ReadAllBytes("$env:RUNNER_TEMP\invoice.pdf")
           if ([System.Text.Encoding]::ASCII.GetString($bytes[0..3]) -ne '%PDF') { throw 'invoice.pdf is not a PDF' }
-          & "$env:RUNNER_TEMP\bin\blood-pdf.cmd" doctor
-          if ($LASTEXITCODE -ne 0) { throw "doctor failed with exit code $LASTEXITCODE" }
+          & $bin doctor
+          if ($LASTEXITCODE -ne 0) { throw "doctor failed: $LASTEXITCODE" }

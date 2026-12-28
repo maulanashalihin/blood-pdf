@@ -1,0 +1,65 @@
+namespace blood_pdf
+
+fn root_of(json: str) -> Value {
+    match parse_json(std.bytes.of_str(json)) {
+        .Some(v) => v,
+        .None => Value.Null,
+    }
+}
+
+fn render_str(tpl: str, json: str) -> str fails { CliFail } {
+    bytes_to_string(render_template(std.bytes.of_str(tpl), root_of(json))?)
+}
+
+test "substitution and escaping" {
+    assert render_str("<p>{{user.name}}</p>", "{\"user\":{\"name\":\"<script>alert(1)</script>\"}}")? == "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>"
+}
+
+test "each loop and index" {
+    let tpl = "{{#each items}}<li>{{@index}}. {{description}} — {{amount}}</li>{{/each}}"
+    let out = render_str(tpl, "{\"items\":[{\"description\":\"A\",\"amount\":\"100\"},{\"description\":\"B\",\"amount\":\"200\"}]}")?
+    assert out.contains("<li>1. A — 100</li>")
+    assert out.contains("<li>2. B — 200</li>")
+}
+
+test "each scalar items" {
+    assert render_str("{{#each body}}<p>{{.}}</p>{{/each}}", "{\"body\":[\"satu\",\"dua\"]}")? == "<p>satu</p><p>dua</p>"
+}
+
+test "each falls back to root" {
+    assert render_str("{{#each items}}{{company}}:{{label}};{{/each}}", "{\"company\":\"ACME\",\"items\":[{\"label\":\"x\"}]}")? == "ACME:x;"
+}
+
+test "nested each loops" {
+    let tpl = "{{#each slides}}<h1>{{heading}}</h1>{{#each bullets}}<p>{{@index}}. {{.}}</p>{{/each}}|{{company}};{{/each}}"
+    let out = render_str(tpl, "{\"company\":\"ACME\",\"slides\":[{\"heading\":\"S1\",\"bullets\":[\"a\",\"b\"]},{\"heading\":\"S2\",\"bullets\":[\"c\"]}]}")?
+    assert out.contains("<h1>S1</h1><p>1. a</p><p>2. b</p>|ACME;")
+    assert out.contains("<h1>S2</h1><p>1. c</p>|ACME;")
+}
+
+test "numbers render as in JSON" {
+    assert render_str("{{n}}|{{f}}|{{b}}", "{\"n\":42,\"f\":1.5,\"b\":true}")? == "42|1.5|True"
+}
+
+test "paper hint" {
+    assert paper_hint(std.bytes.of_str("<!-- blood-pdf:paper 338.7mm 190.5mm -->")) == Option.Some("338.7mm 190.5mm".clone())
+    assert paper_hint(std.bytes.of_str("<!-- blood-pdf:paper A5 -->")) == Option.Some("A5".clone())
+    assert paper_hint(std.bytes.of_str("<html>tanpa hint</html>")) == Option.None
+}
+
+test "missing keys reported together" {
+    let r = try { Option.Some(render_str("{{a.b}} {{c}} {{#each items}}{{x}}{{/each}}", "{\"items\":[{}]}")?) } catch {
+        CliFail.Message { text, code: _ } => Option.Some(text)
+    }
+    match r {
+        .Some(msg) => {
+            assert msg.contains("missing data for placeholder")
+            assert msg.contains("a.b")
+            assert msg.contains("x")
+            assert msg.contains("c")
+        }
+        .None => {
+            assert false
+        }
+    }
+}

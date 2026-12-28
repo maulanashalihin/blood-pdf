@@ -13,35 +13,41 @@ document they want.
 ## Setup (once per machine, executed by the agent)
 
 You execute setup yourself, non-interactively, and report the result. There
-is no installer script to rely on: do the steps below with your native
-shell — bash on macOS/Linux, PowerShell on Windows. (`install.sh` in the
-repo is an optional Unix convenience implementing the same steps; never
-require it, especially on Windows.) Two downloads, both checksum-verified:
-this project's release tarball, and the pinned `blood-browser` 0.1.12
-engine. Python ≥3.9 (standard library only) is the CLI runtime — check
-`python3 --version` (Windows: `py -3 --version` or `python --version`)
-first and stop with a clear message if it is missing.
+is no installer script and no Python involved: everything is two native
+binaries — `blood-pdf` (this CLI) and the pinned `blood-browser` engine
+(0.1.12) — plus plain-text templates/data. Do the steps with your native
+shell: bash on macOS/Linux, PowerShell on Windows.
 
 1. Check first — do not reinstall a healthy toolchain. If `blood-pdf` is
    on PATH, `blood-pdf version` shows the version pinned in this guide,
-   and `blood-pdf doctor` passes, the toolchain is already installed:
-   skip downloading/installing. Only confirm the skill is registered for
-   your agent (step 4); if yours is missing, do step 4 from the installed
-   share directory alone. Otherwise continue with step 2.
-2. Download and verify (stop and report on any checksum mismatch — never
-   install unverified bytes). A pre-existing checkout of this repo is
-   equivalent to the tarball: use it as the payload and skip its download.
+   and `blood-pdf doctor` passes, the toolchain is already installed: skip
+   downloading/installing. Only confirm the skill is registered for your
+   agent (step 4); if yours is missing, do step 4 from the installed share
+   directory alone. Otherwise continue with step 2.
+2. Download and verify, both artifacts (stop and report on any checksum
+   mismatch — never install unverified bytes). A pre-existing checkout of
+   this repo is equivalent for the blood-pdf payload: build it with the
+   Blood toolchain (`blood build --release -o blood-pdf`, adding `.exe`
+   on Windows) and skip its download.
+
+   blood-pdf release tarball (pick your platform row):
+   `blood-pdf-<version>-darwin-arm64.tar.gz` (macOS Apple Silicon),
+   `blood-pdf-<version>-linux-x64.tar.gz`,
+   `blood-pdf-<version>-linux-arm64.tar.gz`,
+   `blood-pdf-<version>-windows-x64.tar.gz` — each with a `.sha256` file
+   beside it in the same release.
 
    macOS/Linux (bash):
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.7
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.8
+   ASSET=blood-pdf-0.6.8-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
    WORK="$(mktemp -d)"
-   curl -fsSL -o "$WORK/blood-pdf-0.6.7.tar.gz" "$REL/blood-pdf-0.6.7.tar.gz"
-   curl -fsSL -o "$WORK/blood-pdf-0.6.7.tar.gz.sha256" "$REL/blood-pdf-0.6.7.tar.gz.sha256"
-   got="$(shasum -a 256 "$WORK/blood-pdf-0.6.7.tar.gz" | awk '{print $1}')"   # sha256sum on Linux
-   want="$(awk '{print $1}' "$WORK/blood-pdf-0.6.7.tar.gz.sha256")"
+   curl -fsSL -o "$WORK/$ASSET" "$REL/$ASSET"
+   curl -fsSL -o "$WORK/$ASSET.sha256" "$REL/$ASSET.sha256"
+   got="$(shasum -a 256 "$WORK/$ASSET" | awk '{print $1}')"   # sha256sum on Linux
+   want="$(awk '{print $1}' "$WORK/$ASSET.sha256")"
    [ "$got" = "$want" ] || { echo "checksum mismatch — STOP"; exit 1; }
-   tar -xzf "$WORK/blood-pdf-0.6.7.tar.gz" -C "$WORK"
+   tar -xzf "$WORK/$ASSET" -C "$WORK"
    PAYLOAD="$(find "$WORK" -maxdepth 2 -name blood-pdf -type f -exec dirname {} \; | head -1)"
    ```
    Engine (skip if `blood-browser version` already shows 0.1.12):
@@ -51,23 +57,24 @@ first and stop with a clear message if it is missing.
    # darwin-arm64   blood-browser-macos-arm64.gz   e8fdd3185fa9eb95e19add2e6353cba49a078b5eebcf002f58f352f638d185bd
    # linux-x64      blood-browser-linux-x64.gz    8671c280575f8b568869f02c2dc51c84338bcbe4a8cd6ff359641ea9d3a6fd2c
    # linux-arm64    blood-browser-linux-arm64.gz  8280d911ca4b123d770bdae730066028b949377da358ce9e8a40d217397af449
-   curl -fsSL -o "$WORK/$ASSET" "$ENG/$ASSET"
-   echo "$SHA  $WORK/$ASSET" | shasum -a 256 -c -   # sha256sum -c on Linux
-   gunzip -c "$WORK/$ASSET" > "$WORK/blood-browser"; chmod +x "$WORK/blood-browser"
+   curl -fsSL -o "$WORK/$EASSET" "$ENG/$EASSET"
+   echo "$ESHA  $WORK/$EASSET" | shasum -a 256 -c -   # sha256sum -c on Linux
+   gunzip -c "$WORK/$EASSET" > "$WORK/blood-browser"; chmod +x "$WORK/blood-browser"
    ```
    (No prebuilt engine for your platform? Stop and report that; only the
    user can supply one via `BLOOD_BROWSER_BIN`.)
 
    Windows (PowerShell):
    ```powershell
-   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.7"
+   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.6.8"
    $work = Join-Path $env:TEMP "blood-pdf-setup"; New-Item -ItemType Directory -Force $work | Out-Null
-   Invoke-WebRequest "$rel/blood-pdf-0.6.7.tar.gz" -OutFile "$work\blood-pdf-0.6.7.tar.gz"
-   Invoke-WebRequest "$rel/blood-pdf-0.6.7.tar.gz.sha256" -OutFile "$work\blood-pdf-0.6.7.tar.gz.sha256"
-   $want = ((Get-Content "$work\blood-pdf-0.6.7.tar.gz.sha256") -split '\s+')[0]
-   if ((Get-FileHash "$work\blood-pdf-0.6.7.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne $want) { throw "checksum mismatch" }
-   tar -xzf "$work\blood-pdf-0.6.7.tar.gz" -C $work
-   $payload = (Get-ChildItem $work -Recurse -Filter 'blood-pdf' -File | Select-Object -First 1).DirectoryName
+   $asset = "blood-pdf-0.6.8-windows-x64.tar.gz"
+   Invoke-WebRequest "$rel/$asset" -OutFile "$work\$asset"
+   Invoke-WebRequest "$rel/$asset.sha256" -OutFile "$work\$asset.sha256"
+   $want = ((Get-Content "$work\$asset.sha256") -split '\s+')[0]
+   if ((Get-FileHash "$work\$asset" -Algorithm SHA256).Hash.ToLower() -ne $want) { throw "checksum mismatch" }
+   tar -xzf "$work\$asset" -C $work
+   $payload = (Get-ChildItem $work -Recurse -Filter 'blood-pdf.exe' -File | Select-Object -First 1).DirectoryName
    ```
    Engine (skip if `blood-browser version` already shows 0.1.12):
    ```powershell
@@ -94,23 +101,19 @@ first and stop with a clear message if it is missing.
    their shell rc (`export PATH="$HOME/.local/bin:$PATH"`) — append it only
    when they agree. For this session, invoke the CLI by full path.
 
-   Windows (PowerShell): same layout under `$HOME\.local\...`; the CLI is
-   a Python script without an extension, so alongside it install the
-   shipped `.cmd`/`.ps1` launchers (they invoke the script via `py`/`python`):
+   Windows (PowerShell): same layout under `$HOME\.local\...`:
    ```powershell
    $bin = "$HOME\.local\bin"; $share = "$HOME\.local\share\blood-pdf"
    New-Item -ItemType Directory -Force $bin, $share | Out-Null
-   Copy-Item "$payload\blood-pdf" "$bin\blood-pdf" -Force
-   Copy-Item "$payload\blood-pdf.cmd" "$bin\blood-pdf.cmd" -Force
-   Copy-Item "$payload\blood-pdf.ps1" "$bin\blood-pdf.ps1" -Force
+   Copy-Item "$payload\blood-pdf.exe" "$bin\blood-pdf.exe" -Force
    if (-not (Get-Command blood-browser -ErrorAction SilentlyContinue)) { Copy-Item "$work\blood-browser.exe" "$bin\blood-browser.exe" }
-   foreach ($d in 'templates','examples','gallery','references') { Copy-Item "$payload\$d" "$share\$d" -Recurse -Force }
+   foreach ($d in 'templates','examples','gallery','references') { Remove-Item "$share\$d" -Recurse -Force -ErrorAction SilentlyContinue; Copy-Item "$payload\$d" "$share\$d" -Recurse -Force }
    Copy-Item "$payload\SKILL.md" "$share\SKILL.md" -Force
    $p = [Environment]::GetEnvironmentVariable('Path','User')
    if ($p -notlike "*$bin*") { [Environment]::SetEnvironmentVariable('Path', "$p;$bin", 'User') }
    ```
    The User PATH change applies to new terminals; in this session invoke
-   `& "$bin\blood-pdf.cmd"` by full path.
+   `& "$bin\blood-pdf.exe"` by full path.
 
 4. Register the skill for detected agents, so future sessions load it
    automatically. For each candidate skills root whose parent config
@@ -143,10 +146,10 @@ first and stop with a clear message if it is missing.
    the CLI and the registered skill landed.
 
 After setup, paths on disk (Windows: same layout under
-`%USERPROFILE%\.local\...`, CLI as `blood-pdf` + `blood-pdf.cmd`/`.ps1` launchers):
+`%USERPROFILE%\.local\...`, CLI as `blood-pdf.exe`):
 
 ```
-~/.local/bin/blood-pdf                       CLI (Unix: executable script)
+~/.local/bin/blood-pdf                       CLI (native binary)
 ~/.local/share/blood-pdf/templates/          HTML templates + assets/
 ~/.local/share/blood-pdf/examples/           example JSON + rendered PDFs + INDEX.md
 ~/.local/share/blood-pdf/gallery/            page previews + overview.png
@@ -155,10 +158,9 @@ After setup, paths on disk (Windows: same layout under
 <agent skills dir>/blood-pdf/                registered skill (where detected)
 ```
 
-Uninstall (only when the user asks): delete the CLI files in `<bin>`
-(`blood-pdf` plus its `.cmd`/`.ps1` launchers on Windows), the whole
-`<share>` directory, and every registered `<skills root>/blood-pdf/`.
-Keep the `blood-browser` engine binary.
+Uninstall (only when the user asks): delete the CLI binary in `<bin>`
+(`blood-pdf` / `blood-pdf.exe`), the whole `<share>` directory, and every
+registered `<skills root>/blood-pdf/`. Keep the `blood-browser` engine.
 
 This repo is also packaged as an agent skill (Claude plugin manifest under
 `.claude-plugin/` + `plugins/blood-pdf/`, and a zip release asset

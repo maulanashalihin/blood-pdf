@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.8 — 2026-12-28
+
+- **CLI rewritten in Blood; Python removed from the product.** `blood-pdf`
+  is now a native binary built from `src/main.blood` (`blood build`),
+  with the same JSON+HTML behavior as the former Python CLI (verified:
+  all 13 templates render text-identical PDFs). No Python runtime, no
+  shell installer, no launchers — setup is the markdown in `SKILL.md`,
+  executed by the agent with its native shell (bash/PowerShell).
+- **Per-platform release binaries:** darwin-arm64 built locally by
+  `scripts/package-release.sh`; Linux x64/arm64 and Windows x64 built by
+  `.github/workflows/release.yml` on native runners (Blood cannot
+  cross-compile to Linux/Windows from macOS without sysroots). The old
+  plain/platform-mixed tarball and `install.sh` are gone.
+- Tests move to Blood (`blood test`, `src/main_tests.blood`); CI builds
+  from source on Ubuntu and Windows (macOS runner dropped — it queues
+  too long). The Windows CI job verifies the pinned engine checksum,
+  the native `.exe`, rendering, and `doctor` on a real Windows runner.
+
 ## 0.6.7 — 2026-12-28
 
 - **Windows terminal launchers:** the extensionless shebang CLI cannot run
