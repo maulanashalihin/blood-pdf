@@ -1,0 +1,75 @@
+{
+  "book": {
+    "title": "The Quiet Harbor",
+    "subtitle": "A novella of tides and returning",
+    "author": "Nadia Rahman",
+    "publisher": "Nusantara Publishers"
+  },
+  "front": {
+    "imprint": [
+      "The Quiet Harbor: A novella of tides and returning",
+      "Copyright © 2026 Nadia Rahman",
+      "Published by Nusantara Publishers",
+      "This is a work of fiction. Names, places and incidents are products of the author's imagination or are used fictitiously.",
+      "Cover art: public-domain painting, credit printed here.",
+      "A5 edition (148 × 210 mm)"
+    ],
+    "epigraph": "The sea keeps every promise it makes at dusk.",
+    "epigraph_attr": "Old harbor inscription",
+    "contents_title": "Contents"
+  },
+  "contents": [
+    {
+      "number": "Bab 01",
+      "title": "The Tide Keeper",
+      "page": "1"
+    },
+    {
+      "number": "Bab 02",
+      "title": "What the Boats Remember",
+      "page": "3"
+    },
+    {
+      "number": "",
+      "title": "A Note on the Text",
+      "page": "5"
+    }
+  ],
+  "chapters": [
+    {
+      "number": "Bab 01",
+      "title": "The Tide Keeper",
+      "paragraphs": [
+        "Every morning before the town woke, the old man walked the length of the breakwater with a lantern he no longer needed. He had kept the harbor's tide tables for forty-one years, first in a ledger, then on a chalkboard, and now in the small notebook he carried everywhere, its pages swollen with salt.",
+        "The fishermen trusted his numbers more than the instruments on their new boats. When he said the water would rise at ten, the nets came in at nine and the stalls were closed before the first wave touched the lower steps. Nobody could remember a season when he had been wrong, and so nobody asked how he knew.",
+        "What they did not know was that the old man kept a second notebook at home, filled with the names of every boat that had ever left the harbor and the date it returned. Some dates were followed by a single word — late — and some lines were left blank, waiting. He wrote in it only at night, when the town could not see him counting.",
+        "That spring, a boat that had been gone for eleven years came back on an evening tide, its paint faded to the color of old paper. The old man closed his tide ledger, walked down to the water, and added a date next to a name he had never crossed out.",
+        "In the evening he sat by the window and listened to the halyards tapping against the masts, a sound like a clock that had decided to keep time in a gentler language. He had never wanted a different life; he had only wanted the boats to come back, one by one, and to be there when they did."
+      ],
+      "quote": "The sea keeps every promise it makes at dusk.",
+      "quote_attr": "Old harbor inscription"
+    },
+    {
+      "number": "Bab 02",
+      "title": "What the Boats Remember",
+      "paragraphs": [
+        "The boat that returned was called the Sinar Pagi, and the boy who stepped off it was too young to have sailed on it the year it disappeared. He carried a canvas bag, a folded chart, and a letter addressed in a hand the old man recognized before he even opened it.",
+        "They sat on the upturned hull of an older boat while the boy explained: the crew had spent years repairing engines in other ports, moving from island to island, waiting for a fair season and enough money to come home. The letter was from the captain, who had stayed behind in a port far to the east, too ill to travel.",
+        "The old man read the letter twice. Then he took the boy to the tower where the tide ledger was kept, opened the cabinet, and let the boy find his own father's name among the boats that had gone out. It was still there, in ink that had not faded.",
+        "By the time the boy left again — this time on a bus, headed east with a bag of medicine and the captain's letter — the harbor was already filling with people who wanted to see the Sinar Pagi. The old man went back to his lantern. The tide was coming in, and the notebook was open on the desk.",
+        "Later, people in the town would say that the old man knew the exact hour of every return because he had written it down before it happened. He never corrected them. He simply kept his lantern lit, and the harbor, as it always had, arranged itself around the light."
+      ],
+      "quote": "Some routes are short on the map and long in the waiting.",
+      "quote_attr": "A note in the margin"
+    }
+  ],
+  "back": [
+    {
+      "title": "A Note on the Text",
+      "paragraphs": [
+        "The Quiet Harbor is a work of fiction. The town, the boats and the people in it are invented, though the tide tables and the weather of the coast are borrowed from real observation.",
+        "The epigraph on the front matter is a fictional inscription. Any resemblance to an actual harbor is a courtesy of memory rather than geography."
+      ]
+    }
+  ]
+}

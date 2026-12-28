@@ -1,0 +1,86 @@
+<!-- 01 · Novel interior — front matter (half-title, title page, imprint, epigraph, contents)
+     Mood: quiet, paper-first, literary. Use with 01-novel-body.html between the cover and the body.
+     Signature: no boxes, no rules, no accent colour — centred title page, generous silence, one epigraph page.
+     Paper: A5 148×210 mm, margins 17/18/19/18 mm, no page numbers (front matter is unnumbered).
+     Data: book.title, book.subtitle, book.author, book.publisher,
+           front.imprint[] (strings), front.epigraph, front.epigraph_attr,
+           front.contents_title,
+           contents[] {number, title, page} (page = body-render page number)
+     Build: render front.pdf + body.pdf separately (so body folios start at 1), then
+            pdfunite cover.pdf front.pdf body.pdf final.pdf  — see ../book-interior.md -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{book.title}} — {{book.author}}</title>
+<style>
+  @page { size: A5; margin: 17mm 18mm 19mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: Georgia, "Times New Roman", serif; color: #1b1215; }
+
+  .sheet { height: 170mm; break-after: page; display: flex; flex-direction: column; }
+  .sheet:last-child { break-after: auto; }
+
+  /* half-title */
+  .half { padding-top: 58mm; align-items: center; }
+  .half-title { font-size: 21pt; font-weight: 400; text-align: center; line-height: 1.25; letter-spacing: 0.2px; }
+
+  /* title page */
+  .title-page { padding-top: 34mm; align-items: center; text-align: center; }
+  .tp-title { font-size: 31pt; font-weight: 700; line-height: 1.08; letter-spacing: -0.4px; max-width: 82mm; }
+  .tp-sub { margin-top: 6mm; font-size: 11pt; font-style: italic; line-height: 1.45; color: #5f5553; max-width: 102mm; }
+  .tp-author { margin-top: 20mm; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.5pt; font-weight: 700; letter-spacing: 2.8px; text-transform: uppercase; }
+  .tp-pub { margin-top: auto; padding-bottom: 6mm; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: #6b5358; }
+
+  /* imprint — small type at the foot of the page */
+  .imprint { justify-content: flex-end; padding-bottom: 8mm; }
+  .imprint-box { font-size: 8pt; line-height: 1.55; color: #5f5553; max-width: 104mm; }
+  .imprint-box p { margin-bottom: 2.2mm; }
+
+  /* epigraph */
+  .epigraph-page { justify-content: center; padding: 0 12mm 46mm 12mm; align-items: center; text-align: center; }
+  .epigraph-text { font-size: 11.5pt; font-style: italic; line-height: 1.55; max-width: 96mm; }
+  .epigraph-attr { margin-top: 5mm; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: #6b5358; }
+
+  /* contents */
+  .contents { padding-top: 6mm; }
+  .contents h1 { font-size: 17pt; font-weight: 700; letter-spacing: -0.1px; margin-bottom: 8mm; }
+  .toc-row { display: flex; align-items: baseline; margin-bottom: 4.2mm; }
+  .toc-num { width: 20mm; flex: none; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #6b5358; }
+  .toc-title { flex: 1; font-size: 10.5pt; line-height: 1.35; padding-right: 4mm; }
+  .toc-page { width: 7mm; flex: none; text-align: right; font-size: 9.5pt; color: #5f5553; }
+</style>
+</head>
+<body>
+
+<section class="sheet half">
+  <div class="half-title">{{book.title}}</div>
+</section>
+
+<section class="sheet title-page">
+  <div class="tp-title">{{book.title}}</div>
+  <div class="tp-sub">{{book.subtitle}}</div>
+  <div class="tp-author">{{book.author}}</div>
+  <div class="tp-pub">{{book.publisher}}</div>
+</section>
+
+<section class="sheet imprint">
+  <div class="imprint-box">
+    {{#each front.imprint}}<p>{{.}}</p>{{/each}}
+  </div>
+</section>
+
+<section class="sheet epigraph-page">
+  <div class="epigraph-text">{{front.epigraph}}</div>
+  <div class="epigraph-attr">— {{front.epigraph_attr}}</div>
+</section>
+
+<section class="sheet contents">
+  <h1>{{front.contents_title}}</h1>
+  <div class="toc">
+    {{#each contents}}<div class="toc-row"><span class="toc-num">{{number}}</span><span class="toc-title">{{title}}</span><span class="toc-page">{{page}}</span></div>{{/each}}
+  </div>
+</section>
+
+</body>
+</html>

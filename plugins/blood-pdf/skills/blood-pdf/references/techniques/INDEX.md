@@ -20,7 +20,7 @@ red accent). Never stack every technique on one page.
 | surat | Restrained letterhead with double rule + red segment | Red-bar subject, serif body, signature rule |
 | resume | 38pt name + tinted sidebar | Red square section markers, dash bullets |
 | slides | Contrast title slide with arc artwork | One 60pt hero stat per content slide, kicker bars |
-| buku | Title Zone art cover (ink serif title, red rule) | Drop cap, centered pull-quote with rules |
+| buku | Title Zone art cover (ink serif title, red rule) | Quiet prose interior: epigraph, raised initial, indented justified paragraphs |
 | certificate | Burgundy frame + cream paper + seal | Serif hierarchy, signature lines |
 | menu | Cream sheet + serif title + dotted leaders | Section notes, red prices |
 | newsletter | Newspaper masthead + cover headline | Dark sidebar quote, story rows, CTA band |
@@ -51,7 +51,8 @@ red accent). Never stack every technique on one page.
 | SVG arc cover art in `templates/assets/` | decorative.md | Title slides, posters, dark covers |
 | Outlined watermark year | decorative.md | Posters, certificates, covers |
 | Gradient panels | decorative.md | Title slides, certificate frames, CTA bands |
-| Book cover playbook: 10 reference layouts, art shelf, rubric | [../book-cover.md](../book-cover.md) | Any book cover |
+| Book cover playbook: 6 reference layouts, art shelf, rubric | [../book-cover.md](../book-cover.md) | Any book cover |
+| Book interior playbook + novel front/body templates | [../book-interior.md](../book-interior.md) | Any book interior |
 
 ## Rules that apply to every recipe
 

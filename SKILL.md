@@ -199,7 +199,7 @@ When working from the skill folder before setup, read `references/`,
    | `surat` | A4 / Letter | Formal letters: letterhead, serif body, signature block |
    | `resume` | A4 | One-page CV/résumé: name masthead, profile, experience, sidebar |
    | `slides` | 16:9 | Presentation decks: title slide + content slides with one hero stat each |
-   | `buku` | A5 | Books/booklets: Title Zone art cover + chapters with drop caps and pull-quotes |
+   | `buku` | A5 | Books/booklets: Title Zone art cover + quiet book interior (epigraphs, indented prose, calm chapter openers) |
    | `certificate` | A4 landscape | Certificates of completion/achievement: frame, seal, signatures |
    | `menu` | A4 | Restaurant/café menus: cream sheet, dotted leaders, red prices |
    | `newsletter` | A4 | Two-page editorial newsletters: masthead, cover story, sidebar, story rows |
@@ -214,11 +214,16 @@ When working from the skill folder before setup, read `references/`,
      charts, first-impression rules with numbers.
    - `references/techniques/INDEX.md` (plus `layout.md`, `data-viz.md`,
      `decorative.md`) — copy-ready, engine-tested recipes.
-   - `references/book-cover.md` — book-cover playbook: pick one of 10
+   - `references/book-cover.md` — book-cover playbook: pick one of 6
      reference layouts by eye (`references/covers/sheet-1.jpg` /
      `sheet-2.jpg`), art shelf + photo-search workflow + generate prompts
      + illustration sources in `references/covers/media.md`, title sizing,
      look-and-fix rubric, full-bleed workflow.
+   - `references/book-interior.md` — book-interior playbook: a book
+     interior reads as continuous prose, not one-chapter-per-page cards;
+     front matter, quiet chapter openers, running heads/folios, type
+     numbers, interior rubric. Templates + build recipe (cover + front +
+     body merge, TOC two-pass) in `references/interiors/INDEX.md`.
    - `references/engine-limits.md` — supported CSS and known engine gaps.
    - `references/review.md` — blocking defects, 1–10 rubric, fix loop.
 
@@ -237,6 +242,14 @@ When working from the skill folder before setup, read `references/`,
   `references/covers/media.md` — never leave a fake image box. For a
   full-bleed cover render it separately and merge (see
   `references/engine-limits.md`).
+- Book interiors: read `references/book-interior.md` before laying out a
+  book. A real book flows — justified indented prose, quiet chapter
+  openers with a deep sink, running heads and outer folios, and front
+  matter (half-title, title page, imprint, epigraph, contents). Never
+  ship the "slide-deck book": one chapter per page as a repeated card
+  with coloured kickers, rules and boxed quotes. For a full book use
+  `references/interiors/01-novel-front.html` + `01-novel-body.html` and
+  merge cover + front + body.
 - If you copy a template elsewhere, copy `templates/assets/` beside it too
   (relative `src="assets/…"` resolves against the template file).
 - Never stretch a template to a paper class it was not designed for (slides
@@ -266,7 +279,7 @@ loud. Check page 1 at thumbnail size before delivering.
 - **Components:** masthead with double ink rule, KPI strips with sparklines,
   summary callouts, numbered findings/objectives, accounting tables with
   ink grand rows, dark or red total panels, gridlined bar charts, segment
-  bars, progress bars, Gantt timeline, drop caps and centered pull-quotes,
+  bars, progress bars, Gantt timeline, book prose with raised initial,
   circular stamp, framed certificate/seal, dotted-leader menu rows, dark
   sidebar with quote, outline watermark.
 - **Rhythm:** vary page weight (cover, data, prose, closing band); use
@@ -292,7 +305,10 @@ Choose by document type:
   The `buku` cover is full-bleed within a single render (3mm bottom
   page margin keeps margin-box page numbers alive); for a true 0mm
   edge-to-edge cover, render the cover separately and merge —
-  see `references/engine-limits.md`, "Full-bleed cover pages".
+  see `references/engine-limits.md`, "Full-bleed cover pages". For a
+  full-length book the `references/interiors/` templates already split
+  cover, front matter and body so body folios and the contents start at
+  1 (see `references/interiors/INDEX.md`).
 - Certificate: **A4 landscape**; poster: **A3**.
 - Built-in hints: `<!-- blood-pdf:paper … -->`; `laporan`/`invoice`/`surat`
   declare no locked size so `--paper Letter` works. For any other paper class

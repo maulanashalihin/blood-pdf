@@ -1,0 +1,129 @@
+<!-- 01 · Novel interior — body (chapters + back matter)
+     Mood: quiet, literary, continuous. Prose flows across pages; chapters open on a new page with a deep sink.
+     Signature: single ink colour, justified prose with first-line indents, modest chapter openers (small label +
+     serif title + quiet epigraph), outer folios with running heads, thin raised initial only on the chapter's first
+     paragraph. No boxes, no rules, no coloured kickers, no callout cards.
+     Paper: A5 148×210 mm; mirrored margins (17mm outer / 19mm inner), 17mm top, 19mm bottom.
+     Engine: @page :left/:right + running heads/folios and mirrored margins work (blood-browser 0.1.12);
+     string-set per chapter does NOT, so running heads are static (book title verso, author recto); @page :first
+     suppresses them on page 1. Chapter openers after page 1 still carry the running head — acceptable, or use a
+     folio-only variant if the book wants silence there.
+     Data: book.title, book.author,
+           chapters[] {number, title, paragraphs[], quote, quote_attr},
+           back[] {title, paragraphs[]} (can be an empty array)
+     Build: render body.pdf on its own so counter(page) starts at 1; then merge cover + front + body. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{book.title}} — {{book.author}}</title>
+<style>
+  @page { size: A5; margin: 17mm 17mm 19mm 19mm; }
+  @page :left {
+    margin-left: 17mm; margin-right: 19mm;
+    @top-left {
+      content: "{{book.title}}";
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 7.5pt;
+      color: #6b5358;
+    }
+    @bottom-left {
+      content: counter(page);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9pt;
+      color: #2c1e24;
+    }
+  }
+  @page :right {
+    margin-left: 19mm; margin-right: 17mm;
+    @top-right {
+      content: "{{book.author}}";
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 7.5pt;
+      color: #6b5358;
+    }
+    @bottom-right {
+      content: counter(page);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9pt;
+      color: #2c1e24;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2c1e24;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .chapter { break-before: page; }
+  .chapter:first-of-type { break-before: auto; }
+
+  /* chapter opener: start about a fifth down the page, no ornament */
+  .ch-open { padding-top: 26mm; margin-bottom: 7.5mm; }
+  .ch-label {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 8pt; font-weight: 700; letter-spacing: 2.6px;
+    text-transform: uppercase; color: #6b5358;
+  }
+  .ch-open h1 {
+    font-size: 19pt; font-weight: 700; line-height: 1.22;
+    color: #1b1215; margin-top: 3mm; max-width: 100mm;
+  }
+  .epigraph {
+    margin-top: 6mm; font-style: italic; font-size: 9.5pt;
+    line-height: 1.5; color: #6b5358; max-width: 86mm;
+  }
+  .epigraph .attr {
+    display: block; font-style: normal;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.5pt; font-weight: 700; letter-spacing: 1.8px;
+    text-transform: uppercase; color: #8a7a76; margin-top: 2mm;
+  }
+
+  /* prose: continuous, indented paragraphs (no gaps), justified with hyphenation */
+  .prose p, .back p {
+    margin: 0; text-align: justify; hyphens: auto; text-indent: 4.8mm;
+  }
+  .prose p:first-child { text-indent: 0; }
+  .prose p:first-child::first-letter {
+    font-size: 25pt; font-weight: 700; color: #1b1215; line-height: 0.86;
+  }
+
+  /* back matter: same quiet pages, slightly sunk heading */
+  .back { break-before: page; padding-top: 22mm; }
+  .back h2 {
+    font-size: 15pt; font-weight: 700; line-height: 1.25;
+    color: #1b1215; margin-bottom: 6mm;
+  }
+  .back h2 + p { text-indent: 0; }
+</style>
+</head>
+<body>
+
+{{#each chapters}}<section class="chapter">
+  <div class="ch-open">
+    <div class="ch-label">{{number}}</div>
+    <h1>{{title}}</h1>
+    <div class="epigraph">“{{quote}}”<span class="attr">{{quote_attr}}</span></div>
+  </div>
+  <div class="prose">
+    {{#each paragraphs}}<p>{{.}}</p>{{/each}}
+  </div>
+</section>{{/each}}
+
+{{#each back}}<section class="back">
+  <h2>{{title}}</h2>
+  {{#each paragraphs}}<p>{{.}}</p>{{/each}}
+</section>{{/each}}
+
+</body>
+</html>

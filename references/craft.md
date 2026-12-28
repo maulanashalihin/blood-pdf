@@ -132,7 +132,7 @@ Rules:
 | `surat` | A4, 1 p | Restrained letterhead, red rule, serif letter body, signature line | Quiet, formal |
 | `resume` | A4, 1 p | 38pt name + red headline + tinted sidebar with red top rule | Personal, crisp |
 | `slides` | 16:9 | Burgundy gradient title slide + one 60pt hero stat per content slide | Bold, sparse |
-| `buku` | A5 | Title Zone art cover (illustration, ink serif title, red rule); interior drop cap + centered quote; see `book-cover.md` | Literary, calm |
+| `buku` | A5 | Title Zone art cover (illustration, ink serif title, red rule); quiet prose interior — epigraph, raised initial, indented paragraphs; see `book-cover.md` + `book-interior.md` | Literary, calm |
 | `certificate` | A4 landscape | Burgundy frame, cream paper, 36pt serif title, 40pt recipient, seal | Ceremonial, generous |
 | `menu` | A4 | Cream paper, 42pt serif title, dotted leaders, red prices | Appetising, editorial |
 | `newsletter` | A4, 2 pp | Newspaper masthead, 35pt serif headline, dark sidebar with quote | Journalistic, dense |

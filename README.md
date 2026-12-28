@@ -126,7 +126,7 @@ JSON example in [`examples/`](examples/INDEX.md).
 | [`surat`](gallery/surat.png) | A4 / Letter | Formal letter: letterhead, serif body, signature block |
 | [`resume`](gallery/resume.png) | A4 | One-page CV: profile, experience, tinted sidebar |
 | [`slides`](gallery/slides.png) | 16:9 | Deck: gradient title with arc art, one hero stat per slide |
-| [`buku`](gallery/buku.png) | A5 | Book: art-led Title Zone cover, drop caps, pull-quotes |
+| [`buku`](gallery/buku.png) | A5 | Book: art-led Title Zone cover, quiet prose interior with epigraphs and indented paragraphs |
 | [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: burgundy frame, cream paper, seal, signature lines |
 | [`menu`](gallery/menu.png) | A4 | Restaurant or café menu: cream sheet, serif title, dotted leaders, red prices |
 | [`newsletter`](gallery/newsletter.png) | A4 | Two-page editorial newsletter: masthead, quote sidebar, stories |
@@ -190,8 +190,11 @@ references that make its output consistent:
 - [`references/techniques/`](references/techniques/INDEX.md) — tested
   recipes: layout, data visuals, decorative assets
 - [`references/book-cover.md`](references/book-cover.md) — book-cover
-  playbook: 10 reference layouts (`references/covers/`), art shelf,
+  playbook: 6 reference layouts (`references/covers/`), art shelf,
   look-and-fix rubric, full-bleed workflow
+- [`references/book-interior.md`](references/book-interior.md) — book
+  interior playbook: front matter, flowing prose, quiet chapter openers,
+  running heads/folios, rubric + `references/interiors/` templates
 - [`references/engine-limits.md`](references/engine-limits.md) — verified
   CSS support and known engine gaps (flex `gap`, CSS grid, counters, fonts)
 - [`references/document-types.md`](references/document-types.md) — when to

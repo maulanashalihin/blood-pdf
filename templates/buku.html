@@ -20,22 +20,14 @@
   @page {
     size: A5;
     margin: 0 0 3mm 0;
-    @bottom-left {
-      content: "{{book.title}}";
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 7pt;
-      color: #a98b92;
-    }
     @bottom-right {
       content: counter(page);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 7.5pt;
-      color: #7d626a;
+      font-size: 8pt;
+      color: #6b5358;
     }
   }
   @page :first {
-    @bottom-left { content: none; }
     @bottom-right { content: none; }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +35,7 @@
     font-family: Georgia, "Times New Roman", serif;
     color: var(--body);
     font-size: 10.5pt;
-    line-height: 1.63;
+    line-height: 1.5;
   }
 
   /* ---------- cover ----------
@@ -92,46 +84,42 @@
     text-transform: uppercase; color: var(--ink);
   }
 
-  /* ---------- chapters ---------- */
-  .chapter { break-before: page; padding: 17mm 16mm 15mm 19mm; } /* +3mm bottom @page margin = 17/16/18/19mm visual margins */
+  /* ---------- interior: book prose (references/book-interior.md) ----------
+     Quiet, continuous prose — no boxes, no rules, no accent colour. Single
+     render: @page margins are 0 on top/left/right for the full-bleed cover,
+     so chapter pages recreate their margins with padding (18/17/15/19mm +
+     3mm bottom @page margin). For running heads, mirrored margins and
+     unnumbered front matter use references/interiors/01-novel-*.html. */
+  .chapter { break-before: page; padding: 18mm 17mm 15mm 19mm; }
+  .ch-open { margin-top: 24mm; margin-bottom: 7mm; }
   .chapter .cnum {
-    display: flex; align-items: center; gap: 5mm;
     font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 9pt; font-weight: 800; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--red);
+    font-size: 8pt; font-weight: 700; letter-spacing: 2.6px;
+    text-transform: uppercase; color: #6b5358;
   }
-  .chapter .cnum .cl-line { flex: 1; height: 1px; background: var(--line); }
   .chapter h1 {
-    font-size: 23pt; font-weight: 700; color: var(--ink);
-    line-height: 1.28; margin: 6mm 0 8mm 0;
-  }
-  .chapter h1::after {
-    content: ""; display: block;
-    width: 14mm; height: 3px; background: var(--red); margin-top: 5mm;
-  }
-  .chapter p {
-    margin-bottom: 4mm;
-    text-align: justify;
-    hyphens: auto;
-  }
-  .chapter p:first-of-type::first-letter {
-    font-size: 27pt; font-weight: 700; color: var(--red); line-height: 0.95;
+    font-size: 19pt; font-weight: 700; color: var(--ink);
+    line-height: 1.22; margin-top: 3mm; max-width: 100mm;
   }
   .chapter .quote {
-    margin-top: 4mm; padding: 5mm 5mm 3mm 5mm;
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    text-align: center; break-inside: avoid;
+    margin-top: 6mm; font-style: italic; font-size: 9.5pt;
+    line-height: 1.5; color: #6b5358; max-width: 86mm;
   }
-  .chapter .quote::before {
-    content: "“"; display: block;
-    font-size: 22pt; line-height: 0.8; color: var(--red); margin-bottom: 1.5mm;
-  }
-  .chapter .quote-txt { font-style: italic; font-size: 12.5pt; line-height: 1.6; color: var(--ink); }
   .chapter .quote .attr {
-    display: block; margin-top: 2.5mm;
-    font-family: "Helvetica Neue", Arial, sans-serif; font-style: normal;
-    font-size: 8pt; font-weight: 800; letter-spacing: 2.5px;
-    text-transform: uppercase; color: var(--red);
+    display: block; font-style: normal;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.5pt; font-weight: 700; letter-spacing: 1.8px;
+    text-transform: uppercase; color: #8a7a76; margin-top: 2mm;
+  }
+  .chapter p {
+    margin: 0;
+    text-align: justify;
+    hyphens: auto;
+    text-indent: 4.8mm;
+  }
+  .chapter p:first-of-type { text-indent: 0; }
+  .chapter p:first-of-type::first-letter {
+    font-size: 25pt; font-weight: 700; color: var(--ink); line-height: 0.86;
   }
 </style>
 </head>
@@ -146,10 +134,12 @@
 </section>
 
 {{#each chapters}}<section class="chapter">
-  <div class="cnum">{{number}}<span class="cl-line"></span></div>
-  <h1>{{title}}</h1>
+  <div class="ch-open">
+    <div class="cnum">{{number}}</div>
+    <h1>{{title}}</h1>
+    <blockquote class="quote">“{{quote}}”<span class="attr">{{quote_attr}}</span></blockquote>
+  </div>
   {{#each paragraphs}}<p>{{.}}</p>{{/each}}
-  <blockquote class="quote"><span class="quote-txt">{{quote}}</span><span class="attr">{{quote_attr}}</span></blockquote>
 </section>{{/each}}
 
 </body>
