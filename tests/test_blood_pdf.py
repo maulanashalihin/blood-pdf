@@ -104,6 +104,15 @@ class StubEngineTests(unittest.TestCase):
         self.assertIn("data hilang", r.stderr)
         self.assertFalse(out.exists())
 
+    def test_templates_lists_descriptions(self):
+        r = self.run_cli("templates")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        low = r.stdout.lower()
+        self.assertIn("laporan", low)
+        self.assertIn("financial report", low)
+        self.assertIn("invoice", low)
+        self.assertIn("formal letter", low)
+
     def test_doctor_with_stub(self):
         r = self.run_cli("doctor")
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)

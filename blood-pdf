@@ -253,13 +253,24 @@ def cmd_doctor(args):
     return 0 if ok else 4
 
 
+TEMPLATE_DESCRIPTIONS = {
+    "laporan": "multi-page financial report (KPIs, income statement, balance sheet, cash flow)",
+    "invoice": "invoice with line items and totals",
+    "surat": "formal letter with letterhead and signature",
+}
+
+
 def cmd_templates(args):
     names = list_templates()
     if not names:
         print("(tidak ada template terpasang)")
         return 0
     for name in sorted(names):
-        print("%-12s %s" % (name, names[name]))
+        desc = TEMPLATE_DESCRIPTIONS.get(name)
+        if desc:
+            print("%-12s %s — %s" % (name, desc, names[name]))
+        else:
+            print("%-12s %s" % (name, names[name]))
     return 0
 
 

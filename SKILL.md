@@ -38,7 +38,20 @@ report the result. Steps:
 
 ## Producing a PDF for the user
 
-1. Pick a template: `blood-pdf templates` (built in: `laporan`, `invoice`, `surat`).
+1. Pick a template: run `blood-pdf templates` — it lists every installed
+   template with a one-line description. Built-ins:
+   - `laporan` — multi-page financial report (KPIs, income statement,
+     balance sheet, ratios, cash flow). Use for periodic or company
+     financial reports.
+   - `invoice` — payment demand with line items and totals. Use for bills.
+   - `surat` — formal letter with letterhead and signature. Use for
+     official correspondence.
+   Before filling any template, read its file in `templates/` (the
+   `{{placeholder}}` names are the schema) and its matching
+   `examples/<name>.json` (a complete filled sample to copy the structure
+   from). Never guess field names. If none of the built-ins fits the
+   request, use the "starting points" guidance directly below instead of
+   forcing a fit.
 
 ### Templates are starting points, not forms
 
