@@ -8,7 +8,7 @@ blood-pdf to produce documents for end users, see `SKILL.md` instead.)
 - **Product (v1, `main`):** HTML templates rendered to PDF by the
   `blood-browser` binary. CLI `blood-pdf` is a native Blood binary
   (`src/main.blood`, built with `blood build` — no Python/sh runtime),
-  13 templates in `templates/`, examples in `examples/`, preview gallery in
+  14 templates in `templates/`, examples in `examples/`, preview gallery in
   `gallery/`, design references in `references/`, brand assets in `brand/`,
   intro-video source and renders in `video/`.
 - **Skill packaging:** canonical skill assets live at the repo root
@@ -53,7 +53,7 @@ Rules:
 
 ```bash
 bash scripts/sync-skill.sh                 # sync SKILL.md/references/gallery/examples index into plugin copy
-for t in financial-report report proposal invoice quotation letter resume slides book certificate menu newsletter poster; do
+for t in financial-report report proposal invoice quotation letter resume slides book certificate menu newsletter poster infographic; do
   ./blood-pdf render "$t" --data "examples/$t.json" -o "examples/$t.pdf"
 done
 python3 scripts/build_gallery.py           # rebuild gallery/ previews + overview.png (needs PyMuPDF + Pillow)

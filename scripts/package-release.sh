@@ -6,7 +6,8 @@
 # .github/workflows/release.yml on native runners; this script builds the
 # local platform's tarball (macOS on the maintainer machine).
 # Tarball contents: blood-pdf binary, templates/, examples/, gallery/,
-# references/, brand/, video/, SKILL.md, README, LICENSE, CHANGELOG, VERSION
+# references/, brand/, committed video/, SKILL.md, README, LICENSE, CHANGELOG,
+# SECURITY.md, VERSION
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -38,15 +39,16 @@ mkdir -p "$STAGE" "$ROOT/dist"
 
 blood build --release -o "$STAGE/$BINNAME" blood_pdf.main
 cp "$ROOT/SKILL.md" "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/CHANGELOG.md" \
-   "$ROOT/VERSION" "$STAGE/"
+   "$ROOT/SECURITY.md" "$ROOT/VERSION" "$STAGE/"
 cp -R "$ROOT/templates" "$STAGE/templates"
 for extra in examples gallery references brand; do
   if [ -d "$ROOT/$extra" ]; then
     cp -R "$ROOT/$extra" "$STAGE/$extra"
   fi
 done
-if [ -d "$ROOT/video" ]; then
-  cp -R "$ROOT/video" "$STAGE/video"
+if git -C "$ROOT" cat-file -e HEAD:video 2>/dev/null; then
+  # Package only committed video files (never untracked/WIP drafts).
+  git -C "$ROOT" archive HEAD video | tar -x -C "$STAGE"
 fi
 [ "$OS" = windows ] || chmod +x "$STAGE/$BINNAME"
 

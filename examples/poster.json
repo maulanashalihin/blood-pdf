@@ -1,26 +1,15 @@
 {
-  "event": {
-    "eyebrow": "Arus Foundation — Public Data Program",
-    "title": "Data Forum 2027",
-    "tagline": "Open, verified data platforms that serve the public.",
-    "date": "Saturday, 14 February 2027",
-    "time": "09:00–16:00 (UTC+7)",
-    "venue": "Jakarta Convention Center",
-    "contact": "Registration: forum@arus.example · (021) 555-0100",
-    "host": "arusfoundation.example"
-  },
-  "speakers": [
-    {
-      "name": "Ratna Prameswari",
-      "role": "Chief Operating Officer, PT Arus Nusantara Tbk"
-    },
-    {
-      "name": "Bimo Aditama",
-      "role": "Urban Data Researcher, Universitas Indonesia"
-    },
-    {
-      "name": "Sari Wulandari",
-      "role": "Head of Communication and Informatics Agency"
-    }
-  ]
+  "layout": "band",
+  "kicker": "Arus Foundation — Public Data Program",
+  "presenter": "Arus Foundation",
+  "title": "Data Forum 2027",
+  "subtitle": "Open, verified data platforms that serve the public.",
+  "date_label": "SAT, 14 FEB 2027",
+  "time": "09:00–16:00 (UTC+7)",
+  "venue": "Jakarta Convention Center",
+  "city": "Jakarta",
+  "cta": "Free with registration",
+  "url": "arusfoundation.example",
+  "note": "English & Bahasa Indonesia",
+  "art": "assets/poster-art.webp"
 }

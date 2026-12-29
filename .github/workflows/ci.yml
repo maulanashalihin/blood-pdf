@@ -51,7 +51,7 @@ jobs:
           BIN="$RUNNER_TEMP/bin/blood-pdf"
           "$BIN" version
           "$BIN" templates
-          for t in invoice financial-report slides book; do
+          for t in invoice financial-report slides book poster infographic; do
             "$BIN" render "$t" --data "examples/$t.json" -o "$RUNNER_TEMP/$t.pdf"
             head -c 4 "$RUNNER_TEMP/$t.pdf" | grep -q '%PDF' || { echo "$t: not a PDF"; exit 1; }
           done
@@ -100,9 +100,11 @@ jobs:
           $env:BLOOD_PDF_TEMPLATES = Join-Path $PWD 'templates'
           & $bin version
           if ($LASTEXITCODE -ne 0) { throw "version failed: $LASTEXITCODE" }
-          & $bin render invoice --data "$PWD\examples\invoice.json" -o "$env:RUNNER_TEMP\invoice.pdf"
-          if ($LASTEXITCODE -ne 0) { throw "render failed: $LASTEXITCODE" }
-          $bytes = [System.IO.File]::ReadAllBytes("$env:RUNNER_TEMP\invoice.pdf")
-          if ([System.Text.Encoding]::ASCII.GetString($bytes[0..3]) -ne '%PDF') { throw 'invoice.pdf is not a PDF' }
+          foreach ($t in 'invoice','poster','infographic') {
+            & $bin render $t --data "$PWD\examples\$t.json" -o "$env:RUNNER_TEMP\$t.pdf"
+            if ($LASTEXITCODE -ne 0) { throw "$t render failed: $LASTEXITCODE" }
+            $bytes = [System.IO.File]::ReadAllBytes("$env:RUNNER_TEMP\$t.pdf")
+            if ([System.Text.Encoding]::ASCII.GetString($bytes[0..3]) -ne '%PDF') { throw "$t.pdf is not a PDF" }
+          }
           & $bin doctor
           if ($LASTEXITCODE -ne 0) { throw "doctor failed: $LASTEXITCODE" }

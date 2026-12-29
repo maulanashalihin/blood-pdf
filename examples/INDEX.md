@@ -19,7 +19,8 @@ data is fictional; copy a JSON file, replace the values, and render.
 | [certificate](../gallery/certificate.png) | `certificate` | A4 landscape · 1 | Letterpress certificate: left-aligned composition, guilloche rosette, monogram seal | [certificate.json](certificate.json) | [certificate.pdf](certificate.pdf) |
 | [slides](../gallery/slides.png) | `slides` | 16:9 · 6 | Narrative deck with six different layouts: cover, statement, bar chart, table, quote, priorities | [slides.json](slides.json) | [slides.pdf](slides.pdf) |
 | [book](../gallery/book.png) | `book` | A5 · 4 | Book with Title Zone art cover, quiet prose chapters (epigraph, raised initial, indented paragraphs) | [book.json](book.json) | [book.pdf](book.pdf) |
-| [poster](../gallery/poster.png) | `poster` | A3 · 1 | Editorial data poster: oversized title, bespoke SVG data-bar band, hairline info, ink footer | [poster.json](poster.json) | [poster.pdf](poster.pdf) |
+| [poster](../gallery/poster.png) | `poster` | A3 · 1 | Art-led event poster: 4 layouts via `layout` field (scrim, band, window, split); example uses `band` | [poster.json](poster.json) | [poster.pdf](poster.pdf) |
+| [infographic](../gallery/infographic.png) | `infographic` | A4 · 1 | Data infographic: 4 layouts via `layout` field (pulse, hero, bars, timeline); example uses `pulse` | [infographic.json](infographic.json) | [infographic.pdf](infographic.pdf) |
 
 ## How examples relate to the templates
 

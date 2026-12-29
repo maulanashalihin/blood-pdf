@@ -2,7 +2,7 @@
 /// Native Blood binary: no Python, no shell installer required at runtime.
 namespace blood_pdf
 
-const VERSION: str = "0.8.1"
+const VERSION: str = "0.9.0"
 const PINNED_ENGINE: str = "0.1.12"
 const DEFAULT_MARGIN: str = "16mm 16mm 18mm 16mm"
 
@@ -852,7 +852,8 @@ fn template_description(name: str) -> str {
         "letter" => "formal letter with letterhead and signature [A4]",
         "slides" => "presentation deck, 16:9 landscape [338.7x190.5mm]",
         "book" => "book chapter layout with binding margins [A5]",
-        "poster" => "event poster, large format [A3]",
+        "poster" => "event poster, art-led, large format [A3]",
+        "infographic" => "data infographic, single page [A4]",
         _ => "",
     }
 }

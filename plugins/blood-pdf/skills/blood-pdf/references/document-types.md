@@ -1,6 +1,6 @@
 # Document catalogue — when to use which template
 
-13 built-in templates cover every paper class in `AGENTS.md`. Each one has
+14 built-in templates cover every paper class in `AGENTS.md`. Each one has
 its own art direction (see `craft.md` §1) — they are starting points, not
 one house style. Read the template file for the exact placeholder schema
 and copy the matching `examples/<name>.json` (installed at
@@ -20,7 +20,8 @@ and copy the matching `examples/<name>.json` (installed at
 | `certificate` | A4 landscape (297×210mm) | 1 | Certificates of completion / achievement | Letterpress editorial: left-aligned Georgia composition, guilloche rosette line art, brick-red monogram seal, signature stacks; no frame/double border |
 | `menu` | A4 | 1 | Restaurant / café menu | Bistro editorial: left-aligned serif masthead, section labels in brick accent with hairlines, dish + italic description, prices in ink (no dotted leaders) |
 | `newsletter` | A4 | 2 | Editorial newsletter / magazine brief | Independent journal: newspaper masthead, cover story with drop cap + quiet contents/quote rail; page 2 "Dispatches" with real briefs, read times, closing note |
-| `poster` | A3 (297×420mm) | 1 | Event posters / announcements | Editorial/Swiss data poster: warm paper, oversized two-line Helvetica title, bespoke SVG data-bar band, hairline info grid, flat ink footer |
+| `poster` | A3 (297×420mm) | 1 | Event posters / announcements | Art-led event poster with 4 layouts via `layout` field (`scrim` / `band` / `window` / `split`): artwork, oversized uppercase title, italic serif subtitle, date/venue/CTA grid, footer (`references/poster.md`) |
+| `infographic` | A4 (210×297mm) | 1 | Data infographics / explainer one-pagers | Editorial data brief with 4 layouts via `layout` field (`pulse` / `hero` / `bars` / `timeline`): title + deck, hero stat, bar band/ranking/timeline, stat ledger, source footer (`references/infographic.md`) |
 
 ## Choosing the right template
 
@@ -38,8 +39,14 @@ and copy the matching `examples/<name>.json` (installed at
 - **Landscape slides** → `slides`; never stretch an A4 template to 16:9.
   Keep the varied narrative layouts (cover, statement, chart, compare,
   quote, close); do not turn every slide into a headline + bullets card.
-- **Printed handout poster** → `poster`; for a simple A4 flyer, adapt the
-  poster hierarchy rather than shrinking the A3 artwork.
+- **Event poster / announcement** → `poster` (art-led, A3; read
+  `references/poster.md`). Pick `layout` (`scrim`, `band`, `window`,
+  `split`) and real artwork; for a simple A4 flyer, adapt the poster
+  hierarchy rather than shrinking the A3 artwork.
+- **Data infographic / explainer one-pager** → `infographic` (A4, 1 page;
+  read `references/infographic.md`); pick `layout` (`pulse`, `hero`,
+  `bars`, `timeline`), real sourced data with a source footer. Do not use
+  `poster` for charts or `infographic` as an event poster.
 - **Reading material** → `book` for A5 chapters; a full book (cover +
   half-title, title page, imprint, epigraph, contents + flowing chapters)
   uses the `references/interiors/01-novel-*.html` layouts and the merge
@@ -55,13 +62,14 @@ and copy the matching `examples/<name>.json` (installed at
 - Template paper hints are declared as `<!-- blood-pdf:paper ... -->`;
   `blood-pdf render` uses them when `--paper` is not passed.
 - A4/Letter templates (`financial-report`, `invoice`, `letter` plus A4 `report`,
-  `proposal`, `resume`, `quotation`, `menu`, `newsletter`) are designed for
-  portrait A4; `--paper Letter` works on `financial-report`, `invoice`, `letter`
-  (QA-rendered both sizes). If you pass Letter to other A4 templates,
+  `proposal`, `resume`, `quotation`, `menu`, `newsletter`, `infographic`) are
+  designed for portrait A4; `--paper Letter` works on `financial-report`,
+  `invoice`, `letter` (QA-rendered both sizes). If you pass Letter to other A4 templates,
   re-check page breaks — Letter is 18mm shorter.
 - Landscape/other classes: `slides` 16:9, `book` A5, `certificate` A4
-  landscape, `poster` A3. Do not force these into A4 without re-designing
-  the layout for the new canvas.
+  landscape, `poster` A3. Do not force these into another size without
+  re-designing the layout for the new canvas (for A3 print of an
+  infographic, rescale and re-check type).
 
 ## Extending or customizing
 

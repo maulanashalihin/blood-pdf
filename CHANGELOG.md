@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.9.0 — 2026-12-29
+
+- **Poster split into two templates — art-led `poster` and data-led
+  `infographic`.** The old editorial data poster becomes the built-in
+  `infographic` (A4, 4 layouts via `layout`: `pulse`, `hero`, `bars`,
+  `timeline`; editorial title + deck, hero stat, proportional bar band,
+  3-stat ledger, source footer). The new `poster` is art-led (A3
+  full bleed) with all four models in one template via the `layout` field
+  (`scrim` / `band` / `window` / `split`; example uses `band`): artwork,
+  oversized title, date/venue/CTA grid, footer. `examples/poster.*` and
+  `examples/infographic.*` updated; gallery, README, SKILL, plugin copy and
+  brand promos refreshed for 14 templates.
+- **Poster playbook + layout shelf.** `references/poster.md` (brief → pick
+  one of 4 layouts by eye → get real artwork → full-bleed → rubric →
+  deliver), `references/posters/` (Full-Bleed Scrim, Band, Art Window,
+  Split Column) + `sheet-1.jpg`, `sample.json` and fresh Pexels sample art
+  (`posters/assets/`, credits in `posters/assets/SOURCES.md`); shared art shelf moved to
+  `references/media.md` + `references/media-sheet.jpg` with poster search
+  zones, resolution and prompt guidance.
+- **Infographic playbook + layout shelf.** `references/infographic.md`
+  (verified data + source rules, chart geometry, rubric) and
+  `references/infographics/` (Pulse, Hero Stat, Ranked Bars, Timeline) +
+  `sheet-1.jpg`, `sample.json`.
+- **More use-case QA:** every new template rendered across 6 content
+  scenarios (concert, film, conference, exhibition, public run, dance for
+  poster; water, startup, heatwave, literacy, plastic, transit for
+  infographic) and all 4 reference layouts rendered as single pages.
+- **Release plumbing:** `SECURITY.md` now ships in every release tarball;
+  CI smoke renders `poster` and `infographic` on Linux and Windows; local
+  packaging archives committed `video/` files only (never untracked drafts).
+
 ## 0.8.1 — 2026-12-29
 
 - **Brand promos refreshed from the current gallery.** `brand/banner.png`

@@ -112,7 +112,7 @@ async function drawBanner(themeName) {
   // meta strip
   ctx.font = '700 15px Inter'
   ctx.fillStyle = t.meta
-  const metaItems = ['13 TEMPLATES', '13 ART DIRECTIONS', 'ONE COMMAND']
+  const metaItems = ['14 TEMPLATES', '14 ART DIRECTIONS', 'ONE COMMAND']
   let mx = 88
   const metaY = 366
   metaItems.forEach((item, i) => {

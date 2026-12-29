@@ -22,6 +22,7 @@ RED = (140, 31, 24)
 ORDER = [
     "financial-report", "report", "proposal", "invoice", "quotation", "letter",
     "resume", "slides", "book", "certificate", "menu", "newsletter", "poster",
+    "infographic",
 ]
 
 FONT_CANDIDATES = {
@@ -67,16 +68,16 @@ im.paste(logo, (92, 64), logo)
 
 tracked(d, (104, 238), "THE LIBRARY", font("sans_bold", 17), MUTED, 3.2)
 
-d.text((94, 278), "13", font=font("serif_bold", 214), fill=INK)
+d.text((94, 278), "14", font=font("serif_bold", 214), fill=INK)
 d.text((94, 512), "templates.", font=font("serif_bold", 96), fill=INK)
-d.text((98, 628), "13 art directions.", font=font("serif_italic", 42), fill=MUTED)
+d.text((98, 628), "14 art directions.", font=font("serif_italic", 42), fill=MUTED)
 
 lines = [
     "Reports & proposals",
     "Invoices, quotations & letters",
     "Slides & books",
     "Certificates & résumés",
-    "Menus, posters & newsletters",
+    "Menus, posters & infographics",
 ]
 y = 722
 for line in lines:
@@ -87,7 +88,7 @@ for line in lines:
 tracked(d, (104, 994), "HTML TEMPLATES + JSON DATA · PRINT-READY PDF", font("sans_bold", 15), MUTED, 1.7)
 tracked(d, (104, 1022), "GITHUB.COM/MAULANASHALIHIN/BLOOD-PDF", font("sans_bold", 15), MUTED, 1.7)
 
-# ---------- right grid: 13 templates + brand card ----------
+# ---------- right grid: 14 templates + brand card ----------
 gx, gy = 642, 64
 cols, rows = 5, 3
 gap = 16

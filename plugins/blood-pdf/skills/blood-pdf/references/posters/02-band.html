@@ -1,0 +1,55 @@
+<!-- 02 · Band — art-led event poster (built-in default)
+     Mood: bold, structured, graphic. Best for: conferences, festivals, public events, any art.
+     Signature: full-bleed artwork above a solid ink band that holds kicker/presenter,
+     oversized uppercase title, italic serif subtitle, event info grid and footer.
+     Art: any high-resolution vertical or landscape art; the band makes text readable
+     on any image (assets/02-band-auditorium.jpg). Replace url(...),
+     keep background-position so the subject stays in the upper 55% of the page.
+     Palette: ink #14110f · cream #f4ecdf · rose #e7bfc3 (+ art)
+     Data: kicker, presenter, title, subtitle, date_label, time, venue, city, cta, url, note -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{title}} — {{date_label}}</title>
+<style>
+  @page { size: A3; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; }
+  .poster { position: relative; width: 297mm; height: 419mm; overflow: hidden; background: #14110f; }
+  .bg { position: absolute; left: 0; top: 0; width: 297mm; height: 252mm;
+        background-image: url("assets/02-band-auditorium.jpg"); background-size: cover;
+        background-position: center 50%; }
+  .band { position: absolute; left: 0; bottom: 0; width: 297mm; height: 180mm;
+          background: #14110f; color: #f4ecdf; padding: 14mm 18mm 13mm 18mm;
+          display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .kicker { font-size: 10.5pt; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; max-width: 190mm; }
+  .presenter { font-size: 9.5pt; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: #e7bfc3; }
+  .title { margin-top: 5mm; font-size: 74pt; font-weight: 800; line-height: 0.92; letter-spacing: -3px;
+           text-transform: uppercase; max-width: 261mm; }
+  .subtitle { margin-top: 4.5mm; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+              font-size: 17pt; line-height: 1.35; color: #e7bfc3; max-width: 200mm; }
+  .meta { display: flex; margin-top: 6mm; padding-top: 4mm; border-top: 1px solid rgba(244,236,223,0.35); }
+  .cell { flex: 1; padding-right: 8mm; }
+  .k { font-size: 8.2pt; font-weight: 700; letter-spacing: 1.9px; text-transform: uppercase; color: rgba(244,236,223,0.6); }
+  .v { margin-top: 2mm; font-size: 14.5pt; font-weight: 700; line-height: 1.25; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline;
+          font-size: 10pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+  .foot .cta { color: #e7bfc3; }
+  .foot .note { color: rgba(244,236,223,0.6); font-weight: 600; }
+</style></head>
+<body>
+<section class="poster">
+  <div class="bg"></div>
+  <div class="band">
+    <div class="top"><span class="kicker">{{kicker}}</span><span class="presenter">{{presenter}}</span></div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{subtitle}}</p>
+    <div class="meta">
+      <div class="cell"><div class="k">Date</div><div class="v">{{date_label}}<br>{{time}}</div></div>
+      <div class="cell"><div class="k">Venue</div><div class="v">{{venue}}<br>{{city}}</div></div>
+      <div class="cell"><div class="k">Admission</div><div class="v">{{cta}}</div></div>
+    </div>
+    <div class="foot"><span class="cta">{{url}}</span><span class="note">{{note}}</span></div>
+  </div>
+</section>
+</body></html>

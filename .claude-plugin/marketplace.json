@@ -9,7 +9,7 @@
     {
       "name": "blood-pdf",
       "source": "./plugins/blood-pdf",
-      "description": "Produce polished, print-ready PDF documents: 13 templates across 7 paper classes, tested CSS recipes, craft rules with numbers, and a look-and-fix review rubric.",
+      "description": "Produce polished, print-ready PDF documents: 14 templates across 7 paper classes, tested CSS recipes, craft rules with numbers, and a look-and-fix review rubric.",
       "author": {
         "name": "Maulana Shalihin"
       },

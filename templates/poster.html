@@ -2,166 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>{{event.title}} — {{event.date}}</title>
+<title>{{title}} — {{date_label}}</title>
 <!-- blood-pdf:paper 297mm 420mm -->
-<!-- Editorial / Swiss data poster: warm paper, massive Didone-free grotesque title,
-     a bespoke SVG data-pulse band, flat ink footer. No gradients, frames, badges,
-     watermarks or numbered lists. Data: event.eyebrow, event.title, event.tagline,
-     event.date, event.time, event.venue, event.contact, event.host; speakers[] name, role -->
+<!-- Art-led event poster with FOUR layouts, selected by the `layout` field:
+       scrim  — full-bleed artwork, dark scrim, oversized title over the art
+       band   — full-bleed artwork above a solid ink band (default example)
+       window — warm paper, oversized title + framed art window
+       split  — paper column with typography/date + full-height art strip
+     Read references/poster.md before designing one and pick a layout by eye
+     from references/posters/sheet-1.jpg; each layout also ships as a
+     standalone HTML in references/posters/.
+     Data: layout (scrim | band | window | split), art (image path relative to
+           the template), kicker, presenter, title, subtitle, date_label,
+           time, venue, city, cta, url, note.
+     Art: point `art` at the event's artwork (sample: assets/poster-art.webp);
+     copy the template + assets/ into your project folder for custom art. -->
 <style>
   :root {
-    --paper: #f0ebe1;
-    --ink: #15120f;
-    --red: #d3261c;
-    --muted: #5d554d;
-    --line: rgba(21, 18, 15, 0.25);
+    --ink: #14110f;
+    --paper: #f4ecdf;
+    --rose: #e7bfc3;
+    --rose-dim: rgba(244, 236, 223, 0.6);
+    --line: rgba(244, 236, 223, 0.35);
+    --red: #c9201a;
+    --paper-warm: #f1ece2;
+    --ink-warm: #17130f;
+    --muted: #6b6057;
+    --body: #4f463e;
   }
   @page { size: A3; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
-  .poster {
-    width: 297mm; height: 419mm; overflow: hidden;
-    background: var(--paper);
-    padding: 15mm 18mm 0 18mm;
-    display: flex; flex-direction: column;
-  }
-  .top {
-    display: flex; justify-content: space-between; align-items: baseline;
-    border-bottom: 1.5px solid var(--ink); padding-bottom: 4mm;
-  }
-  .top .org {
-    font-size: 9.5pt; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase;
-    max-width: 190mm;
-  }
-  .top .date-tag {
-    font-size: 9.5pt; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase;
-    color: var(--red);
-  }
-  h1 {
-    margin-top: 13mm;
-    font-size: 116pt; font-weight: 800; line-height: 0.88;
-    letter-spacing: -5.5px; text-transform: uppercase;
-    max-width: 261mm;
-  }
-  .tagline {
-    margin-top: 9mm;
-    font-family: Georgia, "Times New Roman", serif;
-    font-style: italic; font-size: 22pt; line-height: 1.35;
-    color: var(--ink); max-width: 172mm;
-  }
-  .pulse { margin-top: 11mm; }
-  .pulse svg { display: block; width: 261mm; height: 124mm; }
-  .info {
-    display: flex; margin-top: 12mm;
-    border-top: 1.5px solid var(--ink); padding-top: 5mm;
-  }
-  .info .cell { flex: 1; padding-right: 8mm; }
-  .info .k {
-    font-size: 8.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--muted);
-  }
-  .info .v {
-    margin-top: 2.4mm; font-size: 16.5pt; font-weight: 700; line-height: 1.28;
-    letter-spacing: -0.2px;
-  }
-  .speakers { margin-top: 12mm; }
-  .speakers .k {
-    font-size: 8.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--muted); border-top: 1.5px solid var(--ink); padding-top: 5mm;
-  }
-  .sp-row { display: flex; margin-top: 6mm; }
-  .sp { flex: 1; padding-right: 8mm; }
-  .sp .nm { font-size: 20pt; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; }
-  .sp .rl { margin-top: 2.2mm; font-size: 11pt; line-height: 1.4; color: var(--muted); max-width: 74mm; }
-  .foot {
-    margin-top: auto; margin-left: -18mm; margin-right: -18mm;
-    background: var(--ink); color: var(--paper);
-    padding: 8mm 18mm;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .foot .contact { font-size: 12pt; font-weight: 700; letter-spacing: 0.2px; }
-  .foot .host {
-    font-size: 9.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-    color: #f0ebe1;
-  }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink-warm); }
+  .v { display: none; }
+
+  /* ---------- 01 · Full-Bleed Scrim ---------- */
+  body.scrim .v-scrim { display: block; }
+  .v-scrim { position: relative; width: 297mm; height: 419mm; overflow: hidden; background: #12100e; color: var(--paper); }
+  .v-scrim .bg { position: absolute; left: 0; top: 0; width: 297mm; height: 419mm;
+                 background-image: url("{{art}}"); background-size: cover; background-position: center 38%; }
+  .v-scrim .topscrim { position: absolute; left: 0; top: 0; width: 297mm; height: 82mm;
+                       background: linear-gradient(to bottom, rgba(10,8,8,0.78) 0%, rgba(10,8,8,0) 100%); }
+  .v-scrim .scrim { position: absolute; left: 0; bottom: 0; width: 297mm; height: 292mm;
+                    background: linear-gradient(to top, rgba(10,8,8,0.98) 0%, rgba(10,8,8,0.94) 38%, rgba(10,8,8,0.62) 68%, rgba(10,8,8,0) 100%); }
+  .v-scrim .content { position: absolute; left: 0; top: 0; width: 297mm; height: 419mm;
+                      padding: 17mm 18mm 14mm 18mm; display: flex; flex-direction: column; }
+  .v-scrim .top { display: flex; justify-content: space-between; align-items: baseline;
+                  border-bottom: 1px solid rgba(244,236,223,0.5); padding-bottom: 4.5mm; }
+  .v-scrim .kicker { font-size: 11pt; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; max-width: 190mm; }
+  .v-scrim .presenter { font-size: 10pt; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: #f0bdc0; }
+  .v-scrim .title { margin-top: auto; font-size: 94pt; font-weight: 800; line-height: 0.88;
+                    letter-spacing: -4px; text-transform: uppercase; max-width: 261mm; }
+  .v-scrim .subtitle { margin-top: 8mm; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                       font-size: 21pt; line-height: 1.34; color: #efc9c6; max-width: 205mm; }
+  .v-scrim .info { display: flex; margin-top: 10mm; border-top: 1.5px solid var(--paper); padding-top: 5.5mm; }
+  .v-scrim .cell { flex: 1; padding-right: 8mm; }
+  .v-scrim .k { font-size: 8.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(244,236,223,0.62); }
+  .v-scrim .val { margin-top: 2.4mm; font-size: 15pt; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; }
+  .v-scrim .foot { margin-top: 9mm; display: flex; justify-content: space-between; align-items: center;
+                   font-size: 10.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+  .v-scrim .foot .cta { color: #f0bdc0; }
+  .v-scrim .foot .note { color: rgba(244,236,223,0.62); font-weight: 600; letter-spacing: 1.2px; }
+
+  /* ---------- 02 · Band ---------- */
+  body.band .v-band { display: block; }
+  .v-band { position: relative; width: 297mm; height: 419mm; overflow: hidden; background: var(--ink); }
+  .v-band .bg { position: absolute; left: 0; top: 0; width: 297mm; height: 252mm;
+                background-image: url("{{art}}"); background-size: cover;
+                background-position: center 50%; }
+  .v-band .band { position: absolute; left: 0; bottom: 0; width: 297mm; height: 180mm;
+                  background: var(--ink); color: var(--paper); padding: 14mm 18mm 13mm 18mm;
+                  display: flex; flex-direction: column; }
+  .v-band .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .v-band .kicker { font-size: 10.5pt; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; max-width: 190mm; }
+  .v-band .presenter { font-size: 9.5pt; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--rose); }
+  .v-band .title { margin-top: 5mm; font-size: 74pt; font-weight: 800; line-height: 0.92; letter-spacing: -3px;
+                   text-transform: uppercase; max-width: 261mm; }
+  .v-band .subtitle { margin-top: 4.5mm; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                      font-size: 17pt; line-height: 1.35; color: var(--rose); max-width: 200mm; }
+  .v-band .meta { display: flex; margin-top: 6mm; padding-top: 4mm; border-top: 1px solid var(--line); }
+  .v-band .cell { flex: 1; padding-right: 8mm; }
+  .v-band .k { font-size: 8.2pt; font-weight: 700; letter-spacing: 1.9px; text-transform: uppercase; color: var(--rose-dim); }
+  .v-band .val { margin-top: 2mm; font-size: 14.5pt; font-weight: 700; line-height: 1.25; }
+  .v-band .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline;
+                  font-size: 10pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+  .v-band .foot .cta { color: var(--rose); }
+  .v-band .foot .note { color: var(--rose-dim); font-weight: 600; }
+
+  /* ---------- 03 · Art Window ---------- */
+  body.window .v-window { display: flex; flex-direction: column; }
+  .v-window { width: 297mm; height: 419mm; overflow: hidden; background: var(--paper-warm); color: var(--ink-warm);
+              padding: 16mm 18mm 12mm 18mm; }
+  .v-window .top { display: flex; justify-content: space-between; align-items: baseline;
+                   border-bottom: 2px solid var(--ink-warm); padding-bottom: 4mm; }
+  .v-window .kicker { font-size: 10.5pt; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; color: var(--red); max-width: 185mm; }
+  .v-window .presenter { font-size: 9.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #5d544b; }
+  .v-window .title { margin-top: 8mm; font-size: 80pt; font-weight: 800; line-height: 0.92;
+                     letter-spacing: -3.2px; text-transform: uppercase; max-width: 261mm; }
+  .v-window .subtitle { margin-top: 4mm; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                        font-size: 17pt; line-height: 1.35; color: var(--body); max-width: 190mm; }
+  .v-window .art { margin-top: 8mm; height: 196mm; background-image: url("{{art}}");
+                   background-size: cover; background-position: center 50%; }
+  .v-window .info { margin-top: 6mm; display: flex; border-top: 2px solid var(--ink-warm); padding-top: 4.5mm; }
+  .v-window .cell { flex: 1; padding-right: 8mm; }
+  .v-window .k { font-size: 8pt; font-weight: 700; letter-spacing: 1.9px; text-transform: uppercase; color: var(--muted); }
+  .v-window .val { margin-top: 2mm; font-size: 14pt; font-weight: 700; line-height: 1.25; }
+  .v-window .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline;
+                    padding-top: 3mm; font-size: 10pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+  .v-window .foot .cta { color: var(--red); }
+  .v-window .foot .note { color: var(--muted); font-weight: 600; }
+
+  /* ---------- 04 · Split Column ---------- */
+  body.split .v-split { display: flex; }
+  .v-split { width: 297mm; height: 419mm; overflow: hidden; background: var(--paper-warm); color: var(--ink-warm); }
+  .v-split .left { width: 172mm; height: 419mm; padding: 17mm 13mm 13mm 18mm; display: flex; flex-direction: column; }
+  .v-split .right { width: 125mm; height: 419mm; background-image: url("{{art}}");
+                    background-size: cover; background-position: 62% 25%; }
+  .v-split .kicker { font-size: 10pt; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase; color: var(--red); }
+  .v-split .presenter { margin-top: 2.5mm; font-size: 8.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+  .v-split .title { margin-top: 17mm; font-size: 74pt; font-weight: 800; line-height: 0.9;
+                    letter-spacing: -3px; text-transform: uppercase; max-width: 141mm; }
+  .v-split .subtitle { margin-top: 6mm; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+                       font-size: 15.5pt; line-height: 1.38; color: var(--body); max-width: 131mm; }
+  .v-split .dateblock { margin-top: 10mm; padding-top: 5mm; border-top: 2px solid var(--ink-warm); }
+  .v-split .dl { font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .v-split .dv { margin-top: 2mm; font-size: 26pt; font-weight: 800; line-height: 1.05; letter-spacing: -0.8px; color: var(--red); }
+  .v-split .dt { margin-top: 1.5mm; font-size: 12.5pt; font-weight: 700; color: var(--ink-warm); }
+  .v-split .meta { margin-top: 8mm; }
+  .v-split .row { padding: 3mm 0; border-bottom: 1px solid rgba(23,19,15,0.25); }
+  .v-split .k { font-size: 7.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+  .v-split .val { margin-top: 1.2mm; font-size: 13pt; font-weight: 700; line-height: 1.25; }
+  .v-split .foot { margin-top: auto; padding-top: 4mm; border-top: 2px solid var(--ink-warm);
+                   font-size: 10pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+  .v-split .foot .cta { color: var(--red); display: block; }
+  .v-split .foot .note { color: var(--muted); display: block; margin-top: 2mm; font-weight: 600; }
 </style>
 </head>
-<body>
-<div class="poster">
-  <div class="top">
-    <div class="org">{{event.eyebrow}}</div>
-    <div class="date-tag">{{event.date}}</div>
-  </div>
+<body class="{{layout}}">
 
-  <h1>{{event.title}}</h1>
-  <p class="tagline">{{event.tagline}}</p>
-
-  <div class="pulse">
-    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Data pulse bars">
-    <rect x="1.0" y="156.5" width="12" height="43.5" fill="#141210"/>
-    <rect x="23.73" y="171.9" width="12" height="28.1" fill="#141210"/>
-    <rect x="46.45" y="170.5" width="12" height="29.5" fill="#141210"/>
-    <rect x="69.18" y="175.3" width="12" height="24.7" fill="#141210"/>
-    <rect x="91.91" y="182" width="12" height="18" fill="#141210"/>
-    <rect x="114.64" y="168.2" width="12" height="31.8" fill="#141210"/>
-    <rect x="137.36" y="182" width="12" height="18" fill="#141210"/>
-    <rect x="160.09" y="181.0" width="12" height="19.0" fill="#141210"/>
-    <rect x="182.82" y="167.3" width="12" height="32.7" fill="#141210"/>
-    <rect x="205.55" y="155.5" width="12" height="44.5" fill="#141210"/>
-    <rect x="228.27" y="130.2" width="12" height="69.8" fill="#141210"/>
-    <rect x="251.0" y="159.4" width="12" height="40.6" fill="#141210"/>
-    <rect x="273.73" y="172.9" width="12" height="27.1" fill="#141210"/>
-    <rect x="296.45" y="182" width="12" height="18" fill="#141210"/>
-    <rect x="319.18" y="182" width="12" height="18" fill="#141210"/>
-    <rect x="341.91" y="149.2" width="12" height="50.8" fill="#141210"/>
-    <rect x="364.64" y="150.2" width="12" height="49.8" fill="#141210"/>
-    <rect x="387.36" y="132.2" width="12" height="67.8" fill="#141210"/>
-    <rect x="410.09" y="127.0" width="12" height="73.0" fill="#d3261c"/>
-    <rect x="432.82" y="137.9" width="12" height="62.1" fill="#d3261c"/>
-    <rect x="455.55" y="136.5" width="12" height="63.5" fill="#d3261c"/>
-    <rect x="478.27" y="175.7" width="12" height="24.3" fill="#d3261c"/>
-    <rect x="501.0" y="177.4" width="12" height="22.6" fill="#d3261c"/>
-    <rect x="523.73" y="159.8" width="12" height="40.2" fill="#d3261c"/>
-    <rect x="546.45" y="130.5" width="12" height="69.5" fill="#d3261c"/>
-    <rect x="569.18" y="82.9" width="12" height="117.1" fill="#d3261c"/>
-    <rect x="591.91" y="97.3" width="12" height="102.7" fill="#141210"/>
-    <rect x="614.64" y="112.2" width="12" height="87.8" fill="#141210"/>
-    <rect x="637.36" y="141.0" width="12" height="59.0" fill="#141210"/>
-    <rect x="660.09" y="165.8" width="12" height="34.2" fill="#141210"/>
-    <rect x="682.82" y="147.8" width="12" height="52.2" fill="#141210"/>
-    <rect x="705.55" y="147.7" width="12" height="52.3" fill="#141210"/>
-    <rect x="728.27" y="109.2" width="12" height="90.8" fill="#141210"/>
-    <rect x="751.0" y="74.9" width="12" height="125.1" fill="#141210"/>
-    <rect x="773.73" y="64.0" width="12" height="136.0" fill="#141210"/>
-    <rect x="796.45" y="61.0" width="12" height="139.0" fill="#141210"/>
-    <rect x="819.18" y="120.8" width="12" height="79.2" fill="#141210"/>
-    <rect x="841.91" y="154.4" width="12" height="45.6" fill="#141210"/>
-    <rect x="864.64" y="161.7" width="12" height="38.3" fill="#141210"/>
-    <rect x="887.36" y="135.1" width="12" height="64.9" fill="#141210"/>
-    <rect x="910.09" y="64.9" width="12" height="135.1" fill="#141210"/>
-    <rect x="932.82" y="42.8" width="12" height="157.2" fill="#141210"/>
-    <rect x="955.55" y="27.7" width="12" height="172.3" fill="#141210"/>
-    <rect x="978.27" y="50.5" width="12" height="149.5" fill="#141210"/>
-    </svg>
-  </div>
-
-  <div class="info">
-    <div class="cell"><div class="k">Date</div><div class="v">{{event.date}}</div></div>
-    <div class="cell"><div class="k">Time</div><div class="v">{{event.time}}</div></div>
-    <div class="cell"><div class="k">Venue</div><div class="v">{{event.venue}}</div></div>
-  </div>
-
-  <div class="speakers">
-    <div class="k">Speakers</div>
-    <div class="sp-row">
-      {{#each speakers}}<div class="sp"><div class="nm">{{name}}</div><div class="rl">{{role}}</div></div>{{/each}}
+<!-- 01 · Full-Bleed Scrim -->
+<section class="v v-scrim">
+  <div class="bg"></div><div class="topscrim"></div><div class="scrim"></div>
+  <div class="content">
+    <div class="top"><span class="kicker">{{kicker}}</span><span class="presenter">{{presenter}}</span></div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{subtitle}}</p>
+    <div class="info">
+      <div class="cell"><div class="k">Date</div><div class="val">{{date_label}}</div></div>
+      <div class="cell"><div class="k">Time</div><div class="val">{{time}}</div></div>
+      <div class="cell"><div class="k">Venue</div><div class="val">{{venue}} · {{city}}</div></div>
+      <div class="cell"><div class="k">Admission</div><div class="val">{{cta}}</div></div>
     </div>
+    <div class="foot"><span class="cta">{{url}}</span><span class="note">{{note}}</span></div>
   </div>
+</section>
 
-  <div class="foot">
-    <div class="contact">{{event.contact}}</div>
-    <div class="host">{{event.host}}</div>
+<!-- 02 · Band -->
+<section class="v v-band">
+  <div class="bg"></div>
+  <div class="band">
+    <div class="top"><span class="kicker">{{kicker}}</span><span class="presenter">{{presenter}}</span></div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{subtitle}}</p>
+    <div class="meta">
+      <div class="cell"><div class="k">Date</div><div class="val">{{date_label}}<br>{{time}}</div></div>
+      <div class="cell"><div class="k">Venue</div><div class="val">{{venue}}<br>{{city}}</div></div>
+      <div class="cell"><div class="k">Admission</div><div class="val">{{cta}}</div></div>
+    </div>
+    <div class="foot"><span class="cta">{{url}}</span><span class="note">{{note}}</span></div>
   </div>
-</div>
+</section>
+
+<!-- 03 · Art Window -->
+<section class="v v-window">
+  <div class="top"><span class="kicker">{{kicker}}</span><span class="presenter">{{presenter}}</span></div>
+  <h1 class="title">{{title}}</h1>
+  <p class="subtitle">{{subtitle}}</p>
+  <div class="art"></div>
+  <div class="info">
+    <div class="cell"><div class="k">Date</div><div class="val">{{date_label}} · {{time}}</div></div>
+    <div class="cell"><div class="k">Venue</div><div class="val">{{venue}} · {{city}}</div></div>
+    <div class="cell"><div class="k">Admission</div><div class="val">{{cta}}</div></div>
+  </div>
+  <div class="foot"><span class="cta">{{url}}</span><span class="note">{{note}}</span></div>
+</section>
+
+<!-- 04 · Split Column -->
+<section class="v v-split">
+  <div class="left">
+    <div class="kicker">{{kicker}}</div>
+    <div class="presenter">{{presenter}}</div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{subtitle}}</p>
+    <div class="dateblock">
+      <div class="dl">Date</div>
+      <div class="dv">{{date_label}}</div>
+      <div class="dt">{{time}}</div>
+    </div>
+    <div class="meta">
+      <div class="row"><div class="k">Venue</div><div class="val">{{venue}} · {{city}}</div></div>
+      <div class="row"><div class="k">Admission</div><div class="val">{{cta}}</div></div>
+    </div>
+    <div class="foot"><span class="cta">{{url}}</span><span class="note">{{note}}</span></div>
+  </div>
+  <div class="right"></div>
+</section>
+
 </body>
 </html>

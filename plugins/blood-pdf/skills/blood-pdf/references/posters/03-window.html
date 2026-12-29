@@ -1,0 +1,50 @@
+<!-- 03 · Art Window — editorial event poster
+     Mood: editorial, gallery, calm. Best for: exhibitions, talks, cultural programmes.
+     Signature: warm paper ground; oversized uppercase title top, artwork as a framed
+     full-width window, hairline info grid and footer. Art is a plate inside the page.
+     Art: landscape-friendly crop / plate (assets/03-window-library.jpg).
+     Replace url(...) and tune background-position to the strongest crop.
+     Palette: paper #f1ece2 · ink #17130f · red #c9201a · muted #6b6057 (+ art)
+     Data: kicker, presenter, title, subtitle, date_label, time, venue, city, cta, url, note -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{title}} — {{date_label}}</title>
+<style>
+  @page { size: A3; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: #17130f; }
+  .poster { width: 297mm; height: 419mm; overflow: hidden; background: #f1ece2;
+            padding: 16mm 18mm 12mm 18mm; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: baseline;
+         border-bottom: 2px solid #17130f; padding-bottom: 4mm; }
+  .kicker { font-size: 10.5pt; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; color: #c9201a; max-width: 185mm; }
+  .presenter { font-size: 9.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #5d544b; }
+  .title { margin-top: 8mm; font-size: 80pt; font-weight: 800; line-height: 0.92;
+           letter-spacing: -3.2px; text-transform: uppercase; max-width: 261mm; }
+  .subtitle { margin-top: 4mm; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+              font-size: 17pt; line-height: 1.35; color: #4f463e; max-width: 190mm; }
+  .art { margin-top: 8mm; height: 196mm; background-image: url("assets/03-window-library.jpg");
+         background-size: cover; background-position: center 50%; }
+  .info { margin-top: 6mm; display: flex; border-top: 2px solid #17130f; padding-top: 4.5mm; }
+  .cell { flex: 1; padding-right: 8mm; }
+  .k { font-size: 8pt; font-weight: 700; letter-spacing: 1.9px; text-transform: uppercase; color: #6b6057; }
+  .v { margin-top: 2mm; font-size: 14pt; font-weight: 700; line-height: 1.25; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline;
+          padding-top: 3mm; font-size: 10pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+  .foot .cta { color: #c9201a; }
+  .foot .note { color: #6b6057; font-weight: 600; }
+</style></head>
+<body>
+<section class="poster">
+  <div class="top"><span class="kicker">{{kicker}}</span><span class="presenter">{{presenter}}</span></div>
+  <h1 class="title">{{title}}</h1>
+  <p class="subtitle">{{subtitle}}</p>
+  <div class="art"></div>
+  <div class="info">
+    <div class="cell"><div class="k">Date</div><div class="v">{{date_label}} · {{time}}</div></div>
+    <div class="cell"><div class="k">Venue</div><div class="v">{{venue}} · {{city}}</div></div>
+    <div class="cell"><div class="k">Admission</div><div class="v">{{cta}}</div></div>
+  </div>
+  <div class="foot"><span class="cta">{{url}}</span><span class="note">{{note}}</span></div>
+</section>
+</body></html>

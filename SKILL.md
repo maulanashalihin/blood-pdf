@@ -1,6 +1,6 @@
 ---
 name: blood-pdf
-description: Produce polished, print-ready PDF documents from HTML templates + JSON data with the blood-browser engine — reports, proposals, invoices, quotations, formal letters, résumés, slides, books, certificates, menus, newsletters, posters, and freeform HTML-to-PDF. Use whenever the user asks to create, make, generate, design, convert, or export a PDF or print-ready document.
+description: Produce polished, print-ready PDF documents from HTML templates + JSON data with the blood-browser engine — reports, proposals, invoices, quotations, formal letters, résumés, slides, books, certificates, menus, newsletters, posters, infographics, and freeform HTML-to-PDF. Use whenever the user asks to create, make, generate, design, convert, or export a PDF or print-ready document.
 ---
 
 # blood-pdf
@@ -41,8 +41,8 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    macOS/Linux (bash):
    ```bash
-   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.8.1
-   ASSET=blood-pdf-0.8.1-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
+   REL=https://github.com/maulanashalihin/blood-pdf/releases/download/v0.9.0
+   ASSET=blood-pdf-0.9.0-<platform>.tar.gz   # e.g. darwin-arm64, linux-x64, linux-arm64
    WORK="$(mktemp -d)"
    curl -fsSL -o "$WORK/$ASSET" "$REL/$ASSET"
    curl -fsSL -o "$WORK/$ASSET.sha256" "$REL/$ASSET.sha256"
@@ -68,9 +68,9 @@ single shell invocation: variables such as `$WORK`/`$PAYLOAD` (or
 
    Windows (PowerShell):
    ```powershell
-   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.8.1"
+   $rel = "https://github.com/maulanashalihin/blood-pdf/releases/download/v0.9.0"
    $work = Join-Path $env:TEMP "blood-pdf-setup"; New-Item -ItemType Directory -Force $work | Out-Null
-   $asset = "blood-pdf-0.8.1-windows-x64.tar.gz"
+   $asset = "blood-pdf-0.9.0-windows-x64.tar.gz"
    Invoke-WebRequest "$rel/$asset" -OutFile "$work\$asset"
    Invoke-WebRequest "$rel/$asset.sha256" -OutFile "$work\$asset.sha256"
    $want = ((Get-Content "$work\$asset.sha256") -split '\s+')[0]
@@ -203,7 +203,8 @@ When working from the skill folder before setup, read `references/`,
    | `certificate` | A4 landscape | Certificates: letterpress editorial layout, guilloche rosette, monogram seal, signatures |
    | `menu` | A4 | Restaurant/café menus: bistro serif masthead, hairline section rules, italic descriptions, ink prices |
    | `newsletter` | A4 | Two-page editorial newsletters: newspaper masthead, cover story, contents rail, page-2 dispatches |
-   | `poster` | A3 | Event posters: editorial data poster, oversized title, bespoke SVG data-bar band, speaker grid |
+   | `poster` | A3 | Event posters (art-led): 4 layouts via `layout` field (`scrim`, `band`, `window`, `split`) — artwork, oversized title, date/venue/CTA grid, footer |
+   | `infographic` | A4 | Data infographics: 4 layouts via `layout` field (`pulse`, `hero`, `bars`, `timeline`) — editorial title, hero stat, proportional bar band, 3-stat ledger, source footer |
 
    If none fits, don't force it: follow the "starting points" guidance below.
 
@@ -216,14 +217,21 @@ When working from the skill folder before setup, read `references/`,
      `decorative.md`) — copy-ready, engine-tested recipes.
    - `references/book-cover.md` — book-cover playbook: pick one of 6
      reference layouts by eye (`references/covers/sheet-1.jpg` /
-     `sheet-2.jpg`), art shelf + photo-search workflow + generate prompts
-     + illustration sources in `references/covers/media.md`, title sizing,
-     look-and-fix rubric, full-bleed workflow.
+     `sheet-2.jpg`), title sizing, look-and-fix rubric, full-bleed
+     workflow; shared art shelf + photo-search workflow + generate prompts
+     + illustration sources in `references/media.md`.
    - `references/book-interior.md` — book-interior playbook: a book
      interior reads as continuous prose, not one-chapter-per-page cards;
      front matter, quiet chapter openers, running heads/folios, type
      numbers, interior rubric. Templates + build recipe (cover + front +
      body merge, TOC two-pass) in `references/interiors/INDEX.md`.
+   - `references/poster.md` — poster playbook: pick one of 4 art-led A3
+     layouts by eye (`references/posters/sheet-1.jpg`), shared art shelf
+     (`references/media.md`), viewing-distance type numbers, rubric,
+     full-bleed workflow.
+   - `references/infographic.md` — data-infographic playbook: pick one of
+     4 A4 layouts by eye (`references/infographics/sheet-1.jpg`), verified
+     data + source rules, chart geometry, rubric.
    - `references/engine-limits.md` — supported CSS and known engine gaps.
    - `references/review.md` — blocking defects, 1–10 rubric, fix loop.
 
@@ -239,9 +247,21 @@ When working from the skill folder before setup, read `references/`,
   `book` cover is layout 01). Choose ONE layout by eye from
   `references/covers/sheet-1.jpg` / `sheet-2.jpg`; for image-led layouts
   get real art — generate it or take a free photo from
-  `references/covers/media.md` — never leave a fake image box. For a
+  `references/media.md` — never leave a fake image box. For a
   full-bleed cover render it separately and merge (see
   `references/engine-limits.md`).
+- Posters: read `references/poster.md` before designing one. The built-in
+  `poster` supports all four layouts via the `layout` field (`scrim`,
+  `band`, `window`, `split`; the example uses `band`). Choose ONE art-led
+  layout by eye from `references/posters/sheet-1.jpg`; get real artwork via
+  `references/media.md` — never leave a fake image box. Render A3 full bleed
+  (`margin: 0`).
+- Infographics: read `references/infographic.md` before building one. The
+  built-in `infographic` supports all four layouts via the `layout` field
+  (`pulse`, `hero`, `bars`, `timeline`; the example uses `pulse`). Choose
+  ONE layout by eye from `references/infographics/sheet-1.jpg`; use real,
+  sourced data — never invent numbers. Keep it one A4 page with a source
+  footer.
 - Book interiors: read `references/book-interior.md` before laying out a
   book. A real book flows — justified indented prose, quiet chapter
   openers with a deep sink, running heads and outer folios, and front
@@ -260,7 +280,7 @@ When working from the skill folder before setup, read `references/`,
 
 Full rules live in `references/craft.md`; the essentials:
 
-**Each document gets its own art direction.** The 13 templates are 13
+**Each document gets its own art direction.** The 14 templates are 14
 different directions (see `references/document-types.md` and
 `gallery/overview.png`), not one house kit. Choose a palette (two neutrals
 + one accent), a type pairing (Helvetica Neue for data, Georgia for
@@ -272,8 +292,9 @@ three seconds: one unmistakable focal point, strong contrast, generous
 scale. Calibrate boldness to the purpose: annual reports earn trust through
 editorial clarity and precise tables; invoices through clean hierarchy and
 one ruled total; letters through restrained ink; slides through varied
-narrative layouts; posters and covers through scale and art. Check page 1
-at thumbnail size before delivering.
+narrative layouts; posters and covers through scale and art;
+infographics through honest, sourced data. Check page 1 at thumbnail size
+before delivering.
 
 - **Anti-slop (blocking):** no formulaic kicker + headline + bullets + giant
   stat on every slide; no repeated card grids, tinted callouts, coloured
@@ -314,7 +335,7 @@ Choose by document type:
   full-length book the `references/interiors/` templates already split
   cover, front matter and body so body folios and the contents start at
   1 (see `references/interiors/INDEX.md`).
-- Certificate: **A4 landscape**; poster: **A3**.
+- Certificate: **A4 landscape**; poster: **A3**; infographic: **A4**.
 - Built-in hints: `<!-- blood-pdf:paper … -->`; `financial-report`/`invoice`/`letter`
   declare no locked size so `--paper Letter` works. For any other paper class
   or size, adapt the layout and QA-render it before delivering.

@@ -75,7 +75,7 @@ test files; respect them or a template will silently degrade.
 - Engine version is baked into the output message; `blood-pdf doctor`
   checks engine presence plus a smoke PDF render.
 - Re-run a visual check after changing engine versions; the pinned 0.1.12
-  matches 0.1.1 pixel-for-pixel on all 13 built-in templates' examples.
+  matches 0.1.1 pixel-for-pixel on all 14 built-in templates' examples.
 
 ## Template syntax refresher
 

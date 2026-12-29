@@ -1,0 +1,104 @@
+{
+  "layout": "pulse",
+  "kicker": "Nusantara Water Brief · 2026",
+  "period": "JAKARTA · 2026",
+  "title": "When the taps run dry",
+  "deck": "Six districts, one aquifer: who gets piped water and who still waits for the tanker.",
+  "hero_value": "68%",
+  "hero_label": "of households have piped water, up from 54% in 2020",
+  "hero_note": "The remaining 32% rely on wells, vendors or tanks; nine districts report dry wells in the peak season.",
+  "chart_title": "Piped water access by district",
+  "chart_note": "Share of households · 2026",
+  "bars": [
+    {
+      "label": "North",
+      "value": "92%",
+      "h_px": 267,
+      "bar_class": "",
+      "pct": 92
+    },
+    {
+      "label": "West",
+      "value": "81%",
+      "h_px": 235,
+      "bar_class": "",
+      "pct": 81
+    },
+    {
+      "label": "Central",
+      "value": "74%",
+      "h_px": 215,
+      "bar_class": "",
+      "pct": 74
+    },
+    {
+      "label": "South",
+      "value": "66%",
+      "h_px": 191,
+      "bar_class": "",
+      "pct": 66
+    },
+    {
+      "label": "East",
+      "value": "58%",
+      "h_px": 168,
+      "bar_class": "",
+      "pct": 58
+    },
+    {
+      "label": "Coastal",
+      "value": "41%",
+      "h_px": 119,
+      "bar_class": "hi",
+      "pct": 41
+    }
+  ],
+  "stats": [
+    {
+      "value": "54%",
+      "label": "2020 baseline",
+      "note": "Piped access at the start of the programme"
+    },
+    {
+      "value": "1.2M",
+      "label": "Residents served",
+      "note": "Households connected since 2020"
+    },
+    {
+      "value": "31%",
+      "label": "Non-revenue water",
+      "note": "Lost to leaks and unmetered use"
+    }
+  ],
+  "timeline_title": "Policy milestones",
+  "side_label": "At a glance",
+  "timeline": [
+    {
+      "marker": "2018",
+      "title": "First network",
+      "note": "Central and North districts connected."
+    },
+    {
+      "marker": "2020",
+      "title": "Pandemic pause",
+      "note": "Connection targets delayed by two years."
+    },
+    {
+      "marker": "2022",
+      "title": "Aquifer study",
+      "note": "Groundwater decline mapped across the basin."
+    },
+    {
+      "marker": "2024",
+      "title": "East extension",
+      "note": "Main trunk reaches the eastern suburbs."
+    },
+    {
+      "marker": "2026",
+      "title": "Coastal pilot",
+      "note": "Tanker-to-pipe pilot begins in three wards."
+    }
+  ],
+  "source": "Source: Dinas Air Minum, 2026 Annual Report",
+  "footer": "Arus Foundation · Data Brief 07"
+}

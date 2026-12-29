@@ -31,6 +31,7 @@ ORDER = [
     ("slides", "16:9 · 6 slides"),
     ("book", "A5 · 4 pages"),
     ("poster", "A3 · 1 page"),
+    ("infographic", "A4 · 1 page"),
 ]
 
 INK = (27, 18, 21)
@@ -109,7 +110,7 @@ def build_overview():
     draw.text((x + 34, y + 220), "to print-ready PDF", fill=(243, 198, 204), font=font(23))
     draw.rectangle([x + 34, y + 270, x + 110, y + 274], fill=RED)
     lines = [
-        "13 templates · 7 paper classes",
+        "14 templates · 7 paper classes",
         "A distinct direction per document",
         "Tested recipes · review rubric",
         "One command: blood-pdf render",
@@ -161,8 +162,67 @@ def build_overview():
         draw.text((x + 78, sy + 2), title, fill=(255, 255, 255), font=font(22, bold=True))
         draw.text((x + 78, sy + 32), sub, fill=(201, 154, 162), font=font(18))
         sy += 92
-    draw.text((x + 34, y + lh + fh - 48), "13 templates · 20+ tested techniques",
+    draw.text((x + 34, y + lh + fh - 48), "14 templates · 20+ tested techniques",
               fill=(201, 154, 162), font=font(17))
+
+    # tile 17: playbooks shelf
+    x, y = tile_origin(len(ORDER) + 3)
+    draw.rectangle([x, y, x + tw, y + lh + fh], fill=(251, 246, 238))
+    draw.text((x + 34, y + 44), "Playbooks", fill=INK, font=font(30, bold=True))
+    draw.text((x + 34, y + 90), "pick one layout by eye", fill=(125, 98, 106), font=font(18))
+    rows_pl = [
+        "Book covers — 6 layouts",
+        "Posters — 4 art-led layouts",
+        "Infographics — 4 data layouts",
+        "Book interiors — prose system",
+    ]
+    yy = y + 150
+    for line in rows_pl:
+        draw.rectangle([x + 34, yy + 7, x + 43, yy + 16], fill=RED)
+        draw.text((x + 58, yy), line, fill=INK, font=font(21))
+        yy += 58
+    draw.rectangle([x + 34, y + lh + fh - 64, x + tw - 34, y + lh + fh - 63], fill=GREY)
+    draw.text((x + 34, y + lh + fh - 48), "cover · poster · infographic · interior",
+              fill=(125, 98, 106), font=font(18))
+
+    # tile 18: art & data shelf
+    x, y = tile_origin(len(ORDER) + 4)
+    draw.rectangle([x, y, x + tw, y + lh + fh], fill=INK)
+    draw.text((x + 34, y + 44), "Art & data", fill=(255, 255, 255), font=font(30, bold=True))
+    draw.rectangle([x + 34, y + 90, x + 90, y + 93], fill=RED)
+    rows_ad = [
+        "Real artwork or sourced data",
+        "Free stock via blood-browser",
+        "Licence + resolution checks",
+        "Data source line in the footer",
+    ]
+    yy = y + 132
+    for line in rows_ad:
+        draw.text((x + 34, yy), "—", fill=RED, font=font(20, bold=True))
+        draw.text((x + 62, yy), line, fill=(255, 255, 255), font=font(20))
+        yy += 64
+    draw.text((x + 34, y + lh + fh - 48), "media shelf · no invented numbers",
+              fill=(201, 154, 162), font=font(18))
+
+    # tile 19: inside the skill
+    x, y = tile_origin(len(ORDER) + 5)
+    draw.rectangle([x, y, x + tw, y + lh + fh], fill=(251, 246, 238))
+    draw.text((x + 34, y + 44), "Inside the skill", fill=INK, font=font(30, bold=True))
+    draw.text((x + 34, y + 90), "references + examples + gallery", fill=(125, 98, 106), font=font(18))
+    rows_sk = [
+        "20+ tested CSS recipes",
+        "Engine limits + full-bleed build",
+        "Review rubric 1–10",
+        "Look-and-fix loop",
+    ]
+    yy = y + 150
+    for line in rows_sk:
+        draw.rectangle([x + 34, yy + 7, x + 43, yy + 16], fill=RED)
+        draw.text((x + 58, yy), line, fill=INK, font=font(21))
+        yy += 58
+    draw.rectangle([x + 34, y + lh + fh - 64, x + tw - 34, y + lh + fh - 63], fill=GREY)
+    draw.text((x + 34, y + lh + fh - 48), "one command: blood-pdf render",
+              fill=(125, 98, 106), font=font(18))
 
     out = GALLERY / "overview.png"
     sheet.save(out, optimize=True)

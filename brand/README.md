@@ -18,7 +18,7 @@ hyphen.
 | `wordmark-dark.svg` / `wordmark-dark.png` | Wordmark only, dark backgrounds |
 | `banner.html` / `banner.png` | 1280×640 GitHub social preview / release banner — flat ink ground with six current gallery pages (source HTML + raster) |
 | `readme-light.png` / `readme-dark.png` | 1600×460 README hero banner for light and dark GitHub themes — collages current gallery pages (drawn with Bediz) |
-| `library.png` | 1920×1080 README library poster: all 13 current gallery pages + brand card (drawn with Pillow by `scripts/draw_library.py`) |
+| `library.png` | 1920×1080 README library poster: all 14 current gallery pages + brand card (drawn with Pillow by `scripts/draw_library.py`) |
 | `OFL-Inter.txt` | License for the Inter typeface used to draw the wordmark outlines and banner text |
 
 SVG is the master; PNGs are generated from the SVGs at 2–1800 px wide with

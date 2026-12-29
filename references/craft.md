@@ -55,7 +55,8 @@ type pairing and one signature gesture.
   `Georgia` (and italic/bold) for editorial/serif voices; `Helvetica Neue` /
   `Arial` for data, labels, tables. Three families is a costume party.
 - **Signature:** one memorable move per document — e.g. `book`'s full-bleed
-  painting cover, `poster`'s oversized title + bespoke data-bar band,
+  painting cover, `poster`'s full-bleed artwork + oversized title,
+  `infographic`'s hero stat + proportional bar band,
   `certificate`'s left-aligned letterpress composition + guilloche,
   `slides`' varied narrative layouts, `financial-report`'s pine-green editorial
   annual report, `invoice`'s typographic total rule. Do not stack five
@@ -75,7 +76,8 @@ type pairing and one signature gesture.
 | `certificate` | Letterpress certificate, guilloche + monogram | Georgia + Helvetica | warm paper, ink, brick red seal |
 | `menu` | Bistro editorial menu | Georgia + Helvetica | cream, ink, brick accent |
 | `newsletter` | Independent journal / newspaper | Georgia + Helvetica | newsprint, ink, river teal |
-| `poster` | Swiss/editorial data poster | Helvetica + Georgia | paper, ink, signal red |
+| `poster` | Art-led event poster (4 layouts via `layout`) | Helvetica + Georgia | ink, cream, rose, signal red (+ art) |
+| `infographic` | Editorial data brief (4 layouts via `layout`) | Helvetica + Georgia | paper, ink, signal red |
 
 ## 2. Colour with intent
 
@@ -85,7 +87,7 @@ type pairing and one signature gesture.
   deltas in pine or plain ink; never colour numbers randomly.
 - Text on dark panels must be light (cream/white), secondary text slightly
   muted — verify contrast by eye at full size.
-- No gradients unless the art is the point (cover artwork). Flat colour
+- No gradients unless the art is the point (cover/poster artwork). Flat colour
   fields read as more confident and print reliably.
 - Tints are optional; use them for a table subtotal break or a quiet band
   only when the structure needs it — never as a default callout box.
@@ -113,7 +115,8 @@ Rules:
 ## 4. Layout, space, and rules
 
 - Margins: A4/Letter 15–18mm; A5 books mirrored 17mm outer / 19mm inner,
-  17mm top / 19mm bottom; certificates/posters/slides with their own grid.
+  17mm top / 19mm bottom; certificates/posters/slides/infographics with
+  their own grid.
 - **Hairlines organise; boxes are the exception.** Use 1px rules, alignment
   and whitespace for structure. Reserve fills/borders for tables, small
   metadata tags, or a deliberate full-bleed art panel.
@@ -179,7 +182,8 @@ Rules:
 | `certificate` | A4 landscape, 1 p | Left-aligned letterpress title, 52pt Georgia recipient, guilloche + red monogram seal | Ceremonial, modern |
 | `menu` | A4, 1 p | Bistro masthead, hairline section rules, names + italic descriptions, ink prices | Appetising, editorial |
 | `newsletter` | A4, 2 pp | Newspaper masthead + cover story + quiet contents rail; page 2 dispatches | Journalistic, dense |
-| `poster` | A3, 1 p | Oversized two-line title on paper, bespoke SVG data-bar band, flat ink footer | Loud, typographic |
+| `poster` | A3, 1 p | Full-bleed artwork + solid ink band/scrim + oversized title | Loud, graphic |
+| `infographic` | A4, 1 p | Hero stat + proportional bar band + source footer | Editorial, factual |
 
 Do not make a letter look like a pitch deck or an invoice look like a
 certificate. Restraint in a letter is a feature.
@@ -209,10 +213,15 @@ certificate. Restraint in a letter is a feature.
 
 - `templates/assets/book-cover.webp` — bundled Title Zone illustration for
   the `book` cover (replace with the book's own art).
+- `templates/assets/poster-art.webp` — bundled sample artwork for the
+  `poster` template (replace with the event's own art; `posters/assets/`
+  holds one fresh Pexels photo per reference layout).
 - `templates/assets/cover-art.svg`, `seal.svg`, `ornament.svg` — legacy
   decorative assets; optional only, not part of the current default
   directions.
 - Relative `src`/`url()` resolve against the template file. When copying a
   template elsewhere, copy the asset files beside it.
-- No stock photos or external URLs by default. For book covers, use the
-  art shelf and licensing workflow in `book-cover.md`.
+- No stock photos or external URLs by default. For book covers and event
+  posters, use the shared art shelf and licensing workflow in `media.md`.
+  Infographics use real sourced data (optional supporting art from
+  `media.md`); never invent numbers.

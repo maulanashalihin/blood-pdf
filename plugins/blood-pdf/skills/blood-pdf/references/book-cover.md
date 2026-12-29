@@ -8,8 +8,8 @@ off.
 
 The layouts live in [`covers/`](covers/INDEX.md) — six tested, image-led
 designs with contact sheets `covers/sheet-1.jpg` and `covers/sheet-2.jpg`.
-The art shelf lives in [`covers/media.md`](covers/media.md): image
-generation prompts and a free photo shelf.
+The art shelf lives in the shared [`media.md`](media.md): image
+generation prompts, photo-search workflow and a free photo shelf.
 
 ## Workflow
 
@@ -52,16 +52,16 @@ plate). In order of preference:
 1. **The user's own image** (author photo, brand art, archival shot,
    commissioned illustration).
 2. **Generate it** — with an image-generation tool, use the prompts in
-   `covers/media.md` §3 (editorial illustration, still life, conceptual
+   `media.md` §3 (editorial illustration, still life, conceptual
    space, duotone portrait, landscape). Ask for 2:3 portrait, no text, one
    calm negative zone for the title, limited palette.
-3. **Search a free stock photo** — follow `covers/media.md` §1: write a
+3. **Search a free stock photo** — follow `media.md` §1: write a
    shot list from the layout's calm zone, search 3–5 concrete queries with
    the portrait filter — `blood-browser links "<search URL>" --json` lists
    photo pages with descriptions (it ships with blood-pdf) — shortlist by
-   eye (`covers/media-sheet.jpg`), check licence + resolution, download
+   eye (`media-sheet.jpg`), check licence + resolution, download
    full size into `assets/`.
-4. **Open-license / public-domain illustration** — `covers/media.md` §5:
+4. **Open-license / public-domain illustration** — `media.md` §5:
    unDraw, Humaaans, Open Peeps, Open Doodles, The Met Open Access,
    Smithsonian, Rawpixel, Old Book Illustrations, etc. Check the licence,
    record the source.
@@ -217,7 +217,7 @@ gesture; one accent rule or band — never frames, never drop shadows.
 
 - `covers/INDEX.md` — the six layouts, how to choose and use them.
 - `covers/sheet-1.jpg`, `covers/sheet-2.jpg` — contact sheets to pick by eye.
-- `covers/media.md` + `covers/media-sheet.jpg` — image prompts and the
+- `media.md` + `media-sheet.jpg` — image prompts and the
   free photo shelf.
 - `covers/assets/` — sample art for the layouts (replace it).
 - `engine-limits.md` — full-bleed build details and engine CSS limits.

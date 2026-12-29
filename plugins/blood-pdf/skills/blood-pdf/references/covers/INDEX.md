@@ -5,7 +5,7 @@ file with `{{book.title}}`, `{{book.subtitle}}`, `{{book.author}}`
 placeholders. **Look at `sheet-1.jpg` and `sheet-2.jpg` first** and pick
 by eye — that is how you choose. Every layout needs real artwork (the
 user's image, a generated image, or a free stock photo from
-[media.md](media.md)).
+[../media.md](../media.md)).
 
 ## Pick one
 

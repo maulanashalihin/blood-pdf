@@ -22,17 +22,17 @@ Chrome, no Node, no Python graph).
 
 Templates and data are plain text; the engine and CLI stay fixed. Every
 substitution is HTML-escaped, missing keys fail loudly with the full list,
-and 13 tested templates plus a craft reference let an agent go from
+and 14 tested templates plus a craft reference let an agent go from
 description to print-ready pages without starting from a blank page each
 time. How this stacks up against the Python-based generators it replaces —
 speed, memory, footprint — is measured under
 [Benchmarks](#benchmarks) below.
 
-![blood-pdf — 13 templates, 13 art directions](brand/library.png)
+![blood-pdf — 14 templates, 14 art directions](brand/library.png)
 
 ![blood-pdf template gallery](gallery/overview.png)
 
-*13 built-in templates across 7 paper classes — each with its own art
+*14 built-in templates across 7 paper classes — each with its own art
 direction and typographic voice, not one house template. Open
 [`gallery/overview.png`](gallery/overview.png) or
 [`examples/INDEX.md`](examples/INDEX.md) for details.*
@@ -51,7 +51,7 @@ terminal agent):
 
 ```
 Set up blood-pdf on this machine.
-https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.8.1/SKILL.md
+https://raw.githubusercontent.com/maulanashalihin/blood-pdf/v0.9.0/SKILL.md
 Follow its Setup section and report back only when `blood-pdf doctor` passes.
 ```
 
@@ -78,7 +78,7 @@ manual and plugin installs:
 - **Claude Code plugin:**
   `/plugin marketplace add maulanashalihin/blood-pdf` then
   `/plugin install blood-pdf@blood-pdf`
-- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.8.1.zip` from
+- **Claude.ai / Claude desktop:** download `blood-pdf-skill-0.9.0.zip` from
   the [latest release](https://github.com/maulanashalihin/blood-pdf/releases/latest)
   and upload it under Customize → Skills.
 - **Manual:** copy `plugins/blood-pdf/skills/blood-pdf` into
@@ -138,14 +138,15 @@ JSON example in [`examples/`](examples/INDEX.md).
 | [`certificate`](gallery/certificate.png) | A4 landscape | Certificate: letterpress composition, guilloche rosette, monogram seal, signatures |
 | [`menu`](gallery/menu.png) | A4 | Bistro menu: serif masthead, hairline sections, italic descriptions, ink prices |
 | [`newsletter`](gallery/newsletter.png) | A4 | Editorial journal: newspaper masthead, cover story, contents rail, page-2 dispatches |
-| [`poster`](gallery/poster.png) | A3 | Editorial data poster: oversized title, bespoke SVG data-bar band, speaker grid, ink footer |
+| [`poster`](gallery/poster.png) | A3 | Art-led event poster: 4 layouts via `layout` field (scrim, band, window, split) — artwork, oversized title, date/venue/CTA grid, footer |
+| [`infographic`](gallery/infographic.png) | A4 | Data infographic: 4 layouts via `layout` field (pulse, hero, bars, timeline) — editorial title, hero stat, proportional bar band, 3-stat ledger, source footer |
 
 Each template declares its default paper via a `<!-- blood-pdf:paper … -->`
 hint; `--paper` overrides it (a preset or explicit CSS dimensions). Paper
 sizes follow the standards in `AGENTS.md`: document templates render on A4 by
 default (Letter verified on `financial-report`, `invoice`, `letter`), `slides` on
 16:9 (338.7×190.5 mm), `book` on A5 (148×210 mm), `certificate` on A4
-landscape, and `poster` on A3 (297×420 mm).
+landscape, `poster` on A3 (297×420 mm), and `infographic` on A4 (210×297 mm).
 
 Templates are starting points, not locked forms: agents may copy and adapt
 them per document — palette and typography included, for the user's brand
@@ -208,11 +209,21 @@ references that make its output consistent:
 - [`references/techniques/`](references/techniques/INDEX.md) — tested
   recipes: layout, data visuals, decorative assets
 - [`references/book-cover.md`](references/book-cover.md) — book-cover
-  playbook: 6 reference layouts (`references/covers/`), art shelf,
-  look-and-fix rubric, full-bleed workflow
+  playbook: 6 reference layouts (`references/covers/`), shared art shelf
+  (`references/media.md`), look-and-fix rubric, full-bleed workflow
 - [`references/book-interior.md`](references/book-interior.md) — book
   interior playbook: front matter, flowing prose, quiet chapter openers,
   running heads/folios, rubric + `references/interiors/` templates
+- [`references/poster.md`](references/poster.md) — poster playbook:
+  4 art-led A3 layouts (`references/posters/`), shared art shelf,
+  viewing-distance type numbers, rubric, full-bleed workflow
+- [`references/infographic.md`](references/infographic.md) — data
+  infographic playbook: 4 A4 layouts in one template via `layout`
+  (`pulse` / `hero` / `bars` / `timeline`, `references/infographics/`),
+  sourced-data rules, chart geometry, rubric
+- [`references/media.md`](references/media.md) — shared art shelf for
+  covers and posters: photo-search workflow via `blood-browser`, free
+  stock shelf, generate prompts, open-license sources and licensing rules
 - [`references/engine-limits.md`](references/engine-limits.md) — verified
   CSS support and known engine gaps (flex `gap`, CSS grid, counters, fonts)
 - [`references/document-types.md`](references/document-types.md) — when to

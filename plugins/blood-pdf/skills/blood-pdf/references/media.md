@@ -1,32 +1,39 @@
-# Cover art shelf
+# Art & media shelf
 
-Artwork is what separates an industry-standard cover from a typographic
-exercise. Not every cover needs a photograph — literary, classic,
-children's, how-to and essay books often want **illustration**. Get the
-artwork from one of these places, in this order:
+Artwork is what separates an industry-standard book cover or event poster
+from a typographic exercise; for an infographic, real verified data is the
+primary asset and optional art supports it. Not every cover or poster needs
+a photograph — literary, classic, children's, how-to and essay books often
+want **illustration**. Get the artwork from one of these places, in this
+order:
 
 1. **The user's own image** (author photo, brand art, archival shot,
-   commissioned illustration).
+   commissioned illustration, event artwork).
 2. **Generate it** if you have an image-generation tool — illustration or
-   photographic still-life, made for this cover (§3).
+   photographic still-life, made for this cover/poster (§3).
 3. **Search a free stock photo** — workflow and shelf below (§1–2).
 4. **An open-license or public-domain illustration** (§5).
 5. **Procedural art** (CSS/SVG/script) as the last resort (§4).
 
 Never use watermarked previews, brand logos, celebrities, or invented
 URLs. Record the source (prompt, or stock site + photo id/URL) in the
-delivery message.
+delivery message. For infographics, cite the real data source instead of
+inventing numbers; use illustrations only when they clarify the story.
 
 ## 1. Find a photo (search workflow)
 
 Do this instead of waiting for a photo to appear on the shelf.
 
-1. **Write the shot list from the cover brief.** One line: subject +
-   setting + light/mood + where the title will sit. Decide the layout
-   first, because it dictates the calm zone:
-   - top zone → 01 Title Zone, 04 Top Art Band, 05 Gallery Plate;
-   - bottom zone → 02 Scrim, 03 Ink Band;
-   - centered → 06 Arch.
+1. **Write the shot list from the cover or poster brief.** One line:
+   subject + setting + light/mood + where the title will sit. Decide the
+   layout first, because it dictates the calm zone:
+   - cover top zone → 01 Title Zone, 04 Top Art Band, 05 Gallery Plate;
+   - cover bottom zone → 02 Scrim, 03 Ink Band;
+   - cover centered → 06 Arch;
+   - poster 01 Full-Bleed Scrim → subject in the upper half, lower third
+     calm/dark; poster 02 Band → calibrated crop in the upper ~55%;
+     poster 03 Art Window → landscape-friendly plate; poster 04 Split →
+     tall subject in the right strip.
    Example: *"person in a dark suit, seen from behind, floor-to-ceiling
    window, city skyline at dusk, calm cream space at the top."*
 2. **Turn it into 3–5 concrete queries.** Nouns first, mood second, no
@@ -81,9 +88,10 @@ chosen photo page with `text`.
      print one unless the user agrees).
    - **No** brand logos, watermarks, signatures, celebrities, or a
      recognisable person who is not the author.
-   - **Resolution:** at least 1200×1800 px for an A5 PDF; 1748×2480 px
-     (300 dpi) when the cover will be printed. Check the page's stated
-     dimensions, not the preview thumbnail.
+   - **Resolution:** at least 1200×1800 px for an A5 cover PDF;
+     1748×2480 px (300 dpi) for an A5 print cover; for an A3 poster use at
+     least 2000 px on the short side and 3508×4961 px (300 dpi) for print.
+     Check the page's stated dimensions, not the preview thumbnail.
 6. **Download full size into `assets/`**, never hotlink:
 
    ```bash
@@ -149,16 +157,19 @@ the licence on the photo's page before use; record the source URL.
 | [Openverse](https://openverse.org) | varies (CC0–CC BY) | broad search across open collections | Check each licence; CC BY needs credit |
 | [Wikimedia Commons](https://commons.wikimedia.org) | varies (public domain / CC) | historical, documentary, places | Check each licence; credit when required |
 
-Skip sources that demand attribution you cannot put on a book cover
-unless the user agrees to print the credit, and never use watermarked
-previews from any stock site. For an author portrait, use the author's
-own photograph — never a stock face.
+Skip sources that demand attribution you cannot put on a book cover or
+poster unless the user agrees to print the credit, and never use
+watermarked previews from any stock site. For an author portrait, use the
+author's own photograph — never a stock face.
 
 ## 3. Generate the art
 
 Ask for **2:3 portrait artwork, no text, no letters, no watermark, one
 calm negative zone for a title** (top third, left half, or bottom band),
-and a limited palette that matches the cover layout. Save to
+and a limited palette that matches the chosen cover/poster layout. For a
+poster, ask for the calm zone where that layout puts the type (bottom
+third for 01 Scrim, upper two-thirds subject for 02 Band, landscape plate
+for 03 Art Window, tall right-strip subject for 04 Split Column). Save to
 `assets/art.jpg` and inspect it: faces, hands, and lettering artifacts
 are the usual giveaways — regenerate or pick another direction if it
 fails.
@@ -208,15 +219,15 @@ Five proven directions (swap the subject, keep the structure):
 
 If neither a photo nor an image generator is available, draw an abstract
 artwork in CSS/SVG (discs, arcs, bands, a giant numeral, grain) and use
-it as the cover's art layer — but a cover with no real art is a last
-resort, not the default. For procedural raster art, a small script works
-too; save the result in `assets/` like any other art.
+it as the cover/poster art layer — but a cover or poster with no real art
+is a last resort, not the default. For procedural raster art, a small
+script works too; save the result in `assets/` like any other art.
 
 ## 5. Illustration sources
 
-For illustrated covers, first try **generating an original illustration**
-(§3, "Editorial illustration" prompt — it gives a light, quiet title zone
-by design) or the user's commissioned art. When you need ready-made
+For illustrated covers or posters, first try **generating an original
+illustration** (§3, "Editorial illustration" prompt — it gives a light,
+quiet title zone by design) or the user's commissioned art. When you need ready-made
 illustration or classic art, these libraries are free and their licences
 are clear. Check the item page and record the source either way.
 
@@ -256,17 +267,21 @@ are clear. Check the item page and record the source either way.
 - **02 Scrim** — busy/dark illustration with the bottom gradient scrim.
 
 Keep the title out of the illustration's busy detail; if the illustration
-has no calm zone, use a layout with a solid band (02/03/04). For a
+has no calm zone, use a cover layout with a solid band (02/03/04) or the
+poster 02 Band layout. For a
 transparent cut-out illustration, place it on a flat field (cream/ink) and
 put the title above or below. **Animated / video illustration is not for
 print** — pause on a clean frame or use the static still.
 
 ## Art rules (all sources)
 
-- 2:3 portrait. At least **1200×1800 px** for an A5 PDF; **1748×2480 px**
-  (300 dpi at A5) for print. Never a small or heavily compressed file.
-  (The sample art in `assets/` is 832×1248 — screen proof only; replace
-  or upscale it for print.)
+- 2:3 portrait for covers; for posters match the layout crop (portrait or
+  landscape panel). At least **1200×1800 px** for an A5 PDF; **1748×2480 px**
+  (300 dpi at A5) for print; **2000 px short side** minimum and
+  **3508×4961 px** (300 dpi) for A3 poster print. Never a small or heavily
+  compressed file. (Sample art in `references/covers/assets/` is 832×1248
+  and in `references/posters/assets/` is 2200 px long side — screen/PDF
+  proof only; replace or download full size for print.)
 - One clear subject and **one calm zone** where the layout puts type.
 - No text in the art — typography is HTML.
 - No busy detail under a title; no low-contrast text on a busy photo.

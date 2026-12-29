@@ -203,8 +203,9 @@ For a newsletter lead paragraph, use the same `::first-letter` on the first
 
 ## 10. Sticky footer with flex column
 
-Used by the A3 poster; the outer box has a fixed height, content stacks,
-and the footer is pushed to the bottom with `margin-top: auto`:
+Used by the A3 poster and A4 infographic layouts; the outer box has a
+fixed height, content stacks, and the footer is pushed to the bottom with
+`margin-top: auto`:
 
 ```css
 .poster { width: 297mm; height: 418mm; padding: 20mm 22mm 16mm 22mm;

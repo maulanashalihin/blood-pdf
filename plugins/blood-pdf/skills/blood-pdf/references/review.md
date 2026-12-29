@@ -55,7 +55,9 @@ Any of these fails the delivery, whatever else is good:
 - Unreadable contrast: muted grey on tint, dark text on ink panel, body
   copy in the accent colour.
 - Wrong paper size or orientation (`certificate` landscape, `slides` 16:9,
-  `poster` A3, `book` A5) or wrong folios.
+  `poster` A3, `infographic` A4, `book` A5) or wrong folios.
+- Missing or fabricated data/source on an infographic; data labels that do
+  not match the bar geometry.
 - Content order wrong, or a requested section missing.
 
 ## Score 1–10 on each
@@ -67,8 +69,8 @@ year — honestly, against the genre's own standard.
    page 1; you know what the document is and where to look. Not a flat wall
    of equal-weight text and not a recognisable stock template.
 2. **Genre fit.** The document behaves like its class: a letter is quiet,
-   an invoice authoritative, a certificate ceremonial, a poster loud, a
-   report disciplined. No costume-party mismatches.
+   an invoice authoritative, a certificate ceremonial, a poster loud, an
+   infographic factual, a report disciplined. No costume-party mismatches.
 3. **Hierarchy.** Clear scale difference between display, section, body,
    and real metadata; no competing accents; headings carry structure
    without needing a coloured bar under each one.
@@ -128,5 +130,6 @@ the most weight: a 6 on first glance cannot be rescued by neat tables.
 | Table looks amateur | Numbers right-aligned; headers small tracked muted on an ink rule; hairline rows; bold subtotal + ruled grand total |
 | Data hard to scan | Add value labels and a single highlighted series; use a text status beside colour; remove gridline noise |
 | Sidebar/columns uneven | Flex row with explicit widths + padding (no `gap`); let rules/space define the column, not a heavy fill |
-| Cover/poster looks empty | Enlarge display type or artwork; use deliberate whitespace (e.g. a bespoke data graphic band); distribute with flex column and bottom footer |
+| Cover/poster looks empty | Enlarge display type or artwork; use deliberate whitespace (a band/date block); distribute with flex column and bottom footer |
+| Infographic chart looks decorative | Remove it; rank categories with real values or make one number the hero; keep a source footer |
 | Contradictory numbers/status | Fix the data before styling: recompute totals, status labels, dates and cross-references |

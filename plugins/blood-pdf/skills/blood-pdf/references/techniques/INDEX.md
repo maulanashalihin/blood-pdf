@@ -26,7 +26,8 @@ options, not defaults.
 | certificate | Left-aligned letterpress + guilloche + monogram seal | Hairline rules, signature stacks |
 | menu | Bistro serif masthead + hairline section rules | Italic descriptions, ink prices, quiet footer |
 | newsletter | Newspaper masthead + cover story + quiet rail | Drop cap, page-2 dispatches, read-time metadata |
-| poster | Oversized title + bespoke SVG data-bar band | Hairline info grid, flat ink footer |
+| poster | Full-bleed artwork + solid ink band (4 layouts) | Oversized title, date/venue/CTA grid, footer |
+| infographic | Hero stat + proportional bar band | Deck, 3-stat ledger, source footer |
 
 ## Recipe index
 
@@ -50,9 +51,11 @@ options, not defaults.
 | Circular status stamp (optional/legacy) | data-viz.md | Use only if the document really calls for a stamp |
 | Hairline-and-field certificate (current) | certificate.html | Certificates — see the rendered template |
 | Guilloche SVG line art + monogram seal | certificate.html | Certificates, letterpress marks |
-| SVG data-pulse band | poster.html | Posters, editorial graphics |
+| Proportional bar band | infographic.html | Data infographics, editorial graphics |
 | Book cover playbook: 6 reference layouts, art shelf, rubric | [../book-cover.md](../book-cover.md) | Any book cover |
 | Book interior playbook + novel front/body templates | [../book-interior.md](../book-interior.md) | Any book interior |
+| Poster playbook: 4 art-led A3 layouts + shared media shelf | [../poster.md](../poster.md) | Any event poster |
+| Infographic playbook: 4 data-led A4 layouts + data rules | [../infographic.md](../infographic.md) | Any data infographic |
 
 ## Rules that apply to every recipe
 

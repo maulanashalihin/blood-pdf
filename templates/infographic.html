@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}} — {{kicker}}</title>
+<!-- blood-pdf:paper 210mm 297mm -->
+<!-- Data-led infographic with FOUR layouts, selected by the `layout` field:
+       pulse    — editorial title + hero stat + vertical bar band + 3 stats
+       hero     — giant hero number + supporting bars + 3 stats
+       bars     — ranked horizontal bars + big takeaway + 3 stats
+       timeline — vertical timeline + hero/stat sidebar
+     Read references/infographic.md before building one and pick a layout by
+     eye from references/infographics/sheet-1.jpg; each layout also ships as
+     a standalone HTML in references/infographics/.
+     Shared data: layout (pulse | hero | bars | timeline), kicker, period,
+       title, deck, hero_value, hero_label, hero_note, chart_title,
+       chart_note, bars[]{label, value, pct, h_px, bar_class},
+       stats[]{value, label, note}, timeline_title, side_label,
+       timeline[]{marker, title, note}, source, footer.
+     bars[].h_px is the vertical bar height in CSS px on a zero baseline
+     (max ~290, used by `pulse`); bars[].pct is the horizontal track width
+     0-100 (used by `hero` and `bars`). bar_class is "hi" for the one
+     highlighted bar or "" for the rest. Never invent or alter data. -->
+<style>
+  :root {
+    --ink: #17130f;
+    --body: #4f463e;
+    --muted: #6b6057;
+    --paper: #f1ece2;
+    --paper-light: #f4efe5;
+    --red: #c9201a;
+    --rule: rgba(23, 19, 15, 0.3);
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .v { display: none; }
+  body.pulse .v-pulse { display: flex; flex-direction: column; }
+  body.hero .v-hero { display: flex; flex-direction: column; }
+  body.bars .v-bars { display: flex; flex-direction: column; }
+  body.timeline .v-timeline { display: flex; flex-direction: column; }
+
+  /* shared header */
+  .v-pulse .top, .v-hero .top, .v-bars .top, .v-timeline .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid var(--ink); padding-bottom: 3mm;
+  }
+  .v-pulse .kicker, .v-hero .kicker, .v-bars .kicker, .v-timeline .kicker {
+    font-size: 9pt; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; color: var(--red); max-width: 135mm;
+  }
+  .v-pulse .period, .v-hero .period, .v-bars .period, .v-timeline .period {
+    font-size: 8.5pt; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted);
+  }
+  .v-pulse .deck, .v-hero .deck, .v-bars .deck, .v-timeline .deck {
+    font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 12pt;
+    line-height: 1.42; color: var(--body);
+  }
+  .v-pulse .foot, .v-hero .foot, .v-bars .foot, .v-timeline .foot {
+    margin-top: auto; padding-top: 2.5mm; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; font-size: 7.2pt; font-weight: 600;
+    letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ---------- 01 · Pulse ---------- */
+  .v-pulse { width: 210mm; height: 296mm; overflow: hidden; background: var(--paper); padding: 14mm 14mm 10mm 14mm; }
+  .v-pulse .title { margin-top: 6mm; font-size: 41pt; font-weight: 800; line-height: 0.95;
+                    letter-spacing: -1.6px; text-transform: uppercase; max-width: 182mm; }
+  .v-pulse .deck { margin-top: 4mm; max-width: 158mm; }
+  .v-pulse .hero { display: flex; align-items: baseline; margin-top: 6mm; padding-top: 4mm; border-top: 1px solid var(--rule); }
+  .v-pulse .hv { flex: none; white-space: nowrap; font-size: 66pt; font-weight: 800; line-height: 0.88; letter-spacing: -2px; color: var(--red); }
+  .v-pulse .hl { margin-left: 5mm; font-size: 12pt; font-weight: 700; line-height: 1.3; max-width: 64mm; }
+  .v-pulse .hn { margin-left: auto; font-size: 8.5pt; line-height: 1.45; color: var(--muted); max-width: 40mm; text-align: right; }
+  .v-pulse .chart { margin-top: 6mm; height: 113mm; display: flex; flex-direction: column; }
+  .v-pulse .chart-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3mm; }
+  .v-pulse .ct { font-size: 8pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .v-pulse .cn { font-size: 7.5pt; color: var(--muted); }
+  .v-pulse .plot { flex: 1; display: flex; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding: 0 1mm; }
+  .v-pulse .col { flex: 1; margin-right: 4mm; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .v-pulse .cv { font-size: 9pt; font-weight: 800; margin-bottom: 1.8mm; }
+  .v-pulse .cb { width: 100%; background: var(--ink); }
+  .v-pulse .cb.hi { background: var(--red); }
+  .v-pulse .labels { display: flex; padding-top: 2.5mm; }
+  .v-pulse .labels div { flex: 1; text-align: center; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.8px;
+                         text-transform: uppercase; color: var(--muted); margin-right: 4mm; }
+  .v-pulse .labels div:last-child { margin-right: 0; }
+  .v-pulse .stats { display: flex; margin-top: 5mm; padding-top: 4mm; border-top: 1.5px solid var(--ink); }
+  .v-pulse .stat { flex: 1; padding-right: 6mm; }
+  .v-pulse .sv { font-size: 22pt; font-weight: 800; line-height: 1; letter-spacing: -0.6px; }
+  .v-pulse .sl { margin-top: 1.8mm; font-size: 7.2pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+  .v-pulse .sn { margin-top: 1.5mm; font-size: 8.4pt; line-height: 1.4; color: var(--body); }
+
+  /* ---------- 02 · Hero Stat ---------- */
+  .v-hero { width: 210mm; height: 296mm; overflow: hidden; background: var(--paper-light); padding: 14mm 14mm 10mm 14mm; }
+  .v-hero .title { margin-top: 6mm; font-size: 36pt; font-weight: 800; line-height: 0.98;
+                   letter-spacing: -1.4px; max-width: 182mm; }
+  .v-hero .deck { margin-top: 3.5mm; font-size: 11.8pt; max-width: 160mm; }
+  .v-hero .hero { margin-top: 9mm; padding-top: 5mm; border-top: 1px solid var(--rule); }
+  .v-hero .hv { font-size: 132pt; font-weight: 800; line-height: 0.82; letter-spacing: -5px; color: var(--red); }
+  .v-hero .hl { margin-top: 5mm; font-size: 17pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.2px; max-width: 150mm; }
+  .v-hero .hn { margin-top: 3mm; font-size: 9.4pt; line-height: 1.48; color: var(--body); max-width: 150mm; }
+  .v-hero .stats { display: flex; margin-top: 7mm; padding: 4.5mm 0; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .v-hero .stat { flex: 1; padding-right: 7mm; }
+  .v-hero .sv { font-size: 25pt; font-weight: 800; line-height: 1; letter-spacing: -0.8px; }
+  .v-hero .sl { margin-top: 2mm; font-size: 7.2pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+  .v-hero .sn { margin-top: 1.4mm; font-size: 8.3pt; line-height: 1.4; color: var(--body); }
+  .v-hero .bars { margin-top: 6mm; }
+  .v-hero .bh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3mm; }
+  .v-hero .bt { font-size: 8pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .v-hero .row { display: flex; align-items: center; margin-bottom: 3.6mm; }
+  .v-hero .rn { width: 41mm; font-size: 9pt; font-weight: 700; }
+  .v-hero .rt { flex: 1; height: 10px; background: rgba(23,19,15,0.12); margin: 0 4mm; }
+  .v-hero .rf { height: 10px; background: var(--ink); }
+  .v-hero .rf.hi { background: var(--red); }
+  .v-hero .rv { width: 19mm; text-align: right; font-size: 9pt; font-weight: 800; }
+
+  /* ---------- 03 · Ranked Bars ---------- */
+  .v-bars { width: 210mm; height: 296mm; overflow: hidden; background: var(--paper); padding: 14mm 14mm 10mm 14mm; }
+  .v-bars .title { margin-top: 7mm; font-size: 40pt; font-weight: 800; line-height: 0.96;
+                   letter-spacing: -1.6px; max-width: 182mm; }
+  .v-bars .deck { margin-top: 4mm; font-size: 12.2pt; max-width: 160mm; }
+  .v-bars .chart { margin-top: 11mm; }
+  .v-bars .bh { display: flex; justify-content: space-between; align-items: baseline;
+                border-bottom: 1px solid var(--rule); padding-bottom: 2.5mm; margin-bottom: 6mm; }
+  .v-bars .bt { font-size: 8.5pt; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; color: var(--muted); }
+  .v-bars .row { display: flex; align-items: center; margin-bottom: 8.5mm; }
+  .v-bars .rn { width: 44mm; font-size: 11pt; font-weight: 700; line-height: 1.25; padding-right: 4mm; }
+  .v-bars .rt { flex: 1; height: 16px; background: rgba(23,19,15,0.12); margin: 0 5mm; }
+  .v-bars .rf { height: 16px; background: var(--ink); }
+  .v-bars .rf.hi { background: var(--red); }
+  .v-bars .rv { width: 22mm; text-align: right; font-size: 13pt; font-weight: 800; letter-spacing: -0.2px; }
+  .v-bars .takeaway { margin-top: 5mm; padding: 5mm 0 0 0; border-top: 2px solid var(--ink); display: flex; align-items: baseline; }
+  .v-bars .tv { font-size: 42pt; font-weight: 800; line-height: 0.9; color: var(--red); letter-spacing: -1.5px; margin-right: 6mm; }
+  .v-bars .tx { font-family: Georgia, "Times New Roman", serif; font-size: 14pt; line-height: 1.4; color: var(--ink); max-width: 126mm; }
+  .v-bars .stats { display: flex; margin-top: 7mm; padding-top: 4mm; border-top: 1px solid var(--rule); }
+  .v-bars .stat { flex: 1; padding-right: 6mm; }
+  .v-bars .sv { font-size: 20pt; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+  .v-bars .sl { margin-top: 1.8mm; font-size: 7.1pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- 04 · Timeline ---------- */
+  .v-timeline { width: 210mm; height: 296mm; overflow: hidden; background: var(--paper-light); padding: 14mm 14mm 10mm 14mm; }
+  .v-timeline .title { margin-top: 6mm; font-size: 38pt; font-weight: 800; line-height: 0.96;
+                       letter-spacing: -1.5px; max-width: 182mm; }
+  .v-timeline .deck { margin-top: 3.5mm; max-width: 172mm; }
+  .v-timeline .body { display: flex; margin-top: 9mm; flex: 1; }
+  .v-timeline .tl { flex: 1; padding-right: 8mm; }
+  .v-timeline .tlh { font-size: 8pt; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; color: var(--muted); margin-bottom: 4mm; }
+  .v-timeline .trow { display: flex; margin-bottom: 7mm; }
+  .v-timeline .tmark { flex: none; width: 25mm; font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+                       font-size: 17pt; line-height: 1.1; color: var(--red); }
+  .v-timeline .tbody { flex: 1; border-left: 1.5px solid var(--ink); padding-left: 5mm; }
+  .v-timeline .ttitle { font-size: 11.5pt; font-weight: 700; line-height: 1.25; }
+  .v-timeline .tnote { margin-top: 1.5mm; font-size: 8.6pt; line-height: 1.45; color: var(--body); }
+  .v-timeline .side { flex: none; width: 53mm; border-left: 1px solid var(--rule); padding-left: 6mm; }
+  .v-timeline .sh { font-size: 8pt; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; color: var(--muted); }
+  .v-timeline .hv { margin-top: 4mm; font-size: 46pt; font-weight: 800; line-height: 0.88; letter-spacing: -1.8px; color: var(--red); }
+  .v-timeline .hl { margin-top: 2.5mm; font-size: 10.5pt; font-weight: 700; line-height: 1.3; }
+  .v-timeline .hn { margin-top: 2mm; font-size: 8.2pt; line-height: 1.45; color: var(--body); }
+  .v-timeline .sstat { margin-top: 6mm; padding-top: 3.5mm; border-top: 1px solid var(--rule); }
+  .v-timeline .sv { font-size: 24pt; font-weight: 800; line-height: 1; letter-spacing: -0.7px; }
+  .v-timeline .sl { margin-top: 1.6mm; font-size: 7pt; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); }
+  .v-timeline .sn { margin-top: 1.4mm; font-size: 8pt; line-height: 1.4; color: var(--body); }
+</style>
+</head>
+<body class="{{layout}}">
+
+<!-- 01 · Pulse -->
+<section class="v v-pulse">
+  <div class="top"><span class="kicker">{{kicker}}</span><span class="period">{{period}}</span></div>
+  <h1 class="title">{{title}}</h1>
+  <p class="deck">{{deck}}</p>
+  <div class="hero">
+    <div class="hv">{{hero_value}}</div>
+    <div class="hl">{{hero_label}}</div>
+    <div class="hn">{{hero_note}}</div>
+  </div>
+  <div class="chart">
+    <div class="chart-head"><span class="ct">{{chart_title}}</span><span class="cn">{{chart_note}}</span></div>
+    <div class="plot">{{#each bars}}<div class="col"><div class="cv">{{value}}</div><div class="cb {{bar_class}}" style="height:{{h_px}}px"></div></div>{{/each}}</div>
+    <div class="labels">{{#each bars}}<div>{{label}}</div>{{/each}}</div>
+  </div>
+  <div class="stats">{{#each stats}}<div class="stat"><div class="sv">{{value}}</div><div class="sl">{{label}}</div><div class="sn">{{note}}</div></div>{{/each}}</div>
+  <div class="foot"><span>{{source}}</span><span>{{footer}}</span></div>
+</section>
+
+<!-- 02 · Hero Stat -->
+<section class="v v-hero">
+  <div class="top"><span class="kicker">{{kicker}}</span><span class="period">{{period}}</span></div>
+  <h1 class="title">{{title}}</h1>
+  <p class="deck">{{deck}}</p>
+  <div class="hero">
+    <div class="hv">{{hero_value}}</div>
+    <div class="hl">{{hero_label}}</div>
+    <div class="hn">{{hero_note}}</div>
+  </div>
+  <div class="stats">{{#each stats}}<div class="stat"><div class="sv">{{value}}</div><div class="sl">{{label}}</div><div class="sn">{{note}}</div></div>{{/each}}</div>
+  <div class="bars">
+    <div class="bh"><span class="bt">{{chart_title}}</span><span class="bt">{{chart_note}}</span></div>
+    {{#each bars}}<div class="row"><div class="rn">{{label}}</div><div class="rt"><div class="rf {{bar_class}}" style="width:{{pct}}%"></div></div><div class="rv">{{value}}</div></div>{{/each}}
+  </div>
+  <div class="foot"><span>{{source}}</span><span>{{footer}}</span></div>
+</section>
+
+<!-- 03 · Ranked Bars -->
+<section class="v v-bars">
+  <div class="top"><span class="kicker">{{kicker}}</span><span class="period">{{period}}</span></div>
+  <h1 class="title">{{title}}</h1>
+  <p class="deck">{{deck}}</p>
+  <div class="chart">
+    <div class="bh"><span class="bt">{{chart_title}}</span><span class="bt">{{chart_note}}</span></div>
+    {{#each bars}}<div class="row"><div class="rn">{{label}}</div><div class="rt"><div class="rf {{bar_class}}" style="width:{{pct}}%"></div></div><div class="rv">{{value}}</div></div>{{/each}}
+  </div>
+  <div class="takeaway"><div class="tv">{{hero_value}}</div><div class="tx">{{hero_label}}</div></div>
+  <div class="stats">{{#each stats}}<div class="stat"><div class="sv">{{value}}</div><div class="sl">{{label}}</div></div>{{/each}}</div>
+  <div class="foot"><span>{{source}}</span><span>{{footer}}</span></div>
+</section>
+
+<!-- 04 · Timeline -->
+<section class="v v-timeline">
+  <div class="top"><span class="kicker">{{kicker}}</span><span class="period">{{period}}</span></div>
+  <h1 class="title">{{title}}</h1>
+  <p class="deck">{{deck}}</p>
+  <div class="body">
+    <div class="tl">
+      <div class="tlh">{{timeline_title}}</div>
+      {{#each timeline}}<div class="trow"><div class="tmark">{{marker}}</div><div class="tbody"><div class="ttitle">{{title}}</div><div class="tnote">{{note}}</div></div></div>{{/each}}
+    </div>
+    <div class="side">
+      <div class="sh">{{side_label}}</div>
+      <div class="hv">{{hero_value}}</div>
+      <div class="hl">{{hero_label}}</div>
+      <div class="hn">{{hero_note}}</div>
+      {{#each stats}}<div class="sstat"><div class="sv">{{value}}</div><div class="sl">{{label}}</div><div class="sn">{{note}}</div></div>{{/each}}
+    </div>
+  </div>
+  <div class="foot"><span>{{source}}</span><span>{{footer}}</span></div>
+</section>
+
+</body>
+</html>
